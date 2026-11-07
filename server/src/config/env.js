@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const required = ['MONGO_URI'];
+const required = ['CLIENT_URL', 'PORT', 'NODE_ENV'];
 
 const missing = required.filter((key)=> !process.env[key])
 

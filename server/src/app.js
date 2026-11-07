@@ -8,4 +8,24 @@ import routes from './routes/index.js';
 
 const app = express()
 
+app.use(helmet())
+app.use(cors({
+  origin: env.clientUrl,
+  credentials: true
+}))
+app.use(express.json({ limit: '10kb' }))
+app.use(cookieParser())
+
+if (env.nodeEnv === 'development') {
+  app.use(morgan('dev'));
+}
+
+app.use('/api', routes)
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: `Route not found: ${req.originalUrl}`
+  })
+})
+
 export default app
