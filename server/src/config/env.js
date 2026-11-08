@@ -1,11 +1,13 @@
 import dotenv from 'dotenv';
+import {fileURLToPath} from 'node:url';
+import {dirname, resolve} from 'node:path';
 
-dotenv.config();
+const __dirname = dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: resolve(__dirname, '../../.env') });
 
 const required = ['CLIENT_URL', 'PORT', 'NODE_ENV','MONGO_URI'];
 
 const missing = required.filter((key)=> !process.env[key])
-
   if (missing.length>0) {
     console.error(`Missing required environment variable: ${missing.join(", ")}`);
     process.exit(1);
