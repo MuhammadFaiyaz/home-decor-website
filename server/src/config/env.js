@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const required = ['CLIENT_URL', 'PORT', 'NODE_ENV'];
+const required = ['CLIENT_URL', 'PORT', 'NODE_ENV','MONGO_URI'];
 
 const missing = required.filter((key)=> !process.env[key])
 
@@ -16,4 +16,5 @@ export const env = {
   isProduction: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT) || 5000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  MONGO_URI: process.env.MONGO_URI 
 };
