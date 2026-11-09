@@ -6,6 +6,7 @@ import {
 import userModel from "../models/userSchema.js";
 import { hashToken } from "../models/userSchema.js";
 import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/AppError.js';
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCK_TIME_MS = 15 * 60 * 1000; // 15 minutes
@@ -65,6 +66,8 @@ export const loginController = catchAsync(async (req, res) => {
       423
     );
   }
+    const correct = await user.comparePassword(password);
+
   if (!correct) {
     const attempts = user.loginAttempts + 1;
     const update = { loginAttempts: attempts };

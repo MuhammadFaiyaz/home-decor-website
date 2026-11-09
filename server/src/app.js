@@ -20,7 +20,7 @@ if (env.nodeEnv === 'development') {
   app.use(morgan('dev'));
 }
 
-app.use('/api', routes)
+app.use('/api/v1', routes)
 
 app.use((req, res) => {
   res.status(404).json({
@@ -28,6 +28,14 @@ app.use((req, res) => {
   })
 })
 
-app.use((err, req, res, next) => {})
+app.use((err, req, res, next) => {
+  console.error(err);
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    success: false,
+    message: err.isOperational ? err.message : 'Something went wrong',
+    ...(err.errors && { errors: err.errors }),
+  });
+})
 
 export default app
