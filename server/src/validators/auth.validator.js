@@ -15,7 +15,7 @@ const password = z
     "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
   );
 
-export const registerSchema = z.object({
+export const registerValidator = z.object({
   body: z.object({
     name: z
       .string({ error: "Name is required" })
@@ -27,7 +27,7 @@ export const registerSchema = z.object({
   }),
 });
 
-export const loginSchema = z.object({
+export const loginValidator = z.object({
   body: z.object({
     email,
     // For login, do not re-check the rules, only that it exists

@@ -1,6 +1,6 @@
 import AppError from '../utils/AppError.js';
 
-const validate  = (schema)=>(req,res,next)=>{
+export const validate  = (schema)=>(req,res,next)=>{
   const result = schema.safeParse({
     body: req.body,
     query: req.query,
@@ -21,5 +21,3 @@ const validate  = (schema)=>(req,res,next)=>{
   req.body = result.data.body;
   next();
 }
-
-export default validate;
