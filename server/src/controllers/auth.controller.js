@@ -3,8 +3,8 @@ import {
   signRefreshToken,
   refreshCookieOptions,
 } from "../utils/generateTokens.js";
-import userModel from "../models/userSchema.js";
-import { hashToken } from "../models/userSchema.js";
+import userModel from "../models/user.model.js";
+import { hashToken } from "../models/user.model.js";
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/AppError.js';
 

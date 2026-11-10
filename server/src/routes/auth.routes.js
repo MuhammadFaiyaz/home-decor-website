@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {validate} from '../middleware/validate.js';
+import {validate} from '../middleware/validate.middleware.js';
 import { registerValidator, loginValidator } from '../validators/auth.validator.js';
 import { loginController, registerController } from '../controllers/auth.controller.js';
 const authRouter = Router();
