@@ -1,0 +1,28 @@
+import rateLimit from "express-rate-limit";
+
+const make = (windowMs, max, message) =>
+  rateLimit({
+    windowMs,
+    max,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { success: false, message },
+  });
+
+export const apiLimiter = make(
+  15 * 60 * 1000,
+  300,
+  "Too many requests, please try again later",
+);
+
+export const loginLimiter = make(
+  15 * 60 * 1000,
+  10,
+  "Too many login attempts, please try again in 15 minutes",
+);
+
+export const registerLimiter = make(
+  60 * 60 * 1000,
+  10,
+  "Too many accounts created from this IP, please try again later",
+);
