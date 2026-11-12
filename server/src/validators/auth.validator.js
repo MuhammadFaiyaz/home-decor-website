@@ -33,6 +33,6 @@ export const loginValidator = z.object({
     // For login, do not re-check the rules, only that it exists
     password: z
       .string({ error: "Password is required" })
-      .min(8, "Password must be at least 8 characters"),
+      .min(1, "Password must be at least 8 characters"),
   }),
 });
