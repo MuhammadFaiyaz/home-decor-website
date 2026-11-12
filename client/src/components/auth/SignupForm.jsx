@@ -1,4 +1,3 @@
-import { useAuth } from "../../context/AuthContext.jsx";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +7,7 @@ import Alert from "../ui/Alert.jsx";
 import Input from "../ui/Input.jsx";
 import Button from "../ui/Button.jsx";
 import { Link } from "react-router";
+import { useAuth } from "../../hooks/useAuth.js";
 
 const SignupForm = () => {
   const { register: signup } = useAuth();

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocation, useNavigate } from 'react-router';
-import { parseError } from '../../api/axios.js';
+import { parseAxiosError } from '../../api/axios.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { loginSchema } from '../../utils/validators.js';
 import Alert from '../ui/Alert.jsx';
@@ -28,7 +28,7 @@ const LoginForm = () => {
       // Go back to the page the user wanted (Step 8), or Home
       navigate(location.state?.from?.pathname || '/', { replace: true });
     } catch (error) {
-      setServerError(parseError(error).message);
+      setServerError(parseAxiosError(error).message);
     }
   };
 
