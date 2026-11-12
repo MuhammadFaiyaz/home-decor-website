@@ -1,59 +1,24 @@
-import { useState } from 'react';
-import AuthLayout from './components/layout/AuthLayout.jsx';
-import Alert from './components/ui/Alert.jsx';
-import Button from './components/ui/Button.jsx';
-import Input from './components/ui/Input.jsx';
+import Spinner from "./components/ui/Spinner.jsx";
+import { useAuth } from "./hooks/useAuth.js";
+import AppRoutes from "./routes/AppRoutes.jsx";
+import { Toaster } from "react-hot-toast";
 
 function App() {
-  const [loading, setLoading] = useState(false);
+  const { loading } = useAuth();
 
-  const fakeSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => setLoading(false), 2000);
-  };
+  // Wait until the session is restored, otherwise logged-in users flash the login page
+  if (loading)
+    return (
+      <div className="flex min-h-screen items-center justify-center text-blood">
+        <Spinner className="size-8" />
+      </div>
+    );
 
   return (
-    <AuthLayout
-      title="Welcome back"
-      subtitle="Log in to continue shopping."
-      footer={
-        <>
-          New here? <Button variant="ghost">Create an account</Button>
-        </>
-      }
-    >
-      <form onSubmit={fakeSubmit} className="flex flex-col gap-4" noValidate>
-        <Alert variant="error">Invalid email or password.</Alert>
-
-        <Input
-          label="Email"
-          type="email"
-          placeholder="you@example.com"
-          autoComplete="email"
-          inputMode="email"
-        />
-
-        <Input
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          error="Password is required"
-        />
-
-        <div className="text-right">
-          <Button variant="ghost">Forgot password?</Button>
-        </div>
-
-        <Button type="submit" fullWidth loading={loading}>
-          Log in
-        </Button>
-
-        <Button variant="secondary" fullWidth>
-          Continue with Google
-        </Button>
-      </form>
-    </AuthLayout>
+    <>
+      <AppRoutes />
+      <Toaster position="top-center" />
+    </>
   );
 }
 
