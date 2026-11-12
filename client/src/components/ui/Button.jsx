@@ -21,7 +21,7 @@ const Button = ({
   className,
   children,
   ...props
-}) => {
+}) =>  (
   <button
     type={type}
     disabled={disabled || loading}
@@ -31,6 +31,6 @@ const Button = ({
   >
     {loading && <Spinner />}
     {children}
-  </button>;
-};
+  </button>
+);
 export default Button;
