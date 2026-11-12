@@ -30,7 +30,6 @@ const SignupForm = () => {
       setSuccess(true);
     } catch (error) {
       const { message, errors: fieldErrors } = parseAxiosError(error);
-      setServerError(message);
 
       if (fieldErrors.length > 0) {
         fieldErrors.forEach((e) => setError(e.field, { message: e.message }));
@@ -87,7 +86,7 @@ const SignupForm = () => {
         error={errors.password?.message}
         {...register('password')}   
         />
-        
+
         <Input
        label="Confirm password"
         type="password"
