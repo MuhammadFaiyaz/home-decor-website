@@ -3,24 +3,28 @@ import Home from "../pages/Home.jsx";
 import Login from "../pages/Login.jsx";
 import Signup from "../pages/Signup.jsx";
 import NotFound from "../pages/NotFound.jsx";
+import GuestRoute from "./GuestRoute.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
 const router = createBrowserRouter([
+  // Public: anyone
+  { path: "/", element: <Home /> },
+  
+  // Guests only: logged-in users are sent to Home
   {
-    path: "/",
-    element: <Home />,
+    element: <GuestRoute/>,
+    children:[
+      { path: "/login", element: <Login /> },
+      { path: "/signup", element: <Signup /> },
+    ]
   },
+  // Logged-in only: guests are sent to /login
   {
-    path: "/login",
-    element: <Login />,
+    element: <ProtectedRoute/>,
+    children:[{ path: "/profile", element: <Profile /> }]
   },
-  {
-    path: "/signup",
-    element: <Signup />,
-  },
-  {
-    path: "*",
-    element: <NotFound />,
-  },
+
+  {path: "*", element: <NotFound /> }
 ]);
 
 const AppRoutes = () => <RouterProvider router={router} />;
