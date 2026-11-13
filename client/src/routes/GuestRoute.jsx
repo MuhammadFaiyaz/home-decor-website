@@ -4,7 +4,9 @@ import { useAuth } from '../hooks/useAuth.js';
 const GuestRoute = () => {
   const { isAuthenticated } = useAuth();
 
-  if (isAuthenticated) return <Navigate to="/" replace />;
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />
+  };
 
   return <Outlet />;
 };
