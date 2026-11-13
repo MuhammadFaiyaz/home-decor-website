@@ -6,7 +6,7 @@ const ProtectedRoute = () => {
   const location = useLocation();
 
   if (!isAuthenticated) {
-    <Navigate to={"/login"} replace state={{ from: location }} />; // Remember where the user wanted to go, LoginForm reads this after login
+    return <Navigate to={"/login"} replace state={{ from: location }} />; // Remember where the user wanted to go, LoginForm reads this after login
   }
   return <Outlet />;
 };
