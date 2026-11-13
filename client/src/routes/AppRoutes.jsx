@@ -5,6 +5,7 @@ import Signup from "../pages/Signup.jsx";
 import NotFound from "../pages/NotFound.jsx";
 import GuestRoute from "./GuestRoute.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
+import Profile from "../pages/Profile.jsx";
 
 const router = createBrowserRouter([
   // Public: anyone
