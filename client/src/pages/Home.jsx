@@ -14,6 +14,9 @@ const Home = () => {
             <span className="font-medium text-ink">{user.name}</span> (
             {user.email})
           </p>
+          <Link to="/profile" className="text-blood hover:underline">
+            View profile
+          </Link>
           <Button onClick={logout} variant="secondary">
             Log out
           </Button>
