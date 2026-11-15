@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import crypto from "crypto";
+import crypto from "node:crypto";
 import { env } from "../config/env.js";
 
 export const signAccessToken = (userId) =>
