@@ -27,30 +27,42 @@ const required = ["name", "description", "price", "category"];
 // Create: name, description, price, category are required, the rest optional
 const createBody = z.object(
   Object.fromEntries(
-    Object.entries(shape).map(([key, schema])=>[
-    key,
-    required.includes(key) ? schema : schema.optional()]
-    )
-  )
-)
+    Object.entries(shape).map(([key, schema]) => [
+      key,
+      required.includes(key) ? schema : schema.optional(),
+    ]),
+  ),
+);
 export const createProductValidator = z.object({ body: createBody });
 
 export const updateProductValidator = z.object({
-  params: z.object({id: objectId}),
-  body: z.object(shape).partial().refine((data) => Object.keys(data).length > 0, 'Nothing to update')
-})
+  params: z.object({ id: objectId }),
+  body: z
+    .object(shape)
+    .partial()
+    .refine((data) => Object.keys(data).length > 0, "Nothing to update"),
+});
 
 export const listProductsValidator = z.object({
-  query: z.object({
-    page: z.coerce.number().int().min(1).default(1),
-    limit: z.coerce.number().int().min(1).max(50).default(12),
-    category: z.string().trim().toLowerCase().max(120).optional(),
-    q: z.string().trim().max(100).optional(),
-    minPrice: z.coerce.number().int().min(0).optional(),
-    maxPrice: z.coerce.number().int().min(0).optional(),
-    inStock: z.enum(['true', 'false']).optional(),
-    featured: z.literal('true').optional(),
-    isActive: z.enum(['true', 'false']).optional(), // admin list only
-    sort: z.enum(['newest', 'price_asc', 'price_desc', 'name_asc']).default('newest'),
-  }).refine((q)=> q.minPrice===undefined||q.maxPrice===undefined||q.minPrice>q.maxPrice,),
+  query: z
+    .object({
+      page: z.coerce.number().int().min(1).default(1),
+      limit: z.coerce.number().int().min(1).max(50).default(12),
+      category: z.string().trim().toLowerCase().max(120).optional(),
+      q: z.string().trim().max(100).optional(),
+      minPrice: z.coerce.number().int().min(0).optional(),
+      maxPrice: z.coerce.number().int().min(0).optional(),
+      inStock: z.enum(["true", "false"]).optional(),
+      featured: z.literal("true").optional(),
+      isActive: z.enum(["true", "false"]).optional(), // admin list only
+      sort: z
+        .enum(["newest", "price_asc", "price_desc", "name_asc"])
+        .default("newest"),
+    })
+    .refine(
+      (q) =>
+        q.minPrice === undefined ||
+        q.maxPrice === undefined ||
+        q.minPrice > q.maxPrice,
+    ),
 });

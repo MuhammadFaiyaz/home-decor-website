@@ -1,8 +1,152 @@
+import categoryModel from "../models/category.model.js";
+import productModel from "../models/product.model.js";
+import AppError from "../utils/AppError.js";
+import catchAsync from "../utils/catchAsync.js";
+import { uniqueSlug } from "../utils/slug.js";
 
-export const listProductsController = ()=>{}
-export const adminListProductsController = ()=>{}
-export const adminGetProductController = ()=>{}
-export const getProductController = ()=>{}
-export const createProductController = ()=>{}
-export const updateProductController = ()=>{}
-export const deleteProductController = ()=>{}
+const SORTS = {
+  newest: { createdAt: -1, _id: -1 },
+  price_asc: { price: 1, _id: 1 },
+  price_desc: { price: -1, _id: 1 },
+  name_asc: { name: 1, _id: 1 },
+};
+
+// Returns null when the requested category does not exist (empty result)
+const buildFilter = async (q, { admin = false } = {}) => {
+  const filter = {};
+
+  if (!admin) filter.isActive = true;
+  else if (q.isActive) filter.isActive = q.isActive === "true";
+
+  if (q.category) {
+    const category = await categoryModel
+      .findOne({
+        slug: q.category,
+        ...(admin
+          ? {}
+          : {
+              isActive: true,
+            }),
+      })
+      .select("_id");
+
+    if (!category) return null;
+    filter.category = category._id;
+  }
+
+  if (q.minPrice !== undefined || q.maxPrice !== undefined) {
+    filter.price = {};
+    if (q.minPrice !== undefined) filter.price.$gte = q.minPrice;
+    if (q.maxPrice !== undefined) filter.price.$lte = q.maxPrice;
+  }
+  if (q.inStock === "true") filter.stock = { $gt: 0 };
+  if (q.inStock === "false") filter.stock = 0;
+  if (q.featured) filter.isFeatured = true;
+  if (q.q) filter.$text = { $search: q.q };
+
+  return filter;
+};
+
+const listProducts = async (query, options) => {
+  const { page, limit, sort } = query;
+  const filter = await buildFilter(query, options);
+
+  if (filter === null) {
+    return {
+      products: [],
+      meta: { page, limit, total: 0, totalPages: 0 },
+    };
+  }
+
+  const [products, total] = await Promise.all([
+    productModel
+      .find(filter)
+      .sort(SORTS[sort])
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .select("-description -__v") // lists do not need the long text
+      .populate("category", "name slug")
+      .lean(),
+    productModel.countDocuments(filter),
+  ]);
+
+  return {
+    products,
+    meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  };
+};
+
+// GET /products  (public)
+export const listProductsController = catchAsync(async (req, res) => {
+  const { products, meta } = await listProducts(req.validated.query);
+  res.json({ success: true, data: { products }, meta });
+});
+
+// GET /products/admin/list  (admin, includes inactive)
+export const adminListProductsController = catchAsync(async (req, res) => {
+  const { products, meta } = await listProducts(req.validated.query, {
+    admin: true,
+  });
+  res.json({ success: true, data: { products }, meta });
+});
+
+// GET /products/admin/:id  (admin, for the edit form)
+export const adminGetProductController = catchAsync(async (req, res) => {
+  const product = await productModel
+    .findById(req.validated.params.id)
+    .populate("category", "name slug");
+
+  if (!product) throw new AppError("Product not found", 404);
+  res.json({ success: true, data: { product } });
+});
+
+// GET /products/:slug  (public)
+export const getProductController = catchAsync(async (req, res) => {
+  const product = await productModel
+    .findOne({
+      slug: req.validated.params.slug,
+      isActive: true,
+    })
+    .populate("category", "name slug");
+
+  if (!product) throw new AppError("Product not found", 404);
+  res.json({ success: true, data: { product } });
+});
+
+const assertCategoryUsable = async (categoryId) => {
+  const exists = await categoryModel.exists({
+    _id: categoryId,
+    isActive: true,
+  });
+  if (!exists)
+    throw new AppError("Selected category does not exist or is inactive", 400);
+};
+// POST /products  (admin)
+export const createProductController = catchAsync(async (req, res) => {
+  await assertCategoryUsable(req.body.category);
+  const slug = await uniqueSlug(productModel, req.body.name);
+  const product = await productModel.create({ ...req.body, slug });
+
+  res.status(201).json({ success: true, data: { product } });
+});
+
+// PATCH /products/:id  (admin)
+export const updateProductController = catchAsync(async (req, res) => {
+  const product = await productModel.findById(req.validated.params.id);
+  if (!product) throw new AppError("Product not found", 404);
+  if (req.body.category) await assertCategoryUsable(req.body.category);
+
+  Object.assign(product, req.body);
+  await product.save(); // validators run here, including compareAtPrice > price
+  res.json({ success: true, data: { product } });
+});
+
+// DELETE /products/:id  (admin, soft delete)
+export const deleteProductController = catchAsync(async (req, res) => {
+  const product = await productModel.findById(req.validated.params.id);
+  if (!product) throw new AppError("Product not found", 404);
+
+  product.isActive = false;
+  await product.save();
+  res.json({ success: true, message: "Product deactivated" });
+});
