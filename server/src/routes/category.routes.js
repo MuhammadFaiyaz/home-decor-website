@@ -4,13 +4,17 @@ import {
   adminListCategoriesController,
   getCategoryController,
   updateCategoryController,
-    deleteCategoryController
-
+  deleteCategoryController,
 } from "../controllers/category.controller.js";
 import { protect } from "../middleware/auth.middleware.js";
 import { restrictTo } from "../middleware/role.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
-import { createCategoryValidator, idParamValidator, slugParamValidator, updateCategoryValidator } from "../validators/category.validator.js";
+import {
+  createCategoryValidator,
+  idParamValidator,
+  slugParamValidator,
+  updateCategoryValidator,
+} from "../validators/category.validator.js";
 const categoryRouter = Router();
 
 /**
@@ -51,14 +55,25 @@ categoryRouter.post(
  * @body    { name, description?, image? }
  * @errors  400 validation | 401 | 403 | 409 name exists
  */
-categoryRouter.post('/', protect, restrictTo("admin"), validate(createCategoryValidator))
+categoryRouter.post(
+  "/",
+  protect,
+  restrictTo("admin"),
+  validate(createCategoryValidator),
+);
 
 /**
  * @route   PATCH /api/v1/categories/:id
  * @desc    Update a category (slug never changes)
  * @access  Admin
  */
-categoryRouter.patch('/:id', protect, restrictTo("admin"), validate(updateCategoryValidator), updateCategoryController)
+categoryRouter.patch(
+  "/:id",
+  protect,
+  restrictTo("admin"),
+  validate(updateCategoryValidator),
+  updateCategoryController,
+);
 
 /**
  * @route   DELETE /api/v1/categories/:id
@@ -67,10 +82,10 @@ categoryRouter.patch('/:id', protect, restrictTo("admin"), validate(updateCatego
  * @errors  404 | 409 category has products
  */
 categoryRouter.delete(
-  '/:id',
+  "/:id",
   protect,
-  restrictTo('admin'),
+  restrictTo("admin"),
   validate(idParamValidator),
-  deleteCategoryController
+  deleteCategoryController,
 );
 export default categoryRouter;
