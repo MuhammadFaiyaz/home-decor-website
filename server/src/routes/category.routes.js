@@ -5,6 +5,7 @@ import {
   getCategoryController,
   updateCategoryController,
   deleteCategoryController,
+  createCategoryController,
 } from "../controllers/category.controller.js";
 import { protect } from "../middleware/auth.middleware.js";
 import { restrictTo } from "../middleware/role.middleware.js";
@@ -60,6 +61,7 @@ categoryRouter.post(
   protect,
   restrictTo("admin"),
   validate(createCategoryValidator),
+  createCategoryController
 );
 
 /**
