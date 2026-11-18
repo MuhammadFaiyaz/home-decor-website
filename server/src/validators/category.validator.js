@@ -7,9 +7,9 @@ export const imageInput = z.object({
     .string({ error: "Image URL is required" })
     .trim()
     .max(500)
-    .refine((u) => {
-      (u.startsWith("https://"), "Image URL must start with https://");
-    }),
+    .refine((u) => 
+      u.startsWith("https://"), "Image URL must start with https://"
+    ),
   publicId: z.string().trim().max(200).optional(),
 });
 const name = z.string({ error: 'Name is required' }).trim().min(2).max(60);
