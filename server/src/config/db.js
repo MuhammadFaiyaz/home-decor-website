@@ -23,3 +23,7 @@ export const connectDB = async () => {
     console.error('MongoDB connection error:', error.message);
   })
 }
+
+export const disconnectDB = async () => {
+  await mongoose.connection.close();
+};
