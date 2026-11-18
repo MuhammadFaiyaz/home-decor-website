@@ -63,6 +63,6 @@ export const listProductsValidator = z.object({
       (q) =>
         q.minPrice === undefined ||
         q.maxPrice === undefined ||
-        q.minPrice > q.maxPrice,
+        q.minPrice <= q.maxPrice,
     ),
 });
