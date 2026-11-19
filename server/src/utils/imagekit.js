@@ -1,8 +1,7 @@
 import crypto from "node:crypto";
+import ImageKit from "@imagekit/nodejs";
 import { env } from "../config/env.js";
 import AppError from "./AppError.js";
-import ImageKit from "@imagekit/nodejs";
-import { after, before } from "node:test";
 
 const { publicKey, privateKey, urlEndpoint } = env.imagekit;
 
@@ -35,7 +34,7 @@ export const deleteImages = async (fileIds = []) => {
     fileIds.map(async (fileId) => {
       try {
         await ik.files.delete(fileId);
-      } catch (error) {
+      } catch (err) {
         // 404 means it is already gone, which is fine
         if (err?.status !== 404) {
           console.error(`ImageKit delete failed for ${fileId}:`, err.message);
