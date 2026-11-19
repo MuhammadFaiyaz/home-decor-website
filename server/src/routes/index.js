@@ -2,6 +2,7 @@ import { Router } from 'express';
 import authRouter from './auth.routes.js';
 import categoryRouter from './category.routes.js';
 import productRouter from './product.routes.js';
+import uploadRouter from './upload.routes.js';
 
 const router = Router();
 
@@ -12,4 +13,5 @@ router.get("/", (req,res)=> {
 router.use('/auth', authRouter)
 router.use('/categories', categoryRouter);
 router.use('/products', productRouter);
+router.use('/uploads', uploadRouter);
 export default router
