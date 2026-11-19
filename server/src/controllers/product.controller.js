@@ -3,6 +3,7 @@ import productModel from "../models/product.model.js";
 import AppError from "../utils/AppError.js";
 import catchAsync from "../utils/catchAsync.js";
 import { uniqueSlug } from "../utils/slug.js";
+import { deleteImages, removedIds } from "../utils/imagekit.js";
 
 const SORTS = {
   newest: { createdAt: -1, _id: -1 },
@@ -136,8 +137,15 @@ export const updateProductController = catchAsync(async (req, res) => {
   if (!product) throw new AppError("Product not found", 404);
   if (req.body.category) await assertCategoryUsable(req.body.category);
 
+  const before = product.images.map((img) => img.publicId);
+
   Object.assign(product, req.body);
   await product.save(); // validators run here, including compareAtPrice > price
+
+  // Delete images the admin removed or replaced (after a successful save)
+  const after = product.images.map((img) => img.publicId);
+  void deleteImages(removedIds(before, after));
+
   res.json({ success: true, data: { product } });
 });
 
