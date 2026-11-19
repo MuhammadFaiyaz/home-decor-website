@@ -3,6 +3,7 @@ import productModel from "../models/product.model.js";
 import AppError from "../utils/AppError.js";
 import catchAsync from "../utils/catchAsync.js";
 import { uniqueSlug } from "../utils/slug.js";
+import { deleteImages, removedIds } from '../utils/imagekit.js';
 
 // GET /categories  (public, active only)
 export const listCategoriesController = catchAsync(async (req, res) => {
@@ -51,8 +52,12 @@ export const updateCategoryController = catchAsync(async (req, res) => {
   const category = await categoryModel.findById(req.validated.params.id);
   if (!category) throw new AppError("Category not found", 404);
 
+  const before = [category.image?.publicId]
   Object.assign(category, req.body);
   await category.save(); // runs validation; slug is immutable
+
+  const after = [category.image?.publicId]
+  void deleteImages(removedIds(before, after))
   res.json({ success: true, data: { category } });
 });
 
