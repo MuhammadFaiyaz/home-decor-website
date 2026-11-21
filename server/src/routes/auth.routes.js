@@ -5,9 +5,14 @@ import {
   refreshController,
   logoutController,
   meController,
+  verifyEmailController,
+  resendVerificationController,
+  forgotPasswordController,
+  resetPasswordController
 } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/auth.middleware.js';
 import {
+  emailLimiter,
   loginLimiter,
   registerLimiter,
 } from '../middleware/rateLimiter.middleware.js';
@@ -15,6 +20,9 @@ import { validate } from '../middleware/validate.middleware.js';
 import {
   loginValidator,
   registerValidator,
+  verifyEmailValidator,
+  forgotPasswordValidator,
+  resetPasswordValidator,
 } from '../validators/auth.validator.js';
 
 const authRouter = Router();
@@ -77,4 +85,40 @@ authRouter.post('/logout', logoutController);
  */
 authRouter.get('/me', protect, meController);
 
+
+/**
+ * @route   POST /api/v1/auth/verify-email
+ * @desc    Confirm email with the token from the verification link
+ * @access  Public
+ * @body    { token: string }
+ * @errors  400 invalid or expired token
+ */
+authRouter.post('/verify-email', validate(verifyEmailValidator), verifyEmailController)
+
+/**
+ * @route   POST /api/v1/auth/resend-verification
+ * @desc    Send a fresh verification email
+ * @access  Private
+ * @limit   5 per hour per IP
+ * @errors  400 already verified | 429 too many requests
+ */
+authRouter.post('/resend-verification', emailLimiter, protect, resendVerificationController)
+
+/**
+ * @route   POST /api/v1/auth/forgot-password
+ * @desc    Email a password reset link (same response whether or not the account exists)
+ * @access  Public
+ * @limit   5 per hour per IP
+ * @body    { email: string }
+ */
+authRouter.post('/forgot-password', emailLimiter, validate(forgotPasswordValidator), forgotPasswordController)
+
+/**
+ * @route   POST /api/v1/auth/reset-password
+ * @desc    Set a new password with the token from the reset link; logs out all devices
+ * @access  Public
+ * @body    { token: string, password: string }
+ * @errors  400 invalid or expired token
+ */
+authRouter.post('/reset-password', validate(resetPasswordValidator), resetPasswordController)
 export default authRouter;

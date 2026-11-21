@@ -8,6 +8,7 @@ import userModel from "../models/user.model.js";
 import { hashToken } from "../models/user.model.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/AppError.js";
+import { sendVerificationEmail } from "../utils/emailTemplates.js";
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCK_TIME_MS = 15 * 60 * 1000; // 15 minutes
@@ -43,6 +44,13 @@ export const registerController = catchAsync(async (req, res) => {
     throw new AppError("An account with this email already exists", 409);
 
   const user = await userModel.create({ name, email, password });
+  const rawToken = user.createEmailVerificationToken();
+  await user.save();
+
+  // Do not fail signup if the email provider is down; user can resend later
+  sendVerificationEmail(user, rawToken).catch((err) =>
+    console.error("Verification email failed:", err.message),
+  );
 
   // Email verification is added in Step 9
   res.status(201).json({
@@ -171,3 +179,8 @@ export const logoutController = catchAsync(async (req, res) => {
     res.json({ success: true, message: "Logged out" });
   }
 });
+
+export const verifyEmailController = catchAsync()
+export const resendVerificationController = catchAsync()
+export const forgotPasswordController = catchAsync()
+export const resetPasswordController = catchAsync()
