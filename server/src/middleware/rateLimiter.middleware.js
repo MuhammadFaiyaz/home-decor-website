@@ -26,3 +26,9 @@ export const registerLimiter = make(
   10,
   "Too many accounts created from this IP, please try again later",
 );
+
+export const emailLimiter = make(
+  60 * 60 * 1000,
+  5,
+  "Too many email requests, please try again in an hour",
+);
