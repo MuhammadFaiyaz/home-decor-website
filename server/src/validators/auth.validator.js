@@ -36,3 +36,15 @@ export const loginValidator = z.object({
       .min(1, "Password must be at least 8 characters"),
   }),
 });
+
+const token = z.string({error: 'Token is required'}).regex(/^[a-f0-9]{64}$/, 'Invalid token');
+
+export const forgotPasswordValidator = z.object({
+  body: z.object({ email }),
+});
+export const verifyEmailValidator = z.object({
+  body: z.object({ token }),
+});
+export const resetPasswordValidator = z.object({
+  body: z.object({ token, password }),
+});
