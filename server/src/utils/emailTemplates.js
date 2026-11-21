@@ -18,13 +18,13 @@ const layout = ({ name, intro, buttonText, link, outro }) => `
   <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717">
     <h2 style="margin:0 0 16px">Home Décor</h2>
     <p>Hi ${escapeHtml(name)},</p>
-    <p>${intro}</p>
+    <p>${escapeHtml(intro)}</p>
     <p style="margin:24px 0">
-      <a href="${link}" style="background:#C8102E;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">
-        ${buttonText}
+      <a href="${escapeHtml(link)}" style="background:#C8102E;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">
+        ${escapeHtml(buttonText)}
       </a>
     </p>
-    <p style="color:#6B6B6B;font-size:14px">${outro}</p>
+    <p style="color:#6B6B6B;font-size:14px">${escapeHtml(outro)}</p>
     <p style="color:#6B6B6B;font-size:12px;word-break:break-all">If the button does not work, copy this link: ${link}</p>
   </div>`;
 
