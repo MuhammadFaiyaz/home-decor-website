@@ -8,7 +8,10 @@ import userModel from "../models/user.model.js";
 import { hashToken } from "../models/user.model.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/AppError.js";
-import { sendVerificationEmail } from "../utils/emailTemplates.js";
+import {
+  sendPasswordResetEmail,
+  sendVerificationEmail,
+} from "../utils/emailTemplates.js";
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCK_TIME_MS = 15 * 60 * 1000; // 15 minutes
@@ -43,7 +46,7 @@ export const registerController = catchAsync(async (req, res) => {
   if (exists)
     throw new AppError("An account with this email already exists", 409);
 
-  const user = await userModel.create({ name, email, password });
+  const user = await userModel({ name, email, password });
   const rawToken = user.createEmailVerificationToken();
   await user.save();
 
@@ -180,7 +183,82 @@ export const logoutController = catchAsync(async (req, res) => {
   }
 });
 
-export const verifyEmailController = catchAsync()
-export const resendVerificationController = catchAsync()
-export const forgotPasswordController = catchAsync()
-export const resetPasswordController = catchAsync()
+// POST /auth/verify-email  { token }
+export const verifyEmailController = catchAsync(async (req, res) => {
+  const user = await userModel
+    .findOne({
+      emailVerificationToken: hashToken(req.body.token),
+      emailVerificationExpires: { $gt: new Date() },
+    })
+    .select("+emailVerificationToken +emailVerificationExpires");
+
+  if (!user)
+    throw new AppError("Verification link is invalid or has expired", 400);
+
+  user.isVerified = true;
+  user.emailVerificationToken = undefined;
+  user.emailVerificationExpires = undefined;
+  await user.save();
+
+  res.json({ success: true, message: "Email verified" });
+});
+
+// POST /auth/resend-verification  (logged in)
+export const resendVerificationController = catchAsync(async (req, res) => {
+  const user = req.user;
+  if (user.isVerified) throw new AppError("Email is already verified", 400);
+
+  const rawToken = user.createEmailVerificationToken();
+  await user.save();
+
+  await sendVerificationEmail(user, rawToken);
+  res.json({ success: true, message: "Verification email sent" });
+});
+
+const FORGOT_MESSAGE =
+  "If an account exists for that email, a reset link has been sent.";
+
+// POST /auth/forgot-password  { email }
+export const forgotPasswordController = catchAsync(async (req, res) => {
+  const user = await userModel.findOne({
+    email: req.body.email,
+    isActive: true,
+  });
+  if (user) {
+    const rawToken = user.createPasswordResetToken();
+    await user.save({ validateBeforeSave: false });
+
+    await sendPasswordResetEmail(user, rawToken).catch((err) =>
+      console.error("Password reset email failed:", err.message),
+    );
+  }
+  // Same answer whether or not the account exists
+  res.json({ success: true, message: FORGOT_MESSAGE });
+});
+
+// POST /auth/reset-password  { token, password }
+export const resetPasswordController = catchAsync(async (req, res) => {
+  const { token, password } = req.body;
+
+  const user = await userModel
+    .findOne({
+      passwordResetToken: hashToken(token),
+      passwordResetExpires: { $gt: new Date() },
+    })
+    .select(
+      "+passwordResetToken +passwordResetExpires +refreshTokens +loginAttempts +lockUntil",
+    );
+  if (!user) throw new AppError("Reset link is invalid or has expired", 400);
+
+  user.password = password; // plain here, pre('save') hashes it
+  user.passwordResetToken = undefined;
+  user.passwordResetExpires = undefined;
+  user.refreshTokens = []; // log out every device
+  user.loginAttempts = 0;
+  user.lockUntil = undefined;
+  user.isVerified = true; // they proved they own this inbox
+  await user.save(); // .save(), never findOneAndUpdate (our block hook)
+  
+  res.clearCookie("refreshToken", clearCookieOptions);
+  res.json({ success: true, message: "Password updated. Please log in." });
+});
