@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { resendVerificationRequest } from "../../api/auth.api.js";
 import { parseAxiosError } from "../../api/axios";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -9,7 +10,7 @@ const VerifyEmailBanner = () => {
   const [status, setStatus] = useState("idle"); //idle | sending | sent | error
   const [message, setMessage] = useState("");
 
-  if (!usre || user.isVerified) return null;
+  if (!user || user.isVerified) return null;
 
   const resend = async () => {
     setStatus("sending");
