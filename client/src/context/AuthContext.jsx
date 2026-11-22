@@ -74,9 +74,15 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
     }
   }, []);
+
+  const refreshUser = useCallback(async()=>{
+    const res = await getMeRequest();
+    setUser(res.data.data.user);
+  },[])
   const value = useMemo(
-    ()=> ({user, loading, isAuthenticated: Boolean(user), login, logout, register}),
-    [user, loading, login, logout, register]
+    ()=> ({user, loading, isAuthenticated: Boolean(user), login, logout, register,refreshUser}),
+    [user, loading, login, logout, register, refreshUser]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
+
