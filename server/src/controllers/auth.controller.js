@@ -46,7 +46,7 @@ export const registerController = catchAsync(async (req, res) => {
   if (exists)
     throw new AppError("An account with this email already exists", 409);
 
-  const user = await userModel({ name, email, password });
+  const user = new userModel({ name, email, password });
   const rawToken = user.createEmailVerificationToken();
   await user.save();
 
@@ -55,10 +55,9 @@ export const registerController = catchAsync(async (req, res) => {
     console.error("Verification email failed:", err.message),
   );
 
-  // Email verification is added in Step 9
   res.status(201).json({
     success: true,
-    message: "Account created successfully",
+    message: "Account created. Please check your email to verify it.",
     data: { user },
   });
 });
