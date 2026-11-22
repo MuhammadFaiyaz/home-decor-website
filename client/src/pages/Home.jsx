@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import Button from "../components/ui/Button.jsx";
 import { useAuth } from "../hooks/useAuth.js";
+import VerifyEmailBanner from "../components/auth/VerifyEmailBanner.jsx";
 
 const Home = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -14,6 +15,7 @@ const Home = () => {
             <span className="font-medium text-ink">{user.name}</span> (
             {user.email})
           </p>
+          <VerifyEmailBanner/>
           <Link to="/profile" className="text-blood hover:underline">
             View profile
           </Link>
