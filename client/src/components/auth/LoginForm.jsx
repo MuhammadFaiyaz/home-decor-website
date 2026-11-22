@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { parseAxiosError } from "../../api/axios.js";
 import { useAuth } from "../../hooks/useAuth.js";
 import { loginSchema } from "../../utils/validators.js";
@@ -62,6 +62,14 @@ const LoginForm = () => {
         error={errors.password?.message}
         {...register("password")}
       />
+      <div className="text-right">
+        <Link
+          to="/forgot-password"
+          className="text-sm font-medium text-blood hover:underline"
+        >
+          Forgot password?
+        </Link>
+      </div>
 
       <Button type="submit" fullWidth loading={isSubmitting}>
         Log in
