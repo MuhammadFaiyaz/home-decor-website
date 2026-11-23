@@ -38,7 +38,7 @@ const VerifyEmailBanner = () => {
       className="w-full text-left"
     >
       <p>We sent a link to {user.email}.</p>
-      {status === "error" && <p className="mt-1">{error}</p>}
+      {status === "error" && <p className="mt-1">{message}</p>}
 
       <Button
         variant="ghost"

@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { resetPasswordSchema } from "../../utils/validators.js";
 import { Link, useParams } from "react-router";
 import { useState } from "react";
-import { resendVerificationRequest } from "../../api/auth.api.js";
+import {  resetPasswordRequest } from "../../api/auth.api.js";
 import { parseAxiosError } from "../../api/axios.js";
 import Alert from "../ui/Alert.jsx";
 import Input from "../ui/Input.jsx";
@@ -24,17 +24,17 @@ const ResetPasswordForm = () => {
   const onSubmit = async ({ password }) => {
     setServerError("");
     try {
-      await resendVerificationRequest({ token, password });
+      await resetPasswordRequest({ token, password });
       setDone(true);
     } catch (error) {
       const { message, errors: fieldErrors } = parseAxiosError(error);
       const passwordError = fieldErrors.find((e) => e.field === "password");
       if (passwordError) {
-        setServerError("password", { message: passwordError.message });
+        setError("password", { message: passwordError.message });
       } else if (error.response?.status === 400) {
-        setServerError("This reset link is invalid or has expired.");
+        setError("This reset link is invalid or has expired.");
       } else {
-        setServerError(message);
+        setError(message);
       }
     }
   };
