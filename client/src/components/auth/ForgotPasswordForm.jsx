@@ -1,10 +1,12 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { forgotPasswordSchema } from "../../utils/validators.js";
 import { forgotPasswordRequest } from "../../api/auth.api.js";
 import { parseAxiosError } from "../../api/axios.js";
 import Alert from "../ui/Alert.jsx";
 import Input from "../ui/Input.jsx";
+import Button from "../ui/Button.jsx";
 
 const ForgotPasswordForm = () => {
   const [serverError, setServerError] = useState("");
@@ -16,11 +18,11 @@ const ForgotPasswordForm = () => {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(forgotPasswordSchema) });
 
-  const onSubmit = async (value) => {
+  const onSubmit = async (values) => {
     setServerError("");
     try {
-      await forgotPasswordRequest();
-      setSent();
+      await forgotPasswordRequest(values);
+      setSent(true);
     } catch (error) {
       setServerError(parseAxiosError(error).message);
     }
