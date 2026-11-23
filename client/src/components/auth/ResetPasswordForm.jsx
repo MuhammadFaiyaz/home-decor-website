@@ -32,9 +32,9 @@ const ResetPasswordForm = () => {
       if (passwordError) {
         setError("password", { message: passwordError.message });
       } else if (error.response?.status === 400) {
-        setError("This reset link is invalid or has expired.");
+        setServerError("This reset link is invalid or has expired.");
       } else {
-        setError(message);
+        setServerError(message);
       }
     }
   };
