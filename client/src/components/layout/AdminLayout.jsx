@@ -42,12 +42,12 @@ const AdminLayout = () => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    return document.removeEventListener("keydown", onKey);
+    return ()=> document.removeEventListener("keydown", onKey);
   }, [open]);
 
   const handleLogout = async () => {
-    await logout();
     navigate("/", { replace: true });
+    await logout().catch(()=>{}); // state is cleared in finally, even if the request fails
   };
 
   return (
@@ -57,7 +57,7 @@ const AdminLayout = () => {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open-menu"
+          aria-label="Open menu"
           aria-expanded={open}
           aria-controls="admin-sidebar"
           className="flex size-12 items-center justify-center rounded-lg text-admin-ink hover:bg-admin-bg"
@@ -99,14 +99,14 @@ const AdminLayout = () => {
         </Link>
 
         <nav aria-label="Admin" className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
               className={linkClass}
-            />;
-          })}
+            />
+          ))}
 
           <span
             aria-disabled="true"
