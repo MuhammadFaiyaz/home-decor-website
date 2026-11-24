@@ -1,9 +1,8 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { cn } from "../../utils/cn.js";
 import Button from "../ui/Button.jsx";
-
 
 const NAV_ITEMS = [
   { to: "/admin/products", label: "Products" },
@@ -37,17 +36,48 @@ const AdminLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
+  const menuButtonRef = useRef();
+  const asideRef = useRef();
+
   // Escape closes the mobile drawer
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+
+    // Short wait so the drawer is visible before it receives focus
+    const focusTimer = setTimeout(() => {
+      asideRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    }, 50);
+
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return ()=> document.removeEventListener("keydown", onKey);
+
+    // Stop the page behind the drawer from scrolling
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      (clearTimeout(focusTimer),
+        document.removeEventListener("keydown", onKey));
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
+
+  // If the screen grows to laptop size, close the drawer (the sidebar is permanent there)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width:1024px)");
+    const onChange = (e) => e.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const handleLogout = async () => {
     navigate("/", { replace: true });
-    await logout().catch(()=>{}); // state is cleared in finally, even if the request fails
+    await logout().catch(() => {}); // state is cleared in finally, even if the request fails
   };
 
   return (
@@ -69,22 +99,28 @@ const AdminLayout = () => {
         </span>
       </header>
 
-      {/* Backdrop behind the drawer */}
-      {open && (
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close menu"
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-        />
-      )}
+      <button
+        type="button"
+        tabIndex={open ? 0 : -1}
+        aria-hidden={!open}
+        onClick={() => setOpen(false)}
+        aria-label="Close menu"
+        className={cn(
+          "fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ease-out motion-reduce:transition-none lg:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+      />
 
       <aside
         id="admin-sidebar"
+        ref={asideRef}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-6 border-r border-admin-line bg-surface p-4 transition-[transform,visibility] duration-200 motion-reduce:transition-none",
-          "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:shrink-0 lg:translate-x-0 2xl:w-64",
-          open ? "visible translate-x-0" : "invisible -translate-x-full",
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto overscroll-contain border-r border-admin-line bg-surface p-4",
+          "transition-[translate,visibility] motion-reduce:transition-none",
+          open
+            ? "visible translate-x-0 shadow-2xl duration-300 ease-out"
+            : "invisible -translate-x-full duration-200 ease-in",
+          "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:shadow-none 2xl:w-64",
         )}
       >
         <Link
