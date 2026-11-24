@@ -12,7 +12,7 @@ const NAV_ITEMS = [
 
 const linkClass = ({ isActive }) =>
   cn(
-    "block rounded-lg px-3.5 py-2.5 text-sm transition",
+    "block rounded-lg px-3.5 py-3 text-sm transition",
     isActive
       ? "bg-blood-soft font-semibold text-blood"
       : "text-admin-text hover:bg-admin-bg hover:text-admin-ink",
@@ -82,7 +82,7 @@ const AdminLayout = () => {
       <aside
         id="admin-sidebar"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-6 border-r border-admin-line bg-surface p-4 transition-[transform,visibility] duration-200",
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-6 border-r border-admin-line bg-surface p-4 transition-[transform,visibility] duration-200 motion-reduce:transition-none",
           "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:shrink-0 lg:translate-x-0 2xl:w-64",
           open ? "visible translate-x-0" : "invisible -translate-x-full",
         )}
@@ -105,12 +105,14 @@ const AdminLayout = () => {
               to={item.to}
               onClick={() => setOpen(false)}
               className={linkClass}
-            />
+            >
+              {item.label}
+            </NavLink>
           ))}
 
           <span
             aria-disabled="true"
-            className="block cursor-not-allowed px-3.5 py-2.5 text-sm text-admin-soft"
+            className="block cursor-not-allowed px-3.5 py-3 text-sm text-admin-soft"
           >
             Orders (soon)
           </span>
@@ -118,7 +120,7 @@ const AdminLayout = () => {
           <Link
             to="/"
             onClick={() => setOpen(false)}
-            className="block rounded-lg px-3.5 py-2.5 text-sm text-admin-text hover:bg-admin-bg hover:text-admin-ink"
+            className="block rounded-lg px-3.5 py-3 text-sm text-admin-text hover:bg-admin-bg hover:text-admin-ink"
           >
             Back to shop
           </Link>
