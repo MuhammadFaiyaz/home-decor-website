@@ -15,10 +15,15 @@ const Home = () => {
             <span className="font-medium text-ink">{user.name}</span> (
             {user.email})
           </p>
-          <VerifyEmailBanner/>
+          <VerifyEmailBanner />
           <Link to="/profile" className="text-blood hover:underline">
             View profile
           </Link>
+            {user.role === "admin" && (
+              <Link to="/admin/products" className="text-blood hover:underline">
+                Admin panel
+              </Link>
+            )}
           <Button onClick={logout} variant="secondary">
             Log out
           </Button>
