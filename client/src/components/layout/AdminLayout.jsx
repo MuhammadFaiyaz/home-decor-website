@@ -31,6 +31,20 @@ const MenuIcon = () => (
   </svg>
 );
 
+const CloseIcon = () => (
+  <svg
+    className="size-6"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+);
+
 const AdminLayout = () => {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
@@ -45,14 +59,11 @@ const AdminLayout = () => {
 
     // Short wait so the drawer is visible before it receives focus
     const focusTimer = setTimeout(() => {
-      asideRef.current?.querySelector("a")?.focus({ preventScroll: true });
+      asideRef.current?.querySelector("button")?.focus({ preventScroll: true });
     }, 50);
 
     const onKey = (e) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
+      if (e.key === "Escape") closeDrawer()
     };
     document.addEventListener("keydown", onKey);
 
@@ -74,6 +85,12 @@ const AdminLayout = () => {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  // Closes the drawer and gives focus back to the menu button
+const closeDrawer = () => {
+  setOpen(false);
+  menuButtonRef.current?.focus();
+};
 
   const handleLogout = async () => {
     navigate("/", { replace: true });
@@ -101,10 +118,9 @@ const AdminLayout = () => {
 
       <button
         type="button"
-        tabIndex={open ? 0 : -1}
-        aria-hidden={!open}
-        onClick={() => setOpen(false)}
-        aria-label="Close menu"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={closeDrawer}
         className={cn(
           "fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ease-out motion-reduce:transition-none lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
@@ -123,16 +139,28 @@ const AdminLayout = () => {
           "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:shadow-none 2xl:w-64",
         )}
       >
-        <Link
-          to="/admin/products"
-          onClick={() => setOpen(false)}
-          className="px-3.5 font-serif text-xl font-semibold text-admin-ink"
-        >
-          Home Décor
-          <span className="block font-sans text-xs font-medium text-admin-soft">
-            Admin
-          </span>
-        </Link>
+        <div className="flex items-start justify-between gap-2">
+  <Link
+    to="/admin/products"
+    onClick={() => setOpen(false)}
+    className="px-3.5 font-serif text-xl font-semibold text-admin-ink"
+  >
+    Home Décor
+    <span className="block font-sans text-xs font-medium text-admin-soft">
+      Admin
+    </span>
+  </Link>
+
+  {/* Mobile and tablet only: the sidebar is permanent on laptop */}
+  <button
+    type="button"
+    onClick={closeDrawer}
+    aria-label="Close menu"
+    className="-mr-2 -mt-2 flex size-12 shrink-0 items-center justify-center rounded-lg text-admin-soft hover:bg-admin-bg hover:text-admin-ink lg:hidden"
+  >
+    <CloseIcon />
+  </button>
+</div>
 
         <nav aria-label="Admin" className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => (
