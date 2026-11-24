@@ -2,12 +2,15 @@ import { Link } from "react-router";
 import Button from "../components/ui/Button.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import VerifyEmailBanner from "../components/auth/VerifyEmailBanner.jsx";
+import Brand from "../components/ui/Brand.jsx";
 
 const Home = () => {
   const { user, isAuthenticated, logout } = useAuth();
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-4xl font-semibold">Home Décor</h1>
+      <h1 className="text-4xl">
+  <Brand />
+</h1>
       {isAuthenticated ? (
         <>
           <p className="text-ink-soft">

@@ -2,43 +2,43 @@
 
 @theme {
   /* White theme */
-  --color-surface: #FFFFFF;
-  --color-muted: #F7F7F7;
-  --color-line: #E5E5E5;
+  --color-surface: #ffffff;
+  --color-muted: #f7f7f7;
+  --color-line: #e5e5e5;
 
   /* Text */
   --color-ink: #171717;
-  --color-ink-soft: #6B6B6B;
+  --color-ink-soft: #6b6b6b;
 
   /* Brand: blood red */
-  --color-blood: #C8102E;
-  --color-blood-dark: #A00D25;
-  --color-blood-deep: #7F0A1D;
+  --color-blood: #c8102e;
+  --color-blood-dark: #a00d25;
+  --color-blood-deep: #7f0a1d;
 
   /* Status colors */
-  --color-success: #15803D;
-  --color-success-soft: #F0FDF4;
-  --color-warning: #B45309;
-  --color-warning-soft: #FFFBEB;
-  --color-danger: #B91C1C;
-  --color-danger-soft: #FEF2F2;
-  --color-info: #1D4ED8;
-  --color-info-soft: #EFF6FF;
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-soft: #eff6ff;
 
   /* Fonts */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 
   --font-brand: "Marcellus", "Playfair Display", ui-serif, Georgia, serif;
---font-bangla: "Tiro Bangla", "Noto Serif Bengali", ui-serif, serif;
+  --font-bangla: "Tiro Bangla", "Noto Serif Bengali", ui-serif, serif;
 
-    /* Admin panel neutrals */
-  --color-admin-bg: #F9FAFB;
-  --color-admin-line: #E5E7EB;
+  /* Admin panel neutrals */
+  --color-admin-bg: #f9fafb;
+  --color-admin-line: #e5e7eb;
   --color-admin-ink: #111827;
   --color-admin-text: #374151;
-  --color-admin-soft: #6B7280;
-  --color-blood-soft: #FEF2F2;
+  --color-admin-soft: #6b7280;
+  --color-blood-soft: #fef2f2;
 }
 
 @layer base {

@@ -63,7 +63,7 @@ const AdminLayout = () => {
     }, 50);
 
     const onKey = (e) => {
-      if (e.key === "Escape") closeDrawer()
+      if (e.key === "Escape") closeDrawer();
     };
     document.addEventListener("keydown", onKey);
 
@@ -87,10 +87,10 @@ const AdminLayout = () => {
   }, []);
 
   // Closes the drawer and gives focus back to the menu button
-const closeDrawer = () => {
-  setOpen(false);
-  menuButtonRef.current?.focus();
-};
+  const closeDrawer = () => {
+    setOpen(false);
+    menuButtonRef.current?.focus();
+  };
 
   const handleLogout = async () => {
     navigate("/", { replace: true });
@@ -140,27 +140,27 @@ const closeDrawer = () => {
         )}
       >
         <div className="flex items-start justify-between gap-2">
-  <Link
-    to="/admin/products"
-    onClick={() => setOpen(false)}
-    className="px-3.5 font-serif text-xl font-semibold text-admin-ink"
-  >
-    Home Décor
-    <span className="block font-sans text-xs font-medium text-admin-soft">
-      Admin
-    </span>
-  </Link>
+          <Link
+            to="/admin/products"
+            onClick={() => setOpen(false)}
+            className="px-3.5 text-xl text-admin-ink"
+          >
+            <Brand />
+            <span className="mt-1 block font-sans text-xs font-medium text-admin-soft">
+              Admin
+            </span>
+          </Link>
 
-  {/* Mobile and tablet only: the sidebar is permanent on laptop */}
-  <button
-    type="button"
-    onClick={closeDrawer}
-    aria-label="Close menu"
-    className="-mr-2 -mt-2 flex size-12 shrink-0 items-center justify-center rounded-lg text-admin-soft hover:bg-admin-bg hover:text-admin-ink lg:hidden"
-  >
-    <CloseIcon />
-  </button>
-</div>
+          {/* Mobile and tablet only: the sidebar is permanent on laptop */}
+          <button
+            type="button"
+            onClick={closeDrawer}
+            aria-label="Close menu"
+            className="-mr-2 -mt-2 flex size-12 shrink-0 items-center justify-center rounded-lg text-admin-soft hover:bg-admin-bg hover:text-admin-ink lg:hidden"
+          >
+            <CloseIcon />
+          </button>
+        </div>
 
         <nav aria-label="Admin" className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => (
