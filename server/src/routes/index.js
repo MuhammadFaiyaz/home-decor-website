@@ -7,7 +7,7 @@ import uploadRouter from './upload.routes.js';
 const router = Router();
 
 router.get("/", (req,res)=> {
-  res.json({status: 'ok', message: 'Home Decor API is running' })
+  res.json({status: 'ok', message: 'PURON API is running' })
 })
 
 router.use('/auth', authRouter)

@@ -16,7 +16,7 @@ const escapeHtml = (value) =>
 
 const layout = ({ name, intro, buttonText, link, outro }) => `
   <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717">
-    <h2 style="margin:0 0 16px">Home Décor</h2>
+    <h2 style="margin:0 0 16px">PURON</h2>
     <p>Hi ${escapeHtml(name)},</p>
     <p>${escapeHtml(intro)}</p>
     <p style="margin:24px 0">
