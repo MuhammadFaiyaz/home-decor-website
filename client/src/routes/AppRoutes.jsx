@@ -10,9 +10,8 @@ import ForgotPassword from "../pages/ForgotPassword.jsx";
 import ResetPassword from "../pages/ResetPassword.jsx";
 import VerifyEmail from "../pages/VerifyEmail.jsx";
 import AdminRoute from "./AdminRoute.jsx";
-import AdminLayout from "../components/layout/AdminLayout.jsx";
-import AdminProducts from "../pages/admin/AdminProducts.jsx";
-import AdminCategories from "../pages/admin/AdminCategories.jsx";
+
+const page = (loader) => async () => ({ Component: (await loader()).default });
 
 const router = createBrowserRouter([
   // Public: anyone
@@ -39,11 +38,11 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/admin",
-        element: <AdminLayout />,
+        lazy:page(()=> import('../components/layout/AdminLayout.jsx')),
         children: [
           { index: true, element: <Navigate to="/admin/products" replace /> },
-          { path: "products", element: <AdminProducts /> },
-          { path: "categories", element: <AdminCategories /> },
+          { path: "products", lazy:page(()=>import('../pages/admin/AdminProducts.jsx')) },
+          { path: "categories", lazy:page(()=>import('../pages/admin/AdminCategories.jsx')) },
         ],
       },
     ],
