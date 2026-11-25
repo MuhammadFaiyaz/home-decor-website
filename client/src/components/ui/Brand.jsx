@@ -1,24 +1,21 @@
 import { cn } from "../../utils/cn.js";
 
 const SOURCES = {
-  dark: { mark: "/logo-mark.svg", full: "/logo.svg" },
-  light: { mark: "/logo-mark-white.svg", full: "/logo-white.svg" },
+  dark: "/logo.svg", // green logo for white and off-white backgrounds
+  light: "/logo-white.svg" ,// white logo for green backgrounds
 };
 
-// Width and height attributes reserve the space, so the page does not jump when the logo loads.
-// Size it from outside with a height class, e.g. className="h-8".
-const SIZES = {
-  mark: { width: 351, height: 150 },
-  full: { width: 359, height: 226 },
-};
-const Brand = ({ variant = "dark", full = false, className }) => {
+// The SVG viewBox is 805 x 171. Width and height reserve the space so the page does not
+// jump while the image loads. Set the real size with a height class, e.g. className="h-8"
+
+const Brand = ({ variant = "dark", className }) => {
   const kind = full ? "full" : "mark";
   return (
      <img
-      src={variant === "white" ? "/logo-white.svg" : "/logo.svg"}
-      alt="PURON পূরণ"
-      width={SIZES[kind].width}
-      height={SIZES[kind].height}
+      src={SOURCES[variant]}
+      alt="PURON"
+      width={805}
+      height={171}
       decoding="async"
       className={cn("w-auto select-none", className)}
     />
