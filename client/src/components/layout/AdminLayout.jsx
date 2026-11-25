@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { cn } from "../../utils/cn.js";
 import Button from "../ui/Button.jsx";
+import Brand from "../ui/Brand.jsx";
 
 const NAV_ITEMS = [
   { to: "/admin/products", label: "Products" },
@@ -72,8 +73,8 @@ const AdminLayout = () => {
     document.body.style.overflow = "hidden";
 
     return () => {
-      (clearTimeout(focusTimer),
-        document.removeEventListener("keydown", onKey));
+      clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);
@@ -111,8 +112,9 @@ const AdminLayout = () => {
         >
           <MenuIcon />
         </button>
-        <span className="font-serif text-lg font-semibold text-admin-ink">
-          Admin
+        <span className="flex items-center gap-2">
+          <Brand className="h-7" />
+          <span className="text-xs font-medium text-admin-soft">Admin</span>
         </span>
       </header>
 
@@ -143,10 +145,11 @@ const AdminLayout = () => {
           <Link
             to="/admin/products"
             onClick={() => setOpen(false)}
-            className="px-3.5 text-xl text-admin-ink"
+            aria-label="PURON admin, products"
+            className="px-3.5"
           >
-            <Brand />
-            <span className="mt-1 block font-sans text-xs font-medium text-admin-soft">
+            <Brand className="h-9" />
+            <span className="mt-1 block text-xs font-medium text-admin-soft">
               Admin
             </span>
           </Link>

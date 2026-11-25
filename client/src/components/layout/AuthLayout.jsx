@@ -15,8 +15,12 @@ const AuthLayout = ({ title, subtitle, children, footer }) => (
         className="pointer-events-none absolute -bottom-40 -left-24 size-[30rem] rounded-full bg-white/[0.06]"
       />
 
-      <Link to="/" className="relative text-3xl 2xl:text-4xl">
-        <Brand />
+      <Link
+        to="/"
+        aria-label="PURON পূরণ, home"
+        className="relative inline-block"
+      >
+        <Brand variant="light" className="h-12 2xl:h-14" />
       </Link>
 
       <div className="relative max-w-xl">
@@ -37,8 +41,8 @@ const AuthLayout = ({ title, subtitle, children, footer }) => (
     <div className="flex min-h-screen flex-col">
       {/* Brand bar: mobile and tablet only */}
       <header className="bg-linear-to-r from-blood-deep to-blood px-4 py-4 text-white md:px-8 lg:hidden">
-        <Link to="/" className="text-2xl">
-          <Brand />
+        <Link to="/" aria-label="PURON পূরণ, home" className="inline-block">
+          <Brand variant="light" className="h-9" />
         </Link>
       </header>
 
@@ -54,7 +58,9 @@ const AuthLayout = ({ title, subtitle, children, footer }) => (
           <div className="mt-8">{children}</div>
 
           {footer && (
-            <div className="mt-6 text-center text-sm text-ink-soft">{footer}</div>
+            <div className="mt-6 text-center text-sm text-ink-soft">
+              {footer}
+            </div>
           )}
         </div>
       </main>
