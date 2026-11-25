@@ -39,7 +39,7 @@ const VerifyEmail = () => {
     <AuthLayout title="Email verification">
       {status === "loading" && (
         <div className="flex items-center gap-3 text-ink-soft">
-          <Spinner className="text-blood" /> Verifying your email...
+          <Spinner className="text-brand" /> Verifying your email...
         </div>
       )}
 

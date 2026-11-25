@@ -4,7 +4,7 @@ import Brand from "../ui/Brand.jsx";
 const AuthLayout = ({ title, subtitle, children, footer }) => (
   <div className="min-h-screen lg:grid lg:grid-cols-2">
     {/* Brand panel: laptop and up */}
-    <aside className="relative hidden overflow-hidden bg-linear-to-br from-blood-deep via-blood-dark to-blood p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16 2xl:p-20">
+    <aside className="relative hidden overflow-hidden bg-linear-to-br from-brand-deep via-brand-dark to-brand p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16 2xl:p-20">
       {/* Soft decorative circles */}
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ const AuthLayout = ({ title, subtitle, children, footer }) => (
     {/* Form side */}
     <div className="flex min-h-screen flex-col">
       {/* Brand bar: mobile and tablet only */}
-      <header className="bg-linear-to-r from-blood-deep to-blood px-4 py-4 text-white md:px-8 lg:hidden">
+      <header className="bg-linear-to-r from-brand-deep to-brand px-4 py-4 text-white md:px-8 lg:hidden">
         <Link to="/" aria-label="PURON পূরণ, home" className="inline-block">
           <Brand variant="light" className="h-9" />
         </Link>

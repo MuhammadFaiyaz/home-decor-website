@@ -23,7 +23,7 @@ const Profile = () => {
         </div>
       </dl>
 
-      <Link to="/" className="mt-6 inline-block text-blood hover:underline">
+      <Link to="/" className="mt-6 inline-block text-brand hover:underline">
         Back to home
       </Link>
     </main>

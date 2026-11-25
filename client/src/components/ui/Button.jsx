@@ -6,10 +6,10 @@ const base =
 
 const variants = {
   primary:
-    "bg-blood text-white hover:bg-blood-dark active:bg-blood-deep disabled:bg-muted disabled:text-ink-soft",
+    "bg-brand text-white hover:bg-brand-dark active:bg-brand-deep disabled:bg-muted disabled:text-ink-soft",
   secondary:
-    "border border-line bg-surface text-ink hover:border-blood hover:text-blood disabled:bg-muted disabled:text-ink-soft",
-  ghost: "h-auto px-0 text-blood hover:underline disabled:text-ink-soft",
+    "border border-line bg-surface text-ink hover:border-brand hover:text-brand disabled:bg-muted disabled:text-ink-soft",
+  ghost: "h-auto px-0 text-brand hover:underline disabled:text-ink-soft",
   danger:
   'border border-danger/30 bg-surface text-danger hover:bg-danger-soft disabled:bg-muted disabled:text-ink-soft',
 };

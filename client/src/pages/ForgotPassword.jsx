@@ -7,7 +7,7 @@ const ForgotPassword = () => (
     title="Forgot your password?"
     subtitle="Enter your email and we will send you a reset link."
     footer={
-      <Link to="/login" className="font-medium text-blood hover:underline">
+      <Link to="/login" className="font-medium text-brand hover:underline">
         Back to login
       </Link>
     }

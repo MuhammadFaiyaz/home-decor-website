@@ -14,7 +14,7 @@ const linkClass = ({ isActive }) =>
   cn(
     "block rounded-lg px-3.5 py-3 text-sm transition",
     isActive
-      ? "bg-blood-soft font-semibold text-blood"
+      ? "bg-brand-soft font-semibold text-brand"
       : "text-admin-text hover:bg-admin-bg hover:text-admin-ink",
   );
 

@@ -9,7 +9,7 @@ function App() {
   // Wait until the session is restored, otherwise logged-in users flash the login page
   if (loading)
     return (
-      <div className="flex min-h-screen items-center justify-center text-blood">
+      <div className="flex min-h-screen items-center justify-center text-brand">
         <Spinner className="size-8" />
       </div>
     );

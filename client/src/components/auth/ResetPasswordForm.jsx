@@ -48,7 +48,7 @@ const ResetPasswordForm = () => {
         </Alert>
         <Link
           to="/login"
-          className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-blood px-6 font-medium tracking-wide text-white transition hover:bg-blood-dark active:bg-blood-deep"
+          className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand px-6 font-medium tracking-wide text-white transition hover:bg-brand-dark active:bg-brand-deep"
         >
           Go to login
         </Link>

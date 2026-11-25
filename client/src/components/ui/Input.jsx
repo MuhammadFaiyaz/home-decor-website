@@ -56,7 +56,7 @@ const Input = ({
             isPassword && "pr-12",
             error
               ? "border-danger focus:border-danger focus:ring-danger/20"
-              : "border-line focus:border-blood focus:ring-blood/20",
+              : "border-line focus:border-brand focus:ring-brand/20",
           )}
         />
         {isPassword && (

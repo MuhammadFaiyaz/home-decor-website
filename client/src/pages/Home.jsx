@@ -19,11 +19,11 @@ const Home = () => {
             {user.email})
           </p>
           <VerifyEmailBanner />
-          <Link to="/profile" className="text-blood hover:underline">
+          <Link to="/profile" className="text-brand hover:underline">
             View profile
           </Link>
             {user.role === "admin" && (
-              <Link to="/admin/products" className="text-blood hover:underline">
+              <Link to="/admin/products" className="text-brand hover:underline">
                 Admin panel
               </Link>
             )}
@@ -35,13 +35,13 @@ const Home = () => {
         <div className="flex w-full flex-col gap-3">
           <Link
             to="/login"
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-blood font-medium text-white hover:bg-blood-dark"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-brand font-medium text-white hover:bg-brand-dark"
           >
             Log in
           </Link>
           <Link
             to="/signup"
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-line font-medium hover:border-blood hover:text-blood"
+            className="inline-flex h-12 items-center justify-center rounded-lg border border-line font-medium hover:border-brand hover:text-brand"
           >
             Sign up
           </Link>

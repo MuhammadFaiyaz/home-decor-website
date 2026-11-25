@@ -9,7 +9,7 @@ const Signup = () => (
     footer={
       <>
         Already have an account?{' '}
-        <Link to="/login" className="font-medium text-blood hover:underline">
+        <Link to="/login" className="font-medium text-brand hover:underline">
           Log in
         </Link>
       </>
