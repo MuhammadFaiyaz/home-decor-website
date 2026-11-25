@@ -5,6 +5,8 @@ export const fetchAdminProducts = async (params) => {
   return { products: data.data.products, meta: data.meta };
 };
 
-// Soft delete and restore both use the same PATCH
+/* Shows or hides a product in the shop.
+ isActive = false hides it (a soft delete: the product and its past orders stay in the database).
+ isActive = true shows it again.*/
 export const setProductActive = (id, isActive) => api.patch("/products/:id");
 
