@@ -1,17 +1,28 @@
 import { cn } from "../../utils/cn.js";
 
-const Brand = ({ className }) => (
-  <span
-    className={cn("inline-flex items-baseline gap-2.5 leading-none", className)}
-  >
-    <span className="font-brand font-normal tracking-[0.2em]">PURON</span>
-    <span
-      lang="bn"
-      className="font-bangla text-[0.85em] font-normal tracking-normal opacity-90"
-    >
-      পূরণ
-    </span>
-  </span>
-);
+const SOURCES = {
+  dark: { mark: "/logo-mark.svg", full: "/logo.svg" },
+  light: { mark: "/logo-mark-white.svg", full: "/logo-white.svg" },
+};
+
+// Width and height attributes reserve the space, so the page does not jump when the logo loads.
+// Size it from outside with a height class, e.g. className="h-8".
+const SIZES = {
+  mark: { width: 351, height: 150 },
+  full: { width: 359, height: 226 },
+};
+const Brand = ({ variant = "dark", full = false, className }) => {
+  const kind = full ? "full" : "mark";
+  return (
+     <img
+      src={SOURCES[variant][kind]}
+      alt="PURON পূরণ"
+      width={SIZES[kind].width}
+      height={SIZES[kind].height}
+      decoding="async"
+      className={cn("w-auto select-none", className)}
+    />
+  )
+};
 
 export default Brand;
