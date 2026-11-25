@@ -10,6 +10,8 @@ const variants = {
   secondary:
     "border border-line bg-surface text-ink hover:border-blood hover:text-blood disabled:bg-muted disabled:text-ink-soft",
   ghost: "h-auto px-0 text-blood hover:underline disabled:text-ink-soft",
+  danger:
+  'border border-danger/30 bg-surface text-danger hover:bg-danger-soft disabled:bg-muted disabled:text-ink-soft',
 };
 
 const Button = ({
