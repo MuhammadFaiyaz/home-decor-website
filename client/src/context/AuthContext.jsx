@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { useQueryClient } from "@tanstack/react-query";
+
 import {
   getMeRequest,
   loginRequest,
@@ -24,6 +26,7 @@ export const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true); // true while restoring the session
+  const queryClient  = useQueryClient()
 
   // Session restore on app load: refresh, then fetch the user
   useEffect(() => {
@@ -51,8 +54,9 @@ export const AuthProvider = ({ children }) => {
     setAuthFailureHandler(() => {
       setAccessToken(null);
       setUser(null);
+      queryClient.clear()
     });
-  }, []);
+  }, [queryClient]);
 
   const login = useCallback(async (credentials) => {
     const res = await loginRequest(credentials);
@@ -72,6 +76,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setAccessToken(null);
       setUser(null);
+      queryClient.clear()
     }
   }, []);
 
