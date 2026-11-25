@@ -15,7 +15,7 @@ const Brand = ({ variant = "dark", full = false, className }) => {
   const kind = full ? "full" : "mark";
   return (
      <img
-      src={SOURCES[variant][kind]}
+      src={variant === "white" ? "/logo-white.svg" : "/logo.svg"}
       alt="PURON পূরণ"
       width={SIZES[kind].width}
       height={SIZES[kind].height}
