@@ -29,9 +29,6 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 
-  --font-brand: "Marcellus", "Playfair Display", ui-serif, Georgia, serif;
-  --font-bangla: "Galada", "Noto Serif Bengali", ui-serif, serif;
-
   /* Admin panel neutrals */
   --color-admin-bg: #f9fafb;
   --color-admin-line: #e5e7eb;
