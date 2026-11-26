@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Button from "../components/ui/Button.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import VerifyEmailBanner from "../components/auth/VerifyEmailBanner.jsx";
@@ -6,6 +6,12 @@ import Brand from "../components/ui/Brand.jsx";
 
 const Home = () => {
   const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    navigate("/", { replace: true });
+    await logout().catch(() => {}); // state is cleared in finally, even if the request fails
+  };
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
       <h1>
@@ -27,7 +33,7 @@ const Home = () => {
               Admin panel
             </Link>
           )}
-          <Button onClick={logout} variant="secondary">
+          <Button onClick={handleLogout} variant="secondary">
             Log out
           </Button>
         </>
