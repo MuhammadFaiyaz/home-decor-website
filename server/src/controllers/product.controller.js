@@ -141,7 +141,9 @@ export const updateProductController = catchAsync(async (req, res) => {
 
   const before = product.images.map((img) => img.publicId);
 
-  Object.assign(product, req.body);
+  const {sku,...rest} = req.body
+  Object.assign(product,rest)
+  if(sku !== undefined) product.sku = sku || undefined
   await product.save(); // validators run here, including compareAtPrice > price
 
   // Delete images the admin removed or replaced (after a successful save)
