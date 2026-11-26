@@ -12,7 +12,7 @@ const transporter = env.smtp.host
 
 export const sendEmail = async ({ to, subject, text, html }) => {
   if (!transporter) {
-    if (env.isProd) throw new Error('SMTP is not configured');
+    if (env.isProduction) throw new Error('SMTP is not configured');
     console.log(`\n[email:dev] To: ${to}\nSubject: ${subject}\n${text}\n`);
     return;
   }

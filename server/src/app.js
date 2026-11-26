@@ -10,7 +10,7 @@ import { apiLimiter } from './middleware/rateLimiter.middleware.js';
 
 const app = express()
 // Behind a proxy (Render, Nginx, etc.) so rate limiting sees the real IP
-if (env.isProd) app.set('trust proxy', 1);
+if (env.isProduction) app.set('trust proxy', 1);
 app.use(helmet())
 app.use(cors({
   origin: env.clientUrl,
