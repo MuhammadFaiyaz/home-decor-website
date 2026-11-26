@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isCommonPassword } from "../utils/commonPasswords";
+import { isCommonPassword } from "../utils/commonPasswords.js";
 
 const email = z
   .string({ error: "Email is required" })

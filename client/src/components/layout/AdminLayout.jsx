@@ -104,6 +104,7 @@ const AdminLayout = () => {
       <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-admin-line bg-surface px-2 lg:hidden">
         <button
           type="button"
+          ref={menuButtonRef}
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}
