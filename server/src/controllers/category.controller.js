@@ -13,7 +13,7 @@ export const listCategoriesController = catchAsync(async (req, res) => {
     .select("-__v")
     .lean();
 
-  res.json({ success: true, data: categories });
+  res.json({ success: true, data: {categories} });
 });
 
 // GET /categories/admin/list (admin, includes inactive)
@@ -24,7 +24,7 @@ export const adminListCategoriesController = catchAsync(async (req, res) => {
     .select("-__v")
     .lean();
 
-  res.json({ success: true, data: categories });
+  res.json({ success: true, data: {categories} });
 });
 
 // GET /categories/:slug (public)
