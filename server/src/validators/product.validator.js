@@ -17,7 +17,7 @@ const shape = {
   category: objectId,
   images: z.array(imageInput).max(8, "At most 8 images"),
   stock: z.number().int().min(0).max(100_000),
-  sku: z.string().trim().min(1).max(50),
+  sku: z.string().trim().min(1).max(50).nullable(),
   isActive: z.boolean(),
   isFeatured: z.boolean(),
 };

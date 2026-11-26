@@ -39,7 +39,7 @@ export const updateCategoryValidator = z.object({
     .object({
       name: name.optional(),
       description: description.optional(),
-      image: imageInput.optional(),
+      image: imageInput.nullable().optional(),
       isActive: z.boolean().optional(),
     })
     .refine((data) => Object.keys(data).length > 0, 'Nothing to update'),
