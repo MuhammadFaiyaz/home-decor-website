@@ -134,10 +134,10 @@ export const refreshController = catchAsync(async (req, res) => {
   }
 
   const hash = hashToken(token);
-  const sesssion = user.refreshTokens.find((t) => t.tokenHash === hash);
+  const session = user.refreshTokens.find((t) => t.tokenHash === hash);
 
   // Valid signature but not in DB: token was already used, possible theft
-  if (!sesssion) {
+  if (!session) {
     await userModel.updateOne(
       { _id: user._id },
       { $set: { refreshTokens: [] } },
