@@ -9,7 +9,6 @@ const SOURCES = {
 // jump while the image loads. Set the real size with a height class, e.g. className="h-8"
 
 const Brand = ({ variant = "dark", className }) => {
-  const kind = full ? "full" : "mark";
   return (
      <img
       src={SOURCES[variant]}

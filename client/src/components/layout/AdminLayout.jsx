@@ -112,8 +112,8 @@ const AdminLayout = () => {
         >
           <MenuIcon />
         </button>
-        <span className="flex items-center gap-2">
-          <Brand className="h-7" />
+        <span className="flex items-center gap-3">
+          <Brand className="h-5" />
           <span className="text-xs font-medium text-admin-soft">Admin</span>
         </span>
       </header>
@@ -148,8 +148,8 @@ const AdminLayout = () => {
             aria-label="PURON admin, products"
             className="px-3.5"
           >
-            <Brand className="h-9" />
-            <span className="mt-1 block text-xs font-medium text-admin-soft">
+            <Brand className="h-6" />
+            <span className="mt-2 block text-xs font-medium text-admin-soft">
               Admin
             </span>
           </Link>
