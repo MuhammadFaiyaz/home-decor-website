@@ -8,9 +8,9 @@ const Home = () => {
   const { user, isAuthenticated, logout } = useAuth();
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-4xl">
-  <Brand />
-</h1>
+      <h1>
+        <Brand className="mx-auto h-10" />
+      </h1>
       {isAuthenticated ? (
         <>
           <p className="text-ink-soft">
@@ -22,11 +22,11 @@ const Home = () => {
           <Link to="/profile" className="text-brand hover:underline">
             View profile
           </Link>
-            {user.role === "admin" && (
-              <Link to="/admin/products" className="text-brand hover:underline">
-                Admin panel
-              </Link>
-            )}
+          {user.role === "admin" && (
+            <Link to="/admin/products" className="text-brand hover:underline">
+              Admin panel
+            </Link>
+          )}
           <Button onClick={logout} variant="secondary">
             Log out
           </Button>
