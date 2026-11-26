@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isCommonPassword } from "../utils/commonPasswords";
 
 const email = z
   .string({ error: "Email is required" })
@@ -12,6 +13,10 @@ const password = z
   .refine(
     (v) => new TextEncoder().encode(v).length <= 72,
     "Password is too long",
+  )
+  .refine(
+    (v) => !isCommonPassword(v),
+    "This password is too common. Choose a different one.",
   );
 
 export const registerValidator = z.object({

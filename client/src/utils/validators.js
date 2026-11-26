@@ -12,6 +12,10 @@ const password = z
   .refine(
     (v) => new TextEncoder().encode(v).length <= 72,
     "Password is too long",
+  )
+  .refine(
+    (v) => !isCommonPassword(v),
+    "This password is too common. Choose a different one.",
   );
 
 export const loginSchema = z.object({
