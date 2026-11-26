@@ -8,7 +8,7 @@ const EXTENSIONS = {
 
 // Shrinks to maxSize px on the longest side and converts to WebP
 export const validateImageFile = (file) => {
-  if (!ALLOWED.includes(file))
+  if (!ALLOWED.includes(file.type))
     return "Only JPG, PNG or WebP images are allowed";
   if (file.size > MAX_INPUT_BYTES) return "Image must be smaller than 10 MB";
   return null;
