@@ -43,7 +43,7 @@ categoryRouter.get(
  * @access  Public
  * @errors  404 not found
  */
-categoryRouter.post(
+categoryRouter.get(
   "/:slug",
   validate(slugParamValidator),
   getCategoryController,
