@@ -177,9 +177,9 @@ export const logoutController = catchAsync(async (req, res) => {
     } catch (err) {
       // Ignore errors, we just want to clear the cookie
     }
-    res.clearCookie("refreshToken", refreshCookieOptions);
-    res.json({ success: true, message: "Logged out" });
   }
+  res.clearCookie("refreshToken", refreshCookieOptions);
+  res.json({ success: true, message: "Logged out" });
 });
 
 // POST /auth/verify-email  { token }
