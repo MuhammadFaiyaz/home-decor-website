@@ -110,7 +110,9 @@ export const getProductController = catchAsync(async (req, res) => {
     })
     .populate("category", "name slug");
 
-  if (!product) throw new AppError("Product not found", 404);
+  if (!product || !product.category?.isActive)
+    throw new AppError("Product not found", 404);
+ 
   res.json({ success: true, data: { product } });
 });
 
