@@ -1,13 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { resetPasswordSchema } from "../../utils/validators.js";
 import { Link, useParams } from "react-router";
 import { useState } from "react";
-import {  resetPasswordRequest } from "../../api/auth.api.js";
+import { resetPasswordSchema } from "../../utils/validators.js";
+import { resetPasswordRequest } from "../../api/auth.api.js";
 import { parseAxiosError } from "../../api/axios.js";
 import Alert from "../ui/Alert.jsx";
 import Input from "../ui/Input.jsx";
-import Button from "../ui/Button.jsx"
+import Button from "../ui/Button.jsx";
+import PasswordStrength from "../ui/PasswordStrength.jsx";
 
 const ResetPasswordForm = () => {
   const { token } = useParams();
@@ -18,8 +19,10 @@ const ResetPasswordForm = () => {
     register,
     handleSubmit,
     setError,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(resetPasswordSchema) });
+  const passwordValue = watch("password", "");
 
   const onSubmit = async ({ password }) => {
     setServerError("");
@@ -56,37 +59,43 @@ const ResetPasswordForm = () => {
     );
   }
 
-  return(
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-      {serverError && (<Alert variant="error">
-          {serverError}{' '}
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {serverError && (
+        <Alert variant="error">
+          {serverError}{" "}
           <Link to="/forgot-password" className="font-medium underline">
             Request a new link
           </Link>
-        </Alert>)}
+        </Alert>
+      )}
 
-        <Input 
+      <Input
         label="New password"
         type="password"
         autoComplete="new-password"
         hint="At least 8 characters"
         error={errors.password?.message}
-        {...register('password')}
-        />
-
-        <Input
+        {...register("password")}
+      />
+      <PasswordStrength value={passwordValue} />
+      <Input
         label="Confirm new password"
         type="password"
         autoComplete="new-password"
         error={errors.confirmPassword?.message}
-        {...register('confirmPassword')}
+        {...register("confirmPassword")}
       />
 
-      <Button  type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" fullWidth loading={isSubmitting}>
         Update password
       </Button>
     </form>
-  )
+  );
 };
 
 export default ResetPasswordForm;

@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Link } from "react-router";
 import { signupSchema } from "../../utils/validators.js";
 import { parseAxiosError } from "../../api/axios.js";
+import { useAuth } from "../../hooks/useAuth.js";
 import Alert from "../ui/Alert.jsx";
 import Input from "../ui/Input.jsx";
 import Button from "../ui/Button.jsx";
-import { Link } from "react-router";
-import { useAuth } from "../../hooks/useAuth.js";
+import PasswordStrength from "../ui/PasswordStrength.jsx";
 
 const SignupForm = () => {
   const { register: signup } = useAuth();
@@ -19,9 +20,10 @@ const SignupForm = () => {
     handleSubmit,
     setError,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(signupSchema) });
-
+  const passwordValue = watch("password", "");
   const onSubmit = async ({ confirmPassword, ...payload }) => {
     setServerError("");
     try {
@@ -56,50 +58,53 @@ const SignupForm = () => {
       </div>
     );
 
-
-    return (
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
-        {serverError && <Alert variant="error" >{serverError}</Alert>}
-        <Input
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      {serverError && <Alert variant="error">{serverError}</Alert>}
+      <Input
         label="Full name"
         autoComplete="name"
         placeholder="Your name"
-        error={errors.name?.message} 
-        {...register('name')}        
-        />
+        error={errors.name?.message}
+        {...register("name")}
+      />
 
-        <Input
-       label="Email"
+      <Input
+        label="Email"
         type="email"
         autoComplete="email"
         inputMode="email"
         placeholder="you@example.com"
-        error={errors.email?.message} 
-        {...register('email')}        
-        />
+        error={errors.email?.message}
+        {...register("email")}
+      />
 
-        <Input
+      <Input
         label="Password"
         type="password"
         autoComplete="new-password"
         hint="At least 8 characters"
         error={errors.password?.message}
-        {...register('password')}   
-        />
-
-        <Input
-       label="Confirm password"
+        {...register("password")}
+      />
+      <PasswordStrength value={passwordValue} />
+      <Input
+        label="Confirm password"
         type="password"
         autoComplete="new-password"
         error={errors.confirmPassword?.message}
-        {...register('confirmPassword')}      
-        />
+        {...register("confirmPassword")}
+      />
 
-        <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" fullWidth loading={isSubmitting}>
         Create account
       </Button>
-      </form>
-    )
+    </form>
+  );
 };
 
 export default SignupForm;
