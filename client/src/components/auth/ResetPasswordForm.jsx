@@ -69,7 +69,7 @@ const ResetPasswordForm = () => {
         label="New password"
         type="password"
         autoComplete="new-password"
-        hint="At least 8 characters, with a letter and a number"
+        hint="At least 8 characters"
         error={errors.password?.message}
         {...register('password')}
         />

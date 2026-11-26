@@ -9,9 +9,10 @@ const email = z
 const password = z
   .string({ error: "Password is required" })
   .min(8, "Password must be at least 8 characters")
-  .max(72, "Password is too long")
-  .regex(/[A-Za-z]/, "Password must contain a letter")
-  .regex(/[0-9]/, "Password must contain a number");
+  .refine(
+    (v) => new TextEncoder().encode(v).length <= 72,
+    "Password is too long",
+  );
 
 export const loginSchema = z.object({
   email,

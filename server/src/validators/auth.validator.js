@@ -9,10 +9,9 @@ const email = z
 const password = z
   .string({ error: "Password is required" })
   .min(8, "Password must be at least 8 characters")
-  .max(72, "Password is too long")
-  .regex(
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
-    "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+  .refine(
+    (v) => new TextEncoder().encode(v).length <= 72,
+    "Password is too long",
   );
 
 export const registerValidator = z.object({
@@ -37,7 +36,9 @@ export const loginValidator = z.object({
   }),
 });
 
-const token = z.string({error: 'Token is required'}).regex(/^[a-f0-9]{64}$/, 'Invalid token');
+const token = z
+  .string({ error: "Token is required" })
+  .regex(/^[a-f0-9]{64}$/, "Invalid token");
 
 export const forgotPasswordValidator = z.object({
   body: z.object({ email }),
