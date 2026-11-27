@@ -10,12 +10,24 @@ import ForgotPassword from "../pages/ForgotPassword.jsx";
 import ResetPassword from "../pages/ResetPassword.jsx";
 import VerifyEmail from "../pages/VerifyEmail.jsx";
 import AdminRoute from "./AdminRoute.jsx";
+import ShopLayout from "../components/layout/ShopLayout.jsx";
 
 const page = (loader) => async () => ({ Component: (await loader()).default });
 
 const router = createBrowserRouter([
-  // Public: anyone
-  { path: "/", element: <Home /> },
+  // Shop pages: header, category bar and footer around every page
+  {
+    element: <ShopLayout />,
+    children: [
+      { path: "/", element: <Home /> },
+      {
+        element: <ProtectedRoute />,
+        children: [{ path: "/profile", element: <Profile /> }],
+      },
+      // Next steps add here: /shop, /category/:slug, /product/:slug, /cart
+      // (product and cart get handle: { focused: true })
+    ],
+  },
 
   // Guests only: logged-in users are sent to Home
   {
@@ -26,23 +38,23 @@ const router = createBrowserRouter([
     ],
   },
 
-  // Logged-in only: guests are sent to /login
-  {
-    element: <ProtectedRoute />,
-    children: [{ path: "/profile", element: <Profile /> }],
-  },
-
   // Admins only: guests go to /login, other users see 403
   {
     element: <AdminRoute />,
     children: [
       {
         path: "/admin",
-        lazy:page(()=> import('../components/layout/AdminLayout.jsx')),
+        lazy: page(() => import("../components/layout/AdminLayout.jsx")),
         children: [
           { index: true, element: <Navigate to="/admin/products" replace /> },
-          { path: "products", lazy:page(()=>import('../pages/admin/AdminProducts.jsx')) },
-          { path: "categories", lazy:page(()=>import('../pages/admin/AdminCategories.jsx')) },
+          {
+            path: "products",
+            lazy: page(() => import("../pages/admin/AdminProducts.jsx")),
+          },
+          {
+            path: "categories",
+            lazy: page(() => import("../pages/admin/AdminCategories.jsx")),
+          },
         ],
       },
     ],
