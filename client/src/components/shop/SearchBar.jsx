@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router";
 import { cn } from "../../utils/cn.js";
 import { SearchIcon } from "../ui/icons.jsx";
+import { useState } from "react";
 
 const SearchBar = ({ className }) => {
   const navigate = useNavigate();
