@@ -4,3 +4,8 @@ export const fetchAdminCategories = async () => {
   const { data } = await api.get("/categories/admin/list");
   return data.data.categories;
 };
+
+export const fetchCategories = async () => {
+  const { data } = await api.get("/categories");
+  return data.data.categories;
+};
