@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCategories } from "../../hooks/useCategories.js";
 import { cn } from "../../utils/cn.js";
