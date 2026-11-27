@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+import { cn } from "../../utils/cn.js";
+import { CloseIcon } from "./icons.jsx";
 
 const Drawer = ({ id, open, onClose, title, children }) => {
   const panelRef = useRef();
