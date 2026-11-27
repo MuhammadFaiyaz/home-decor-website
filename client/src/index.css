@@ -1,42 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces: white and off-white */
-  --color-surface: #FFFFFF;
-  --color-muted: #F7F6F2;
-  --color-line: #E4E2DA;
+  /* Surfaces: white and a cool off-white */
+  --color-surface: #ffffff;
+  --color-muted: #f3f6fb;
+  --color-line: #dde3ec;
 
   /* Text */
-  --color-ink: #14201A;
-  --color-ink-soft: #5F6B63;
+  --color-ink: #2e2f32;
+  --color-ink-soft: #5f6368;
 
-  /* Brand greens (brand = the logo green) */
-  --color-brand: #004318;
-  --color-brand-dark: #003012;
-  --color-brand-deep: #001F0C;
-  --color-brand-mid: #2E7A45;
-  --color-brand-light: #8DBA9B;
-  --color-brand-soft: #E3EEE6;
-  --color-brand-tint: #F1F6F2;
+  /* Brand blue */
+  --color-brand: #0053e2;
+  --color-brand-dark: #114ab6;
+  --color-brand-deep: #002e99;
+  --color-brand-navy: #001e60;
+  --color-brand-mid: #4c8df6;
+  --color-brand-light: #9cc2fa;
+  --color-brand-soft: #e3eeff;
+  --color-brand-tint: #f2f7ff;
 
-  /* Status colors (functional only, never decorative). Red now means error or delete only. */
-  --color-success: #15803D;
-  --color-success-soft: #F0FDF4;
-  --color-warning: #B45309;
-  --color-warning-soft: #FFFBEB;
-  --color-danger: #B91C1C;
-  --color-danger-soft: #FEF2F2;
-  --color-info: #1D4ED8;
-  --color-info-soft: #EFF6FF;
+  /* Spark yellow: fills and tags only, always with dark text */
+  --color-accent: #ffc220;
+  --color-accent-dark: #e5a800;
+  --color-accent-soft: #fff4d1;
 
-  /* Admin panel neutrals (slightly green-tinted off-whites) */
-  --color-admin-bg: #F4F5F0;
-  --color-admin-line: #E1E3DA;
-  --color-admin-ink: #14201A;
-  --color-admin-text: #2F3B33;
-  --color-admin-soft: #5F6B63;
+  /* Status */
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-soft: #eff6ff;
 
-  /* Fonts */
+  /* Admin neutrals */
+  --color-admin-bg: #f3f6fb;
+  --color-admin-line: #dde3ec;
+  --color-admin-ink: #1b1f2a;
+  --color-admin-text: #3a4252;
+  --color-admin-soft: #5f6b7a;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 }
