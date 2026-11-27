@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCartCount } from "../../hooks/useCartCount.js";
-import { MenuIcon } from "../ui/icons.jsx";
+import Brand from "../ui/Brand.jsx";
+import { CartIcon, MenuIcon } from "../ui/icons.jsx";
+import MobileMenu from "./MobileMenu.jsx";
+import SearchBar from "./SearchBar.jsx";
 
 const ShopHeader = () => {
   const { user, isAuthenticated } = useAuth();
