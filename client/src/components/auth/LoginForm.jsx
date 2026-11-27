@@ -71,7 +71,7 @@ const LoginForm = () => {
         </Link>
       </div>
 
-      <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" shape="rounded" fullWidth loading={isSubmitting}>
         Log in
       </Button>
     </form>

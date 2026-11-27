@@ -100,7 +100,7 @@ const SignupForm = () => {
         {...register("confirmPassword")}
       />
 
-      <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" shape="rounded" fullWidth loading={isSubmitting}>
         Create account
       </Button>
     </form>

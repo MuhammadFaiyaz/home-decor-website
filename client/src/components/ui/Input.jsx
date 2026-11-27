@@ -51,7 +51,7 @@ const Input = ({
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
           className={cn(
-            "h-12 w-full rounded-lg border bg-surface px-4 text-base text-ink placeholder:text-ink-soft",
+            "h-12 w-full rounded-xl border bg-surface px-4 text-base text-ink placeholder:text-ink-soft",
             "focus:outline-none focus:ring-2",
             isPassword && "pr-12",
             error

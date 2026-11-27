@@ -91,7 +91,7 @@ const ResetPasswordForm = () => {
         {...register("confirmPassword")}
       />
 
-      <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" shape="rounded" fullWidth loading={isSubmitting}>
         Update password
       </Button>
     </form>

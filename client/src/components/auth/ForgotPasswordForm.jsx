@@ -52,7 +52,7 @@ const ForgotPasswordForm = () => {
         error={errors.email?.message}
         {...register("email")}
       />
-      <Button type="submit" fullWidth loading={isSubmitting}>
+      <Button type="submit" shape="rounded" fullWidth loading={isSubmitting}>
         Send reset link
       </Button>
     </form>
