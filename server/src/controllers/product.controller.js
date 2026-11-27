@@ -35,6 +35,13 @@ const buildFilter = async (q, { admin = false } = {}) => {
     filter.category = category._id;
   }
 
+  if (!admin && !q.category) {
+    const activeIds = await categoryModel
+      .find({ isActive: true })
+      .distinct("_id");
+    filter.category = { $in: activeIds };
+  }
+
   if (q.minPrice !== undefined || q.maxPrice !== undefined) {
     filter.price = {};
     if (q.minPrice !== undefined) filter.price.$gte = q.minPrice;
@@ -108,11 +115,11 @@ export const getProductController = catchAsync(async (req, res) => {
       slug: req.validated.params.slug,
       isActive: true,
     })
-    .populate("category", "name slug");
+    .populate("category", "name slug isActive");
 
   if (!product || !product.category?.isActive)
     throw new AppError("Product not found", 404);
- 
+
   res.json({ success: true, data: { product } });
 });
 
@@ -128,7 +135,11 @@ const assertCategoryUsable = async (categoryId) => {
 export const createProductController = catchAsync(async (req, res) => {
   await assertCategoryUsable(req.body.category);
   const slug = await uniqueSlug(productModel, req.body.name);
-  const product = await productModel.create({ ...req.body, slug });
+  const product = await productModel.create({
+    ...req.body,
+    sku: req.body.sku || undefined,
+    slug,
+  });
 
   res.status(201).json({ success: true, data: { product } });
 });
@@ -141,9 +152,9 @@ export const updateProductController = catchAsync(async (req, res) => {
 
   const before = product.images.map((img) => img.publicId);
 
-  const {sku,...rest} = req.body
-  Object.assign(product,rest)
-  if(sku !== undefined) product.sku = sku || undefined
+  const { sku, ...rest } = req.body;
+  Object.assign(product, rest);
+  if (sku !== undefined) product.sku = sku || undefined;
   await product.save(); // validators run here, including compareAtPrice > price
 
   // Delete images the admin removed or replaced (after a successful save)
