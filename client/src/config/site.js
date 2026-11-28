@@ -4,3 +4,20 @@ export const SITE = {
   // Placeholder: confirm the real delivery policy with the client
   announcement: "Free delivery over ৳3,000 · Cash on delivery",
 }
+
+export const HOME_HERO = {
+  title: "Make every room feel like home",
+  subtitle: "Furniture, lighting and décor, delivered across Bangladesh.",
+  ctaLabel: "Shop now",
+  ctaTo: "/shop",
+};
+
+// Placeholder copy. Replace it with a REAL offer, or set enabled to false.
+// Never publish a discount that does not exist: it misleads customers.
+export const HOME_PROMO = {
+  enabled: true,
+  tag: "New this week",
+  title: "Fresh ideas for your living room",
+  linkLabel: "Shop living room",
+  to: "/category/living-room",
+};
