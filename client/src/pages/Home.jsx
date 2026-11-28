@@ -1,7 +1,11 @@
+import { Link } from "react-router";
+import Alert from "../components/ui/Alert.jsx";
+import Button from "../components/ui/Button.jsx";
 import HomeHero from "../components/shop/HomeHero.jsx";
 import ProductGrid from "../components/shop/ProductGrid.jsx";
-import Button from "../components/ui/Button.jsx";
+import { SITE } from "../config/site.js";
 import { useProducts } from "../hooks/useProducts.js";
+
 
 const COUNT = 8;
 
