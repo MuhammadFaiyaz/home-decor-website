@@ -5,6 +5,12 @@ export const fetchAdminProducts = async (params) => {
   return { products: data.data.products, meta: data.meta };
 };
 
+// Public list: only active products in active categories (the server enforces it)
+export const fetchProducts = async (params) => {
+  const { data } = await api.get("/products", { params });
+  return { products: data.data.products, meta: data.meta };
+};
+
 /* Shows or hides a product in the shop.
  isActive = false hides it (a soft delete: the product and its past orders stay in the database).
  isActive = true shows it again.*/
