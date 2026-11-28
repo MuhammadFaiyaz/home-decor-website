@@ -5,6 +5,7 @@ const base =
   "inline-flex h-12 items-center justify-center gap-2 px-6 font-semibold tracking-wide transition disabled:cursor-not-allowed";
 
 const shapes = { pill: "rounded-full", rounded: "rounded-xl" };
+const sizes = { md: "h-12 px-6", sm: "h-11 px-4 text-sm" };
 
 const variants = {
   primary:
@@ -18,9 +19,28 @@ const variants = {
   ghost: "h-auto px-0 text-brand hover:underline disabled:text-ink-soft",
 };
 
-const Button = ({
+// Class names for anything that should look like a button, e.g. a <Link>
+export const buttonStyles = ({
   variant = "primary",
   shape = "pill",
+  size = "md",
+  fullWidth,
+  className,
+} = {}) => {
+  variants === "ghost"
+    ? cn(base, variants.ghost, className)
+    : cn(
+        base,
+        variants[variant],
+        shapes[shape],
+        sizes[size],
+        fullWidth && "w-full",
+        className,
+      );
+};
+
+const Button = ({
+  variant,shape,size,
   type = "button",
   loading = false,
   fullWidth = false,
@@ -33,13 +53,7 @@ const Button = ({
     type={type}
     disabled={disabled || loading}
     aria-busy={loading}
-    className={cn(
-      base,
-      shapes[shape],
-      variants[variant],
-      fullWidth && "w-full",
-      className,
-    )}
+    className={buttonStyles({variant, shape, size, fullWidth, className })}
     {...props}
   >
     {loading && <Spinner />}
