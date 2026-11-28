@@ -32,7 +32,7 @@ const CategoryNav = ({ className }) => {
           Deals
         </Link>
 
-        {user.role === "admin" && (
+        {user?.role === "admin" && (
           <Link to="/admin/products" className={cn(linkClass, "ml-auto")}>
             Admin panel
           </Link>

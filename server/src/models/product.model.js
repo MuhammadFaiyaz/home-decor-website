@@ -80,6 +80,7 @@ productSchema.index(
   { name: "text", description: "text" },
   { weights: { name: 5, description: 1 } },
 );
+productSchema.index({isActive:1, isFeatured:1, createdAt:-1 })
 
 productSchema.set("toJSON", {
   transform: (doc, ret) => {
