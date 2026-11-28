@@ -1,7 +1,17 @@
-// ImageKit resizes on the fly: ?tr=w-160 returns a small version of the image
+const isImageKit = (url) =>
+  typeof url === "string" && url.includes("ik.imagekit.io");
+
+// ImageKit resizes on the fly: ?tr=w-480 returns a 480px wide copy
 export const resized = (url, width) => {
-  if(!url.includes("ik.imagekit.io")) return url;
+  if (!isImageKit(url)) return url;
   const u = new URL(url);
   u.searchParams.set("tr", `w-${width}`);
-  return u.toString()
-}
+  return u.toString();
+};
+
+// A few fixed widths only, so each copy is cached and reused
+export const srcSet = (url, widths = [320, 480, 640]) => {
+  isImageKit(url)
+    ? widths.map((w) => `${resized(url, w)} ${w}w `).join(", ")
+    : undefined;
+};
