@@ -44,12 +44,11 @@ const ProductCard = ({ product, eager = false }) => {
         {soldOut && (
           <span className={cn(tag, "bg-ink text-white")}>Out of stock</span>
         )}
-        {hasDiscount &&
-          !soldOut(
-            <span className={cn(tag, "bg-ink text-white")}>
-              Save {formatPrice(saving)}
-            </span>,
-          )}
+        {hasDiscount && !soldOut && (
+          <span className={cn(tag, "bg-ink text-white")}>
+            Save {formatPrice(saving)}
+          </span>
+        )}
         {lowStock && (
           <span className={cn(tag, "bg-accent text-ink")}>
             Only {product.stock} left
