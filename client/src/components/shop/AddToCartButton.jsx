@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import Button from "../ui/Button.jsx";
+import { CartIcon } from "../ui/icons.jsx";
 
 const AddToCartButton = ({ product }) => {
   const soldOut = product.soldOut<=0;
@@ -11,7 +12,8 @@ const AddToCartButton = ({ product }) => {
   return (
     <Button
       variant="secondary"
-      size="sm"
+      shape="square"
+      size="xs"
       fullWidth
       disabled={soldOut}
       onClick={handleClick}
@@ -20,6 +22,7 @@ const AddToCartButton = ({ product }) => {
         "Out of stock"
       ) : (
         <>
+        <CartIcon className="size-5"/>
           Add to cart<span className="sr-only"> {product.name}</span>
         </>
       )}
