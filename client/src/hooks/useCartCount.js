@@ -1,1 +1,3 @@
-export const useCartCount = () => 0;
+import { useCart } from "./useCart.js";
+
+export const useCartCount = () => useCart().count
