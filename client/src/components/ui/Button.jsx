@@ -4,14 +4,14 @@ import Spinner from "./Spinner.jsx";
 const base =
   "inline-flex h-12 items-center justify-center gap-2 px-6 font-semibold tracking-wide transition disabled:cursor-not-allowed";
 
-const shapes = { pill: "rounded-full", rounded: "rounded-xl" };
-const sizes = { md: "h-12 px-6", sm: "h-11 px-4 text-sm" };
+const shapes = { pill: "rounded-full", rounded: "rounded-xl", square: "rounded-md" };
+const sizes = { md: "h-12 px-6", sm: "h-11 px-4 text-sm", xs: "h-10 px-3 text-sm" };
 
 const variants = {
   primary:
     "bg-brand text-white hover:bg-brand-dark active:bg-brand-deep disabled:bg-muted disabled:text-ink-soft",
   secondary:
-    "border-2 border-brand bg-surface text-brand hover:bg-brand-soft disabled:border-line disabled:bg-muted disabled:text-ink-soft",
+    "border-2 border-brand bg-transparent text-brand hover:bg-brand-soft disabled:border-line disabled:bg-muted disabled:text-ink-soft",
   accent:
     "bg-accent text-ink hover:bg-accent-dark disabled:bg-muted disabled:text-ink-soft",
   danger:
