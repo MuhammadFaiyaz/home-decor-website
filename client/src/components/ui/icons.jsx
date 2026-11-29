@@ -25,8 +25,16 @@ export const SearchIcon = ({ className = "size-5" }) => (
 
 export const CartIcon = ({ className = "size-6" }) => (
   <svg {...props} className={className}>
-    <path d="M3 4h2l2.4 11h10l2-8H6" />
-    <circle cx="9" cy="19.5" r="1.4" />
-    <circle cx="17" cy="19.5" r="1.4" />
+    <path d="M2.5 3.5h2.2l2.1 10.2a1.8 1.8 0 0 0 1.8 1.4h8.1a1.8 1.8 0 0 0 1.7-1.3l1.7-6.2H6" />
+    <path d="M9 9.2h9.2M9.8 12h7.6" />
+    <circle cx="9.5" cy="19.2" r="1.3" />
+    <circle cx="17" cy="19.2" r="1.3" />
+  </svg>
+);
+
+export const BagIcon = ({ className = "size-6" }) => (
+  <svg {...props} className={className}>
+    <path d="M5 8h14l-1 12H6L5 8z" />
+    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
   </svg>
 );
