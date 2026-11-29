@@ -79,7 +79,7 @@ export const CartProvider = ({ children }) => {
 
   // Another tab changed the cart: follow it
   useEffect(() => {
-    const onStorage =
+    const onStorage = (e)=>
       e.key === KEY && dispatch({ type: "replace", items: read() });
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
