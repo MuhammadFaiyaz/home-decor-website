@@ -33,7 +33,7 @@ const toItem = (p) => ({
 const reducer = (items, action) => {
   switch (action.type) {
     case "add": {
-      const found = items.find((i) => i.productId === action.items.productId);
+      const found = items.find((i) => i.productId === action.item.productId);
       if (!found) return [...items, action.item];
       return items.map((i) =>
         i.productId === found.productId
