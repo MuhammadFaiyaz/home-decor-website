@@ -72,3 +72,9 @@
     @apply outline-2 outline-offset-2 outline-brand;
   }
 }
+
+@keyframes cart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}

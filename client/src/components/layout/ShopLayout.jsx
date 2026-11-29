@@ -5,6 +5,7 @@ import VerifyEmailBanner from "../auth/VerifyEmailBanner.jsx";
 import CategoryNav from "../shop/CategoryNav.jsx";
 import ShopFooter from "../shop/ShopFooter.jsx";
 import ShopHeader from "../shop/ShopHeader.jsx";
+import FloatingCart from "../shop/FloatingCart.jsx";
 
 const ShopLayout = () => {
   // Product and cart pages hide the category bar on small screens
@@ -34,7 +35,8 @@ const ShopLayout = () => {
         </div>
         <Outlet />
       </main>
-      <ShopFooter/>
+      <FloatingCart />
+      <ShopFooter />
     </div>
   );
 };
