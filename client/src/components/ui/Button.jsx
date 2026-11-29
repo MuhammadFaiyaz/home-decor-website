@@ -17,6 +17,8 @@ const variants = {
   danger:
     "border border-danger/30 bg-surface text-danger hover:bg-danger-soft disabled:bg-muted disabled:text-ink-soft",
   ghost: "h-auto px-0 text-brand hover:underline disabled:text-ink-soft",
+    cart:
+    "border border-cart bg-transparent text-cart hover:bg-cart/5 disabled:border-line disabled:bg-muted disabled:text-ink-soft",
 };
 
 // Class names for anything that should look like a button, e.g. a <Link>

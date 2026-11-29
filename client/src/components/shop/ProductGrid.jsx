@@ -12,7 +12,7 @@ const ProductGrid = ({
   columns = "wide",
   eagerCount = 0, // how many cards sit above the fold and should load at once
 }) => {
-  const grid = `grid gap-3 md:gap-4 lg:gap-5 ${COLUMNS[columns]}`;
+  const grid = `grid gap-1.5 md:gap-2.5 lg:gap-3 ${COLUMNS[columns]}`;
 
   if (loading) {
     return (

@@ -50,7 +50,7 @@ const ProductCard = ({ product, eager = false }) => {
         )}
 
         {lowStock && (
-          <span className="absolute bottom-1.5 left-1.5 rounded bg-accent px-1.5 py-1 text-[11px] font-bold leading-none text-ink md:text-xs">
+          <span className="absolute bottom-1.5 left-1.5 rounded bg-yellow-300/50 px-1.5 py-1 text-[11px] font-bold leading-none text-ink md:text-xs">
             Only {product.stock} left
           </span>
         )}
@@ -69,7 +69,7 @@ const ProductCard = ({ product, eager = false }) => {
       <div className="mt-auto flex flex-col gap-2 px-0.5">
         <p className="flex flex-wrap items-baseline gap-x-1.5 font-price">
           <span className="sr-only">Price: </span>
-          <span className="text-base font-bold text-ink md:text-lg">
+          <span className="text-sm font-bold text-[#175BE2] md:text-lg">
             {formatPrice(product.price)}
           </span>
           {hasDiscount && (
