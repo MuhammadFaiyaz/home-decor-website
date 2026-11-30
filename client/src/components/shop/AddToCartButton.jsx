@@ -5,7 +5,7 @@ import { CartIcon } from "../ui/icons.jsx";
 
 const AddToCartButton = ({ product }) => {
   const { add } = useCart();
-  const soldOut = product.stock <= 0;
+  const soldOut = !(product.stock > 0)
 
   const handleClick = () => {
     const result = add(product);

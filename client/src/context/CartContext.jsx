@@ -4,16 +4,30 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
 } from "react";
 
 export const CartContext = createContext(null);
 
 const KEY = "puron-cart";
 
+// Anything that is not a real number becomes the fallback, so NaN can never get in
+const num = (value, fallback = 0) =>
+  Number.isFinite(Number(value)) ? Number(value) : fallback;
+
+// A valid cart line: an object with an id, a price and a whole quantity above zero
+const isValid = (i) =>
+  i !== null &&
+  typeof i === "object" &&
+  typeof i.productId === "string" &&
+  Number.isFinite(i.price) &&
+  Number.isInteger(i.qty) &&
+  i.qty > 0;
+
 const read = () => {
   try {
     const items = JSON.parse(localStorage.getItem(KEY));
-    return Array.isArray(items) ? items : [];
+    return Array.isArray(items) ? items.filter(isValid) : [];
   } catch {
     return []; // storage blocked or the data is damaged: start with an empty cart
   }
@@ -24,71 +38,96 @@ const toItem = (p) => ({
   productId: p._id,
   slug: p.slug,
   name: p.name,
-  price: p.price, // paisa
-  stock: p.stock,
+  price: num(p.price), // paisa
+  stock: num(p.stock),
   image: p.images?.[0]?.url ?? null,
   qty: 1,
 });
 
+// Pure function: never changes `items`, always returns a new, cleaned array
 const reducer = (items, action) => {
+  let next;
+
   switch (action.type) {
     case "add": {
-      const found = items.find((i) => i.productId === action.item.productId);
-      if (!found) return [...items, action.item];
-      return items.map((i) =>
-        i.productId === found.productId
-          ? {
-              ...i,
-              qty: Math.min(i.qty + 1, action.item.stock),
-              stock: action.item.stock,
-              price: action.item.price,
-            }
-          : 1,
-      );
+      const index = items.findIndex((i) => i.productId === action.item.productId);
+      if (index === -1) {
+        next = [...items, action.item];
+      } else {
+        next = items.map((item, position) =>
+          position === index
+            ? {
+                ...item,
+                qty: Math.min(item.qty + 1, action.item.stock),
+                stock: action.item.stock,
+                price: action.item.price,
+              }
+            : item,
+        );
+      }
+      break;
     }
-
     case "setQty":
-      return items.map((i) =>
-        i.productId === found.productId
-          ? { ...i, qty: Math.max(1, Math.min(action.qty, i.stock)) }
-          : i,
+      next = items.map((item) =>
+        item.productId === action.productId
+          ? { ...item, qty: Math.max(1, Math.min(action.qty, item.stock)) }
+          : item,
       );
-
+      break;
     case "remove":
-      return items.filter((i) => i.productId !== action.productId);
+      next = items.filter((item) => item.productId !== action.productId);
+      break;
     case "clear":
-      return [];
+      next = [];
+      break;
     case "replace":
-      return action.items;
+      next = Array.isArray(action.items) ? action.items : [];
+      break;
     default:
-      return items;
+      next = items;
   }
+
+  return next.filter(isValid);
 };
 
 export const CartProvider = ({ children }) => {
   const [items, dispatch] = useReducer(reducer, undefined, read);
 
-  // Save on every change
+  // Always holds the latest cart, so the storage listener never reads an old copy
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  // Save, but only when the stored text is different. This stops two tabs from
+  // writing the same cart back and forth and overwriting newer changes.
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(items));
-    } catch (error) {
+      const json = JSON.stringify(items);
+      if (localStorage.getItem(KEY) !== json) localStorage.setItem(KEY, json);
+    } catch {
       /* storage full or blocked: the cart still works until the tab closes */
     }
   }, [items]);
 
-  // Another tab changed the cart: follow it
+  // Another tab changed the cart: follow it, only if it really differs from ours
   useEffect(() => {
-    const onStorage = (e)=>
-      e.key === KEY && dispatch({ type: "replace", items: read() });
+    const onStorage = (e) => {
+      if (e.key !== KEY && e.key !== null) return; // null means storage was cleared
+      const next = read();
+      if (JSON.stringify(next) !== JSON.stringify(itemsRef.current)) {
+        dispatch({ type: "replace", items: next });
+      }
+    };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const add = useCallback(
     (product) => {
-      if (product.stock <= 0)
+      if (!(product.stock > 0)) {
         return { ok: false, message: "This product is out of stock" };
+      }
       const found = items.find((i) => i.productId === product._id);
       if (found && found.qty >= product.stock) {
         return { ok: false, message: `Only ${product.stock} available` };
@@ -98,6 +137,7 @@ export const CartProvider = ({ children }) => {
     },
     [items],
   );
+
   const setQty = useCallback(
     (productId, qty) => dispatch({ type: "setQty", productId, qty }),
     [],
@@ -111,8 +151,8 @@ export const CartProvider = ({ children }) => {
   const value = useMemo(
     () => ({
       items,
-      count: items.reduce((n, i) => n + i.qty, 0),
-      total: items.reduce((sum, i) => sum + i.price * i.qty, 0), // paisa
+      count: items.reduce((n, i) => n + num(i.qty), 0),
+      total: items.reduce((sum, i) => sum + num(i.price) * num(i.qty), 0), // paisa
       add,
       setQty,
       remove,
@@ -121,5 +161,5 @@ export const CartProvider = ({ children }) => {
     [items, add, setQty, remove, clear],
   );
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };

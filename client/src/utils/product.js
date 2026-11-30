@@ -6,7 +6,7 @@ export const getPricing = (product) => {
   return {
     hasDiscount,
     saving: hasDiscount ? product.compareAtPrice - product.price : 0,
-    soldOut: product.stock <= 0,
+    soldOut: !(product.stock > 0),
     lowStock: product.stock > 0 && product.stock <= LOW_STOCK,
   }
 }

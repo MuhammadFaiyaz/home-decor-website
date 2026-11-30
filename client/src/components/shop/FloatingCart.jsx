@@ -28,8 +28,9 @@ const FloatingCart = () => {
           {count} {count === 1 ? "Item" : "Items"}
         </span>
       </span>
-      <span className="block p-1 font-price text-[13px] font-bold text-cart">
+      <span className="block px-1 py-1 font-price text-[13px] font-bold text-cart">
         {formatPrice(total)}
+        {console.log(formatPrice(total))}
       </span>
     </Link>
   );
