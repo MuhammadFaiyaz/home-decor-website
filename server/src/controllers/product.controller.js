@@ -50,6 +50,11 @@ const buildFilter = async (q, { admin = false } = {}) => {
   if (q.inStock === "true") filter.stock = { $gt: 0 };
   if (q.inStock === "false") filter.stock = 0;
   if (q.featured) filter.isFeatured = true;
+  // Only products with a real discount: original price higher than the price
+  if (q.sale)
+    filter.$expr = {
+      $gt: ["$compareAtPrice", "$price"],
+    }; /*$expr index ব্যবহার করে না, তাই হাজার হাজার পণ্যে ধীর হবে। এখন সমস্যা নেই। পরে পণ্য অনেক বাড়লে discountPercent নামে একটা ঘর (সেভের সময় হিসাব করা) বানিয়ে তাতে index দেব। */
   if (q.q) filter.$text = { $search: q.q };
 
   return filter;

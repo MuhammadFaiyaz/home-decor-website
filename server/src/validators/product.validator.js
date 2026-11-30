@@ -55,6 +55,7 @@ export const listProductsValidator = z.object({
       inStock: z.enum(["true", "false"]).optional(),
       featured: z.literal("true").optional(),
       isActive: z.enum(["true", "false"]).optional(), // admin list only
+      sale: z.literal("true").optional(),
       sort: z
         .enum(["newest", "price_asc", "price_desc", "name_asc"])
         .default("newest"),
