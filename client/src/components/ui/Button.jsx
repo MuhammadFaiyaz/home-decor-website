@@ -2,10 +2,18 @@ import { cn } from "../../utils/cn.js";
 import Spinner from "./Spinner.jsx";
 
 const base =
-  "inline-flex h-12 items-center justify-center gap-2 px-6 font-semibold tracking-wide transition disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 font-semibold tracking-wide transition disabled:cursor-not-allowed cursor-pointer";
 
-const shapes = { pill: "rounded-full", rounded: "rounded-xl", square: "rounded-md" };
-const sizes = { md: "h-12 px-6", sm: "h-11 px-4 text-sm", xs: "h-10 px-3 text-sm" };
+const shapes = {
+  pill: "rounded-full",
+  rounded: "rounded-xl",
+  square: "rounded-md",
+};
+const sizes = {
+  md: "h-12 px-6",
+  sm: "h-11 px-4 text-sm",
+  xs: "h-10 px-3 text-sm",
+};
 
 const variants = {
   primary:
@@ -16,9 +24,8 @@ const variants = {
     "bg-accent text-ink hover:bg-accent-dark disabled:bg-muted disabled:text-ink-soft",
   danger:
     "border border-danger/30 bg-surface text-danger hover:bg-danger-soft disabled:bg-muted disabled:text-ink-soft",
-  ghost: "h-auto px-0 text-brand hover:underline disabled:text-ink-soft",
-    cart:
-    "border border-cart bg-transparent text-cart hover:bg-cart/5 disabled:border-line disabled:bg-muted disabled:text-ink-soft",
+  ghost: "text-brand hover:underline disabled:text-ink-soft",
+  cart: "border border-cart bg-transparent text-cart hover:bg-cart/5 disabled:border-line disabled:bg-muted disabled:text-ink-soft",
 };
 
 // Class names for anything that should look like a button, e.g. a <Link>
@@ -28,7 +35,7 @@ export const buttonStyles = ({
   size = "md",
   fullWidth,
   className,
-} = {}) => {
+} = {}) =>
   variants === "ghost"
     ? cn(base, variants.ghost, className)
     : cn(
@@ -39,10 +46,11 @@ export const buttonStyles = ({
         fullWidth && "w-full",
         className,
       );
-};
 
 const Button = ({
-  variant,shape,size,
+  variant,
+  shape,
+  size,
   type = "button",
   loading = false,
   fullWidth = false,
@@ -55,7 +63,7 @@ const Button = ({
     type={type}
     disabled={disabled || loading}
     aria-busy={loading}
-    className={buttonStyles({variant, shape, size, fullWidth, className })}
+    className={buttonStyles({ variant, shape, size, fullWidth, className })}
     {...props}
   >
     {loading && <Spinner />}

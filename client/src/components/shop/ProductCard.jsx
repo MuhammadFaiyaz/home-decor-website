@@ -43,7 +43,7 @@ const ProductCard = ({ product, eager = false }) => {
 
         {/* Saving: top right corner of the image, like "-৳3,000" */}
         {hasDiscount && !soldOut && (
-          <span className="absolute right-1.5 top-1.5 rounded border border-dashed border-brand bg-white/90 px-1.5 py-1 font-price text-[11px] font-bold leading-none text-brand md:text-xs">
+          <span className="absolute right-1.5 top-1.5 rounded border border-dashed border-brand bg-sky-100 px-1.5 py-1 font-price text-[11px] font-bold leading-none text-brand md:text-xs">
             <span aria-hidden="true">&minus;{formatPrice(saving)}</span>
             <span className="sr-only">Save {formatPrice(saving)}</span>
           </span>
