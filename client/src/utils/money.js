@@ -6,3 +6,6 @@ export const formatPrice = (paisa) => {
     maximumFractionDigits: 2
   })}`
 }
+
+// A shopper types taka ("14999"), the database stores paisa (1499900)
+export const takaToPaisa = (taka) => Math.round(Number(taka) * 100);
