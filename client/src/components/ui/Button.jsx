@@ -36,7 +36,7 @@ export const buttonStyles = ({
   fullWidth,
   className,
 } = {}) =>
-  variants === "ghost"
+  variant === "ghost"
     ? cn(base, variants.ghost, className)
     : cn(
         base,
