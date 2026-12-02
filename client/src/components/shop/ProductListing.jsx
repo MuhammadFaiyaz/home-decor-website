@@ -40,15 +40,30 @@ const ProductListing = ({ categorySlug }) => {
     ...(values.inStock && { inStock: "true" }),
     ...(values.sale && { sale: "true" }),
   };
+  
 
   const list = useProducts(params, {
     placeholderData: keepPreviousData,
     enabled: !categoryMissing,
   });
+
+  
   const products = list.data?.products ?? [];
+  console.log("products: ", products);
   const total = list.data?.meta.total ?? 0;
   const totalPages = list.data?.meta.totalPages ?? 0;
 
+
+  console.log('start: ',{
+  params,
+  status: list.status,
+  isPending: list.isPending,
+  isFetching: list.isFetching,
+  isError: list.isError,
+  error: list.error,
+  data: list.data,
+  products,
+});
   // Filters drawer (phones and tablets)
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersButtonRef = useRef(null);
@@ -57,7 +72,7 @@ const ProductListing = ({ categorySlug }) => {
     filtersButtonRef.current?.focus();
   }, []);
 
-  const closeSilently = useCallback(() => setFiltersOpen(false));
+  const closeSilently = useCallback(() => setFiltersOpen(false), []);
   useOnLaptop(closeSilently);
 
   // New page: move keyboard and screen reader focus to the heading and scroll up
@@ -72,9 +87,9 @@ const ProductListing = ({ categorySlug }) => {
 
   // The page no longer exists (for example the last product was hidden): go to the last one
   useEffect(() => {
-    if (!list.data || !list.isPlaceholderData) return;
-    if (totalPages > 0 && values.page > totalPages) {
-      update({ page: totalPages }, { resetPage: false, replace: true });
+    if (!list.data || list.isPlaceholderData) return;
+    if (values.page > totalPages) {
+      update({ page: totalPages||1 }, { resetPage: false, replace: true });
     }
   }, [list.data, list.isPlaceholderData, values.page, totalPages, update]);
 
@@ -225,13 +240,20 @@ const ProductListing = ({ categorySlug }) => {
                 list.isPlaceholderData ? "opacity-60 transition-opacity" : ""
               }
             >
+              {console.log("ProductGrid rendering:", {
+                products,
+                loading: list.isPending,
+                productCount: products.length,
+              })}
+              {console.log("ProductGrid component executed")}
               <ProductGrid
                 products={products}
-                loading={list.isLoading}
-                skeleton={LIMIT}
+                loading={list.isPending}
+                skeletons={LIMIT}
                 columns="withSidebar"
                 eagerCount={values.page === 1 ? 4 : 0}
               />
+
             </div>
           )}
           <PageNumbers

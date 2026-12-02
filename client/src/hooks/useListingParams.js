@@ -34,7 +34,7 @@ export const useListingParams = () => {
 
   // update({ min: "5000" }) sets it; an empty value, false or null removes it
   const update = useCallback(
-    (changes, { resetpage = true, replace = false } = {}) => {
+    (changes, { resetPage = true, replace = false } = {}) => {
       setSearchParams(
         (previous) => {
           const next = new URLSearchParams(previous);
@@ -43,13 +43,13 @@ export const useListingParams = () => {
               next.delete(key);
             else next.set(key, String(value));
           });
-          if (resetpage) next.delete("page");
+          if (resetPage) next.delete("page");
           return next;
         },
         { replace },
       );
     },
-    [searchParams],
+    [setSearchParams],
   );
 
   // Clears the filters but keeps the search words and the sort order
@@ -61,7 +61,7 @@ export const useListingParams = () => {
       });
       return next;
     });
-  }, [searchParams]);
+  }, [setSearchParams]);
 
   const activeCount =
     (values.min || values.max ? 1 : 0) +

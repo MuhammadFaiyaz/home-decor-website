@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchCategory } from "../api/category.api.js";
 
-export const useCategory = (slug) => ({
+export const useCategory = (slug) => useQuery({
   queryKey: ["category", slug],
   queryFn: () => fetchCategory(slug),
   enabled: Boolean(slug),

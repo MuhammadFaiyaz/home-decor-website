@@ -8,7 +8,7 @@ const COLUMNS = {
 const ProductGrid = ({
   products = [],
   loading = false,
-  skeleton = 8,
+  skeletons = 8,
   columns = "wide",
   eagerCount = 0, // how many cards sit above the fold and should load at once
 }) => {
@@ -21,9 +21,9 @@ const ProductGrid = ({
           Loading products
         </p>
         <ul aria-hidden="true" className={grid}>
-          {Array.from({ length: skeleton }).map((_, i) => {
-            <ProductCardSkeleton key={i} />;
-          })}
+          {Array.from({ length: skeletons }).map((_, i) => (
+            <ProductCardSkeleton key={i} />
+          ))}
         </ul>
       </>
     );
