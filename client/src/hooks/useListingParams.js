@@ -22,7 +22,7 @@ export const useListingParams = () => {
 
     const sort = searchParams.get("sort");
     return {
-      page: Math.max(1, (Number.parseInt(searchParams.get("page")), 10) || 1),
+      page: Math.max(1, (Number.parseInt(searchParams.get("page"), 10)) || 1),
       q: (searchParams.get("q") ?? "").trim().slice(0, 100),
       sort: Object.hasOwn(SORTS, sort) ? sort : "newest",
       min,
