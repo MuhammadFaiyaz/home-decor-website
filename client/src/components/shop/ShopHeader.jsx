@@ -70,13 +70,13 @@ const ShopHeader = () => {
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
             className="flex min-h-12 items-center gap-2 font-semibold text-ink hover:text-brand"
           >
-            <CartIcon className="hidden size-6 lg:block" />
-            <span>Cart</span>
-            {count > 0 && (
-              <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">
+            <span className="relative">
+              <CartIcon className="size-6 lg:block" />
+              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-ink">
                 {count}
               </span>
-            )}
+              <span className="hidden lg:block">Cart</span>
+            </span>
           </Link>
         </div>
       </div>
