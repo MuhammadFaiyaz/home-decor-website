@@ -30,7 +30,6 @@ const FloatingCart = () => {
       </span>
       <span className="block px-1 py-1 font-price text-[13px] font-bold text-cart">
         {formatPrice(total)}
-        {console.log(formatPrice(total))}
       </span>
     </Link>
   );

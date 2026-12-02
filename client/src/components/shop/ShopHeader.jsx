@@ -1,4 +1,3 @@
-import { useSearchParams } from "react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -14,9 +13,9 @@ const ShopHeader = () => {
   const count = useCartCount();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
-  const [params] = useSearchParams()
+  const [params] = useSearchParams();
 
-  const q = params.get("q")??""
+  const q = params.get("q") ?? "";
 
   // Close and return focus to the menu button
   const closeMenu = useCallback(() => {
@@ -84,7 +83,7 @@ const ShopHeader = () => {
 
       {/* Search row: mobile and tablet */}
       <div className="px-4 pb-3 md:px-8 lg:hidden">
-        <SearchBar key={q}/>
+        <SearchBar key={q} />
       </div>
       <MobileMenu
         open={menuOpen}

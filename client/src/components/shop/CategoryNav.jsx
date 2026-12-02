@@ -14,7 +14,7 @@ const CategoryNav = ({ className }) => {
     <nav aria-label="Categories" className={cn("bg-brand", className)}>
       <div className="mx-auto flex w-full max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:px-8 [&::-webkit-scrollbar]:hidden">
         {categories.map((c) => {
-          <NavLink
+          return (<NavLink
             key={c._id}
             to={`/category/${c.slug}`}
             className={({ isActive }) =>
@@ -22,7 +22,7 @@ const CategoryNav = ({ className }) => {
             }
           >
             {c.name}
-          </NavLink>;
+          </NavLink>);
         })}
 
         <Link

@@ -11,7 +11,7 @@ const SearchBar = ({ className }) => {
   const submit = (e) => {
     e.preventDefault();
     const q = value.trim();
-    navigate(q ? `/shop?=q${encodeURIComponent(q)}` : "/shop");
+    navigate(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
   };
 
   return (

@@ -10,7 +10,10 @@ import FloatingCart from "../shop/FloatingCart.jsx";
 const ShopLayout = () => {
   // Product and cart pages hide the category bar on small screens
   const focused = useMatches().some((m) => m.handle?.focused);
-
+console.log(useMatches().map((m) => ({
+  pathname: m.pathname,
+  handle: m.handle,
+})));
   return (
     <div className="flex min-h-screen flex-col bg-muted">
       <a
