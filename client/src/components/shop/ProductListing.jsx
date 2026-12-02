@@ -49,21 +49,9 @@ const ProductListing = ({ categorySlug }) => {
 
   
   const products = list.data?.products ?? [];
-  console.log("products: ", products);
   const total = list.data?.meta.total ?? 0;
   const totalPages = list.data?.meta.totalPages ?? 0;
 
-
-  console.log('start: ',{
-  params,
-  status: list.status,
-  isPending: list.isPending,
-  isFetching: list.isFetching,
-  isError: list.isError,
-  error: list.error,
-  data: list.data,
-  products,
-});
   // Filters drawer (phones and tablets)
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersButtonRef = useRef(null);
@@ -240,12 +228,7 @@ const ProductListing = ({ categorySlug }) => {
                 list.isPlaceholderData ? "opacity-60 transition-opacity" : ""
               }
             >
-              {console.log("ProductGrid rendering:", {
-                products,
-                loading: list.isPending,
-                productCount: products.length,
-              })}
-              {console.log("ProductGrid component executed")}
+              
               <ProductGrid
                 products={products}
                 loading={list.isPending}

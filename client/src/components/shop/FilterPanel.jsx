@@ -132,7 +132,7 @@ const FilterPanel = ({
           checked={values.inStock}
           onChange={(e) => update({ inStock: e.target.checked })}
           className="size-5 accent-brand"
-        />
+        /> In stock
       </label>
       <label className={checkRow}>
         <input
