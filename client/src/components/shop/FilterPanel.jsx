@@ -52,12 +52,12 @@ const PriceFilter = ({ min, max, onApply }) => {
           aria-invalid={Boolean(invalid)}
           className={priceInput}
         />
-        {invalid && (
-          <p role="alert" className="text-sm text-danger">
-            Minimum cannot be higher than maximum
-          </p>
-        )}
       </div>
+      {invalid && (
+        <p role="alert" className="text-sm text-danger">
+          Minimum cannot be higher than maximum
+        </p>
+      )}
       <Button
         type="submit"
         size="xs"
@@ -146,7 +146,11 @@ const FilterPanel = ({
     </section>
 
     {activeCount > 0 && (
-      <Button variant="ghost" onClick={clearFilters} className="self-start py-2">
+      <Button
+        variant="ghost"
+        onClick={clearFilters}
+        className="self-start py-2"
+      >
         Clear all filters
       </Button>
     )}
