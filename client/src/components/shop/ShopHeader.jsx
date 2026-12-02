@@ -1,7 +1,9 @@
+import { useSearchParams } from "react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCartCount } from "../../hooks/useCartCount.js";
+
 import Brand from "../ui/Brand.jsx";
 import { CartIcon, MenuIcon } from "../ui/icons.jsx";
 import MobileMenu from "./MobileMenu.jsx";
@@ -12,6 +14,9 @@ const ShopHeader = () => {
   const count = useCartCount();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const [params] = useSearchParams()
+
+  const q = params.get("q")??""
 
   // Close and return focus to the menu button
   const closeMenu = useCallback(() => {
@@ -51,7 +56,7 @@ const ShopHeader = () => {
           <Brand className="h-6 md:h-7 lg:h-8" />
         </Link>
 
-        <SearchBar className="hidden flex-1 lg:block" />
+        <SearchBar key={q} className="hidden flex-1 lg:block" />
 
         <div className="ml-auto flex items-center gap-5 lg:ml-0 lg:gap-6">
           <Link to={isAuthenticated ? "/profile" : "/login"}>
@@ -79,7 +84,7 @@ const ShopHeader = () => {
 
       {/* Search row: mobile and tablet */}
       <div className="px-4 pb-3 md:px-8 lg:hidden">
-        <SearchBar />
+        <SearchBar key={q}/>
       </div>
       <MobileMenu
         open={menuOpen}
