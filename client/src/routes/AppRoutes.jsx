@@ -25,6 +25,11 @@ const router = createBrowserRouter([
         children: [{ path: "/profile", element: <Profile /> }],
       },
       // Next steps add here: /shop, /category/:slug, /product/:slug, /cart
+      { path: "/shop", lazy: page(() => import("../pages/Shop.jsx")) },
+      {
+        path: "/category/:slug",
+        lazy: page(() => import("../pages/Category.jsx")),
+      },
       // (product and cart get handle: { focused: true })
     ],
   },
