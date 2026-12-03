@@ -50,19 +50,20 @@ const reducer = (items, action) => {
 
   switch (action.type) {
     case "add": {
-      const index = items.findIndex((i) => i.productId === action.item.productId);
+      const { item, qty } = action;
+      const index = items.findIndex((i) => i.productId === item.productId);
       if (index === -1) {
-        next = [...items, action.item];
+        next = [...items, { ...item, qty: Math.min(qty, item.stock) }];
       } else {
-        next = items.map((item, position) =>
+        next = items.map((existing, position) =>
           position === index
             ? {
-                ...item,
-                qty: Math.min(item.qty + 1, action.item.stock),
-                stock: action.item.stock,
-                price: action.item.price,
+                ...existing,
+                qty: Math.min(existing.qty + 1, item.stock),
+                stock: item.stock,
+                price: item.price,
               }
-            : item,
+            : existing,
         );
       }
       break;
@@ -124,16 +125,22 @@ export const CartProvider = ({ children }) => {
   }, []);
 
   const add = useCallback(
-    (product) => {
+    (product, qty = 1) => {
       if (!(product.stock > 0)) {
         return { ok: false, message: "This product is out of stock" };
       }
-      const found = items.find((i) => i.productId === product._id);
-      if (found && found.qty >= product.stock) {
+
+      const wanted = Math.max(1, Math.floor(Number(qty)) || 1);
+      const inCart = items.find((i) => i.productId === product._id)?.qty ?? 0;
+      const room = product.stock - inCart;
+
+      if (room <= 0)
         return { ok: false, message: `Only ${product.stock} available` };
-      }
-      dispatch({ type: "add", item: toItem(product) });
-      return { ok: true };
+
+      const added = Math.min(wanted, room);
+      dispatch({ type: "add", item: toItem(product), qty: added });
+      
+      return { ok: true, added, limited: added < wanted };
     },
     [items],
   );
