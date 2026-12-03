@@ -16,3 +16,9 @@ export const fetchProducts = async (params) => {
  isActive = true shows it again.*/
 export const setProductActive = (id, isActive) =>
   api.patch(`/products/${id}`, { isActive });
+
+// One product by slug (the server returns 404 if it is hidden or its category is hidden)
+export const fetchProduct = async (slug) => {
+  const { data } = await api.get(`/products/${slug}`);
+  return data.data.product;
+};
