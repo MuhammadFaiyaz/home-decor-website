@@ -58,7 +58,10 @@ const ShopHeader = () => {
         <SearchBar key={q} className="hidden flex-1 lg:block" />
 
         <div className="ml-auto flex items-center gap-5 lg:ml-0 lg:gap-6">
-          <Link to={isAuthenticated ? "/profile" : "/login"} className="hidden text-sm leading-tight hover:text-brand md:block">
+          <Link
+            to={isAuthenticated ? "/profile" : "/login"}
+            className="hidden text-sm leading-tight hover:text-brand md:block"
+          >
             <span className="block font-semibold text-ink">
               {isAuthenticated ? `Hi, ${user.name.split(" ")[0]}` : "Sign in"}
             </span>
@@ -70,12 +73,15 @@ const ShopHeader = () => {
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
             className="flex min-h-12 items-center gap-2 font-semibold text-ink hover:text-brand"
           >
-            <span className="relative">
-              <CartIcon className="size-6 lg:block" />
-              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-ink">
-                {count}
+            <span className="flex items-center gap-1">
+              <span className="relative">
+                <CartIcon className="size-6" />
+
+                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-ink">
+                  {count}
+                </span>
               </span>
-              <span className="hidden lg:block">Cart</span>
+
             </span>
           </Link>
         </div>
