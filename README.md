@@ -1,54 +1,170 @@
-# home-decor-website
+# PURON — Home Décor Store
 
-A mobile-first web application for home décor shopping.
+PURON is a mobile-first home décor storefront for furniture, lighting, and décor. The project is built as a React single-page application backed by an Express REST API and MongoDB. Its interface and product pricing are localized for Bangladesh (BDT).
 
-## Tech Stack
+## What’s in the project
 
-- **Frontend:** React (Vite), Tailwind CSS, React Router
-- **Backend:** Node.js, Express, MongoDB (Mongoose)
-- **Auth:** JWT (access token + httpOnly refresh cookie)
+### Shopper experience
 
-## Project Structure
+- Responsive storefront home page and shared shop layout
+- Product listing with search, category browsing, filtering, sorting, and pagination
+- Public category pages at `/category/:slug`
+- Sign up, sign in, sign out, and protected profile page
+- Email verification and password reset flows
+- Protected routes for guest-only, signed-in, and admin-only pages
 
+### Admin experience
+
+- Admin dashboard at `/admin`
+- Product management: list, create, update, and deactivate products
+- Category management: list, create, update, and delete categories (categories with products cannot be deleted)
+- Direct-to-ImageKit product image upload using short-lived signed credentials
+- Role-protected admin API endpoints
+
+### Current scope
+
+The public product and category APIs, storefront listing pages, authentication flows, and admin product/category screens are implemented. The current frontend does not yet include product-detail, cart, checkout, or order-management pages; the admin navigation marks orders as coming soon.
+
+## Technology
+
+- **Frontend:** React 19, Vite 8, React Router, Tailwind CSS 4
+- **Data and forms:** TanStack Query, React Hook Form, Zod
+- **Backend:** Node.js, Express 5, Mongoose, MongoDB
+- **Authentication:** short-lived JWT access tokens and rotating refresh tokens in an `httpOnly` cookie
+- **Email:** Nodemailer (SMTP)
+- **Product images:** ImageKit
+
+## Repository layout
+
+```text
+.
+├── client/
+│   ├── public/             # Site icons, manifest, and social preview image
+│   └── src/
+│       ├── api/            # Axios client and API modules
+│       ├── components/     # Shop, auth, admin, layout, and shared UI
+│       ├── context/        # Authentication and cart state
+│       ├── hooks/          # Data and UI hooks
+│       ├── pages/          # Storefront, account, and admin pages
+│       ├── routes/         # Route definitions and access guards
+│       └── utils/          # Validation, formatting, and product helpers
+└── server/
+    └── src/
+        ├── config/         # Environment and database configuration
+        ├── controllers/    # Request handlers
+        ├── middleware/    # Authentication, validation, rate limits, errors
+        ├── models/         # Mongoose schemas
+        ├── routes/         # Versioned API routes
+        ├── scripts/        # Database maintenance scripts
+        ├── utils/          # Email, image, token, and shared utilities
+        └── validators/     # Request validation schemas
 ```
-home-decor/
-├── client/   # React frontend
-└── server/   # Express backend
-```
 
-## Getting Started
+## Requirements
 
-### Prerequisites
+- Node.js compatible with Vite 8 (Node.js `20.19+` or `22.12+`)
+- npm
+- MongoDB, either local or hosted (for example, MongoDB Atlas)
+- SMTP credentials for sending real verification and password-reset emails
+- ImageKit account credentials to enable admin image uploads
 
-- Node.js 18+
-- MongoDB (local or Atlas)
+## Local development
 
-### Backend
+The frontend and backend run in separate terminals. The Vite development server listens on port `5173` and proxies `/api` requests to the backend on port `5000`.
+
+### 1. Configure the backend
 
 ```bash
 cd server
 npm install
-cp .env.example .env   # then fill in the values
+```
+
+Copy `server/.env.example` to `server/.env` and set at least:
+
+| Variable | Purpose |
+| --- | --- |
+| `NODE_ENV` | Runtime mode; use `development` locally |
+| `PORT` | API port; the Vite proxy expects `5000` unless you also update `client/vite.config.js` |
+| `CLIENT_URL` | Frontend origin, usually `http://localhost:5173` |
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_ACCESS_SECRET` | Secret used to sign access tokens |
+| `JWT_REFRESH_SECRET` | Secret used to sign refresh tokens |
+| `JWT_ACCESS_EXPIRES_IN` | Optional access-token lifetime; defaults to `15m` |
+| `JWT_REFRESH_EXPIRES_IN` | Optional refresh-token lifetime; defaults to `7d` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | SMTP settings for account emails |
+| `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT` | ImageKit settings for admin image uploads |
+
+`CLIENT_URL`, `PORT`, `NODE_ENV`, and `MONGO_URI` are required at server startup. SMTP and ImageKit settings are only needed for their corresponding features. Without SMTP, email content is printed to the development server console; production email sending requires SMTP configuration.
+
+Start the API:
+
+```bash
 npm run dev
 ```
 
-### Frontend
+The API health check is available at `http://localhost:5000/api/v1`.
+
+### 2. Configure and run the frontend
+
+In another terminal:
 
 ```bash
 cd client
 npm install
-cp .env.example .env
+```
+
+Copy `client/.env.example` to `client/.env`. The default is:
+
+```env
+VITE_API_URL=/api/v1
+```
+
+This uses the Vite development proxy. To use a separately hosted API, set `VITE_API_URL` to that API’s `/api/v1` base URL and configure the server’s `CLIENT_URL` and CORS origin to match the frontend.
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-## Environment Variables
+Open `http://localhost:5173`.
 
-See `server/.env.example` and `client/.env.example`.
+## Useful commands
 
-## Status
+Run these from their respective package directory (`client/` or `server/`):
 
-🚧 In development: currently building authentication (login, signup).
+| Directory | Command | Description |
+| --- | --- | --- |
+| `client` | `npm run dev` | Start Vite development server |
+| `client` | `npm run build` | Create the production frontend build in `client/dist/` |
+| `client` | `npm run preview` | Preview the production build locally |
+| `client` | `npm run lint` | Run ESLint |
+| `server` | `npm run dev` | Start the API with Nodemon |
+| `server` | `npm start` | Start the API with Node.js |
+| `server` | `npm run db:sync` | Synchronize MongoDB indexes for the models |
 
-## Theme
+The server package does not currently define an automated test suite.
 
-Burgundy `#7B1E2B` · Cream `#FAF5EE` · Gold `#C9A24B` · Ink `#1F1A1A` · Blush `#EFE4DC`
+## API overview
+
+All API routes are versioned under `/api/v1`.
+
+| Base path | Purpose |
+| --- | --- |
+| `GET /` | API health check |
+| `/auth` | Registration, login, refresh/logout, current user, email verification, and password reset |
+| `/products` | Public product listing and product lookup; admin product CRUD |
+| `/categories` | Public category listing and lookup; admin category CRUD |
+| `/uploads` | Admin-only ImageKit upload authentication |
+
+Product listings support pagination, category/search and price/stock/featured filters, plus sorting. Product prices are stored as integer paisa in MongoDB and displayed as Bangladeshi taka (৳) in the client.
+
+## Authentication and access
+
+- Access tokens are held in frontend memory; refresh tokens are sent as `httpOnly` cookies.
+- The API uses credentialed CORS, security headers, request validation, and rate limits on sensitive authentication endpoints.
+- Registration creates a regular user account. Admin pages and management endpoints require an account with the `admin` role; there is no public admin signup flow.
+
+## Branding
+
+The storefront name is **PURON**. Its current visual palette uses burgundy (`#7B1E2B`), cream (`#FAF5EE`), gold (`#C9A24B`), ink (`#1F1A1A`), and blush (`#EFE4DC`).
