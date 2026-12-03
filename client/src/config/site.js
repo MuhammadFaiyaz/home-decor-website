@@ -21,3 +21,9 @@ export const HOME_PROMO = {
   linkLabel: "Shop living room",
   to: "/category/living-room",
 };
+
+// Placeholder: confirm the real delivery policy with the client
+export const DELIVERY = {
+  title: "Delivery",
+  text: "Free over ৳3,000 · Cash on delivery · 3 to 5 days",
+};
