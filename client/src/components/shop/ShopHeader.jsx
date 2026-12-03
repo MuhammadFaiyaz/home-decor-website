@@ -58,7 +58,7 @@ const ShopHeader = () => {
         <SearchBar key={q} className="hidden flex-1 lg:block" />
 
         <div className="ml-auto flex items-center gap-5 lg:ml-0 lg:gap-6">
-          <Link to={isAuthenticated ? "/profile" : "/login"}>
+          <Link to={isAuthenticated ? "/profile" : "/login"} className="hidden text-sm leading-tight hover:text-brand md:block">
             <span className="block font-semibold text-ink">
               {isAuthenticated ? `Hi, ${user.name.split(" ")[0]}` : "Sign in"}
             </span>
