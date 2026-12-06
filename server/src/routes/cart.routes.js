@@ -1,5 +1,8 @@
 import { Router } from "express";
 import { quoteLimiter } from "../middleware/rateLimiter.middleware.js";
+import { quoteCartController } from "../controllers/cart.controller.js";
+import { validate } from "../middleware/validate.middleware.js";
+import { quoteCartValidator } from "../validators/cart.validator.js";
 
 const cartRouter = Router();
 
@@ -12,6 +15,6 @@ const cartRouter = Router();
  * @returns 200 { success, data: { lines, subtotal } }
  *          line.status is ok | reduced | soldOut | unavailable
  */
-cartRouter.post("/quote", quoteLimiter)
+cartRouter.post("/quote", quoteLimiter, validate(quoteCartValidator), quoteCartController)
 
 export default cartRouter
