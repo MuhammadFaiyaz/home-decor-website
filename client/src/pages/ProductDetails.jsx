@@ -50,7 +50,7 @@ const StockPill = ({ soldOut, lowStock, stock }) => {
       </span>
     );
   return (
-    <span className={cn(style, "bg-success-soft text-success")}>In stock</span>
+    <span className={cn(style, "border border-success bg-success-soft text-success")}>In stock</span>
   );
 };
 
@@ -146,8 +146,13 @@ const ProductView = ({ slug }) => {
   ];
 
   const stepper = (
-    <QuantityStepper value={quantity} onChange={setQty} max={Math.max(1, room)} bordered={false}/>
-  )
+    <QuantityStepper
+      value={quantity}
+      onChange={setQty}
+      max={Math.max(1, room)}
+      bordered={false}
+    />
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -164,7 +169,7 @@ const ProductView = ({ slug }) => {
           name={product.name}
         />
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {hasDiscount && !soldOut && (
             <span className="self-start rounded-full bg-accent px-3 py-1 text-sm font-bold text-ink">
               Save {formatPrice(saving)}
@@ -190,50 +195,51 @@ const ProductView = ({ slug }) => {
             )}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3"></div>
-          <StockPill
-            soldOut={soldOut}
-            lowStock={lowStock}
-            stock={product.stock}
-          />
-          {inCart > 0 && (
-            <span className="text-sm text-ink-soft">
-              {room === 0
-                ? `You have all ${inCart} in your cart`
-                : `${inCart} in your cart`}
-            </span>
-          )}
-        </div>
-
-        {/* whitespace-pre-line keeps the line breaks the admin typed */}
-        <p className="whitespace-pre-line leading-relaxed text-ink-soft">
-          {product.description}
-        </p>
-
-        {/* Phones: quantity sits in a card, the buttons are in the bar at the bottom */}
-        {!soldOut && (
-          <div className="flex items-center justify-between rounded-2xl border border-line bg-surface p-3 lg:hidden">
-            <span className="font-semibold text-ink">Quantity</span>
-            {stepper}
-          </div>
-        )}
-
-        {/* Laptops: quantity and both buttons in one row */}
-        <div className="hidden items-center gap-3 lg:flex">
-          {!soldOut && (
-            <QuantityStepper
-              value={quantity}
-              onChange={setQty}
-              max={Math.max(1, room)}
+          <div className="flex flex-wrap items-center gap-3">
+            <StockPill
+              soldOut={soldOut}
+              lowStock={lowStock}
+              stock={product.stock}
             />
+            {inCart > 0 && (
+              <span className="text-sm text-ink-soft">
+                {room === 0
+                  ? `You have all ${inCart} in your cart`
+                  : `${inCart} in your cart`}
+              </span>
+            )}
+          </div>
+
+          {/* whitespace-pre-line keeps the line breaks the admin typed */}
+          <p className="whitespace-pre-line leading-relaxed text-ink-soft">
+            {product.description}
+          </p>
+
+          {/* Phones: quantity sits in a card, the buttons are in the bar at the bottom */}
+          {!soldOut && (
+            <div className="flex items-center justify-between rounded-2xl border border-line bg-surface p-3 lg:hidden">
+              <span className="font-semibold text-ink">Quantity</span>
+              {stepper}
+            </div>
           )}
-          <PurchaseButtons
-            soldOut={soldOut}
-            canAdd={canAdd}
-            onAdd={addToCart}
-            onBuy={buyNow}
-            className="flex-1"
-          />
+
+          {/* Laptops: quantity and both buttons in one row */}
+          <div className="hidden items-center gap-3 lg:flex">
+            {!soldOut && (
+              <QuantityStepper
+                value={quantity}
+                onChange={setQty}
+                max={Math.max(1, room)}
+              />
+            )}
+            <PurchaseButtons
+              soldOut={soldOut}
+              canAdd={canAdd}
+              onAdd={addToCart}
+              onBuy={buyNow}
+              className="flex-1"
+            />
+          </div>
 
           <section className="rounded-2xl border border-line bg-surface p-4">
             <h2 className="font-sans text-base font-bold text-ink">
@@ -242,15 +248,16 @@ const ProductView = ({ slug }) => {
             <p className="mt-1 text-ink-soft">{DELIVERY.text}</p>
           </section>
         </div>
-        {/* Phones: sticks to the bottom while scrolling, and stops above the footer */}
-        <div className="sticky bottom-0 z-20 -mx-4 mt-2 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:px-8 lg:hidden">
-          <PurchaseButtons
-            soldOut={soldOut}
-            canAdd={canAdd}
-            onAdd={addToCart}
-            onBuy={buyNow}
-          />
-        </div>
+      </div>
+
+      {/* Phones: sticks to the bottom while scrolling, and stops above the footer */}
+      <div className="sticky bottom-0 z-20 -mx-4 mt-2 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:px-8 lg:hidden">
+        <PurchaseButtons
+          soldOut={soldOut}
+          canAdd={canAdd}
+          onAdd={addToCart}
+          onBuy={buyNow}
+        />
       </div>
     </div>
   );
