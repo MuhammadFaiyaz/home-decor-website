@@ -32,3 +32,10 @@ export const emailLimiter = make(
   5,
   "Too many email requests, please try again in an hour",
 );
+
+// The cart page asks for a price check; a person never needs more than this
+export const quoteLimiter = make(
+  60 * 1000,
+  30,
+  "Too many requests, please slow down",
+);
