@@ -81,6 +81,31 @@ const reducer = (items, action) => {
     case "clear":
       next = [];
       break;
+    case "sync": {
+      const byId = new Map(action.lines.map((line) => [line.productId, line]));
+      const synced = items.flatMap((item) => {
+        const line = byId.get(item.productId);
+        if (!line) return [item]; // the server said nothing about it: keep it
+        if (line.status === "unavailable" || line.status === "soldOut")
+          return [];
+        return [
+          {
+            ...item,
+            name: line.name,
+            slug: line.slug,
+            image: line.image,
+            price: line.price,
+            stock: line.stock,
+            qty: line.qty,
+          },
+        ];
+      });
+
+      // Nothing changed: return the very same array so React does not render in a loop
+      return JSON.stringify(synced) === JSON.stringify(items)
+        ? items
+        : synced.filter(isValid);
+    }
     case "replace":
       next = Array.isArray(action.items) ? action.items : [];
       break;
@@ -139,7 +164,7 @@ export const CartProvider = ({ children }) => {
 
       const added = Math.min(wanted, room);
       dispatch({ type: "add", item: toItem(product), qty: added });
-      
+
       return { ok: true, added, limited: added < wanted };
     },
     [items],
@@ -154,7 +179,7 @@ export const CartProvider = ({ children }) => {
     [],
   );
   const clear = useCallback(() => dispatch({ type: "clear" }), []);
-
+  const sync = useCallback((lines) => dispatch({ type: "sync", lines }), []);
   const value = useMemo(
     () => ({
       items,
@@ -164,8 +189,9 @@ export const CartProvider = ({ children }) => {
       setQty,
       remove,
       clear,
+      sync
     }),
-    [items, add, setQty, remove, clear],
+    [items, add, setQty, remove, clear,sync],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -27,3 +27,6 @@ export const DELIVERY = {
   title: "Delivery",
   text: "Free over ৳3,000 · Cash on delivery · 3 to 5 days",
 };
+
+// Placeholder (in paisa): confirm the real free delivery rule with the client
+export const FREE_DELIVERY_OVER = 300000;
