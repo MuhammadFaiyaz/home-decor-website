@@ -1,4 +1,4 @@
-import { Outlet, useMatches } from "react-router";
+import { Outlet, ScrollRestoration, useMatches } from "react-router";
 import { SITE } from "../../config/site.js";
 import { cn } from "../../utils/cn.js";
 import VerifyEmailBanner from "../auth/VerifyEmailBanner.jsx";
@@ -13,6 +13,13 @@ const ShopLayout = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-muted">
+      {/* New page: start at the top. Back button: return to where you were.
+          Keyed by path only, so changing a filter does not jump to the top. */}
+      <ScrollRestoration
+        getKey={(location) => {
+          location.pathname;
+        }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-surface focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-brand focus:shadow-lg"
