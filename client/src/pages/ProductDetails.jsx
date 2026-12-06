@@ -145,6 +145,10 @@ const ProductView = ({ slug }) => {
     { label: product.name, to: null },
   ];
 
+  const stepper = (
+    <QuantityStepper value={quantity} onChange={setQty} max={Math.max(1, room)} bordered={false}/>
+  )
+
   return (
     <div className="flex flex-col gap-4">
       <title>{`${product.name} | ${SITE.name}`}</title>
