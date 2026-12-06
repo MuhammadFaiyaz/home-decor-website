@@ -3,6 +3,7 @@ import authRouter from './auth.routes.js';
 import categoryRouter from './category.routes.js';
 import productRouter from './product.routes.js';
 import uploadRouter from './upload.routes.js';
+import cartRouter from "./cart.routes.js";
 
 const router = Router();
 
@@ -14,4 +15,5 @@ router.use('/auth', authRouter)
 router.use('/categories', categoryRouter);
 router.use('/products', productRouter);
 router.use('/uploads', uploadRouter);
+router.use("/cart", cartRouter);
 export default router
