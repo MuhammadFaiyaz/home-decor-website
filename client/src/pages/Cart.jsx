@@ -53,6 +53,35 @@ const Cart = () => {
     sync(quote.data.lines);
   }, [quote.data, quote.isPlaceholderData, sync]);
 
+  const handleRemove = (item) => {
+    remove(item.productId);
+    toast(`${item.name} removed from cart`, { id: "cart-removed" });
+  };
+
+  if (items.length === 0) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
+        <title>{`Cart | ${SITE.name}`}</title>
+        <meta name="robots" content="noindex" />
+        <CartIcon className="size-12 text-ink-soft" />
+        <h1 className="font-serif text-2xl font-semibold text-ink">
+          Your cart is empty
+        </h1>
+        <p className="text-ink-soft">
+          Add something you like and it will wait for you here.
+        </p>
+        {notices.length > 0 && (
+          <div role="status" className="w-full text-left">
+            <Alert variant="warning">{notices.join(" ")}</Alert>
+          </div>
+        )}
+        <Link to="/shop" className={buttonStyles({ className: "mt-2" })}>
+          Continue shopping
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <title>{`Cart | ${SITE.name}`}</title>
@@ -73,7 +102,11 @@ const Cart = () => {
                 <li key={message}>{message}</li>
               ))}
             </ul>
-            <Button variant="ghost" onClick={() => setNotices([])} className="mt-1">
+            <Button
+              variant="ghost"
+              onClick={() => setNotices([])}
+              className="mt-1"
+            >
               Dismiss
             </Button>
           </Alert>
@@ -82,26 +115,34 @@ const Cart = () => {
 
       {quote.isError && (
         <Alert variant="info">
-          We could not check the latest prices. They will be checked again at checkout.
+          We could not check the latest prices. They will be checked again at
+          checkout.
         </Alert>
       )}
 
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_22rem] lg:gap-6">
-        <ul aria-label="Items in your cart" className="rounded-2xl border border-line bg-surface">
+        <ul
+          aria-label="Items in your cart"
+          className="border border-line bg-surface"
+        >
           {items.map((item) => (
-            <CartLine key={item.productId} item={item} onQty={setQty} onRemove={handleRemove} />
+            <CartLine
+              key={item.productId}
+              item={item}
+              onQty={setQty}
+              onRemove={handleRemove}
+            />
           ))}
         </ul>
 
-        <OrderSummary count={count} subtotal={total} checking={quote.isFetching} />
+        <OrderSummary
+          count={count}
+          subtotal={total}
+          checking={quote.isFetching}
+        />
       </div>
 
-      {/* Phones: sticks to the bottom, and stops above the footer */}
-      <div className="sticky bottom-0 z-20 -mx-4 mt-2 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:px-8 lg:hidden">
-        <Link to="/checkout" className={buttonStyles({ fullWidth: true })}>
-          Checkout
-        </Link>
-      </div>
+   
     </div>
   );
 };
