@@ -9,6 +9,8 @@ PURON is a mobile-first home décor storefront for furniture, lighting, and déc
 - Responsive storefront home page and shared shop layout
 - Product listing with search, category browsing, filtering, sorting, and pagination
 - Public category pages at `/category/:slug`
+- Product detail pages at `/product/:slug` with galleries, stock state, quantity controls, and product structured data
+- Persistent browser cart at `/cart` with quantity management, removal, cross-tab synchronization, and server-side price/stock quotes
 - Sign up, sign in, sign out, and protected profile page
 - Email verification and password reset flows
 - Protected routes for guest-only, signed-in, and admin-only pages
@@ -23,7 +25,7 @@ PURON is a mobile-first home décor storefront for furniture, lighting, and déc
 
 ### Current scope
 
-The public product and category APIs, storefront listing pages, authentication flows, and admin product/category screens are implemented. The current frontend does not yet include product-detail, cart, checkout, or order-management pages; the admin navigation marks orders as coming soon.
+The public product and category APIs, storefront listing pages, product-detail pages, cart UI, authentication flows, and admin product/category screens are implemented. The cart is persisted locally and revalidated through the API; checkout and order-management flows are not implemented yet.
 
 ## Technology
 
@@ -155,6 +157,7 @@ All API routes are versioned under `/api/v1`.
 | `/auth` | Registration, login, refresh/logout, current user, email verification, and password reset |
 | `/products` | Public product listing and product lookup; admin product CRUD |
 | `/categories` | Public category listing and lookup; admin category CRUD |
+| `/cart/quote` | Public cart revalidation for current prices, stock, and availability |
 | `/uploads` | Admin-only ImageKit upload authentication |
 
 Product listings support pagination, category/search and price/stock/featured filters, plus sorting. Product prices are stored as integer paisa in MongoDB and displayed as Bangladeshi taka (৳) in the client.

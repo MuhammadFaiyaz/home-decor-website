@@ -5,7 +5,7 @@ import { buttonStyles } from "../ui/Button.jsx";
 
 const row = "flex items-center justify-between gap-3 text-ink";
 
-const OrderSummary = ({ count, subtotal, checking })=> {
+const OrderSummary = ({ count, subtotal, checking }) => {
   const freeDelivery = subtotal >= FREE_DELIVERY_OVER;
 
   return (
@@ -18,7 +18,10 @@ const OrderSummary = ({ count, subtotal, checking })=> {
 
       <p className={row}>
         <span>
-          Subtotal <span className="text-sm text-ink-soft">({count} {count === 1 ? "item" : "items"})</span>
+          Subtotal{" "}
+          <span className="text-sm text-ink-soft">
+            ({count} {count === 1 ? "item" : "items"})
+          </span>
         </span>
         <span className="font-price font-medium">{formatPrice(subtotal)}</span>
       </p>
@@ -36,7 +39,11 @@ const OrderSummary = ({ count, subtotal, checking })=> {
 
       {!freeDelivery && (
         <p className="rounded-xl bg-brand-soft p-3 text-sm text-brand-navy">
-          Add <span className="font-price font-semibold">{formatPrice(FREE_DELIVERY_OVER - subtotal)}</span> more for free delivery
+          Add{" "}
+          <span className="font-price font-semibold">
+            {formatPrice(FREE_DELIVERY_OVER - subtotal)}
+          </span>{" "}
+          more for free delivery
         </p>
       )}
 
@@ -46,17 +53,27 @@ const OrderSummary = ({ count, subtotal, checking })=> {
       </p>
 
       {/* On laptops the button is here. On phones it sits in the bar at the bottom. */}
-      <Link to="/checkout" className={buttonStyles({ className: "hidden lg:inline-flex", fullWidth: true })}>
+      <Link
+        to="/checkout"
+        className={buttonStyles({
+          className: "hidden lg:inline-flex rounded-none",
+          fullWidth: true,
+        })}
+      >
         Checkout
       </Link>
       <Link
         to="/shop"
-        className={buttonStyles({ variant: "secondary", className: "hidden lg:inline-flex", fullWidth: true })}
+        className={buttonStyles({
+          variant: "secondary",
+          className: "hidden lg:inline-flex rounded-none",
+          fullWidth: true,
+        })}
       >
         Continue shopping
       </Link>
     </aside>
-  )
-}
+  );
+};
 
 export default OrderSummary;

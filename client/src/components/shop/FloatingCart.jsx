@@ -16,10 +16,10 @@ const FloatingCart = () => {
     <Link
       to="/cart"
       aria-label={`Open cart: ${count} ${count === 1 ? "item" : "items"}, ${formatPrice(total)}`}
-      className="fixed right-0 top-1/2 z-30 w-[74px] -translate-y-1/2 overflow-hidden rounded-l-xl border border-r-0 border-line bg-surface text-center shadow-lg transition hover:shadow-xl md:w-[86px]"
+      className="fixed right-0 top-1/2 z-30 w-[56px] -translate-y-1/2 overflow-hidden border border-r-0 border-line bg-surface text-center shadow-lg transition hover:shadow-xl md:w-[66px]"
     >
-      <span className="flex flex-col items-center gap-0.5 bg-cart  p-1 text-xs font-semibold text-white">
-        <BagIcon className="size-6" />
+      <span className="flex flex-col items-center gap-0.5 bg-cart  p-1 text-[10px] leading-tight md:text-[11px] font-semibold text-white">
+        <BagIcon className="size-5 md:size-6" />
         {/* key restarts the little pop animation each time the number changes */}
         <span
           key={count}
@@ -28,7 +28,7 @@ const FloatingCart = () => {
           {count} {count === 1 ? "Item" : "Items"}
         </span>
       </span>
-      <span className="block px-1 py-1 font-price text-[13px] font-bold text-cart">
+      <span className="block px-1 py-1 font-price text-[10px] leading-none md:text-xs font-bold text-cart">
         {formatPrice(total)}
       </span>
     </Link>

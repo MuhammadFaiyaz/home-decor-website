@@ -32,9 +32,18 @@ export const CartIcon = ({ className = "size-6" }) => (
   </svg>
 );
 
-export const BagIcon = ({ className = "size-6" }) => (
-  <svg {...props} className={className}>
-    <path d="M5 8h14l-1 12H6L5 8z" />
-    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+export const BagIcon = ({ className = "size-6", ...props }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+    className={className}
+  >
+    <path d="M4 10h16l-1.5 9h-13L4 10z" />
+    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" />
   </svg>
 );
