@@ -24,29 +24,31 @@ const email = z
   .pipe(z.email("Enter a valid email").optional());
 
 export const createOrderValidator = z.object({
-  customer: z.object({
-    name: z
-      .string({ error: "Name is required" })
-      .trim()
-      .min(2, "Name is too short")
-      .max(60),
-    phone,
-    email,
+  body: z.object({
+    customer: z.object({
+      name: z
+        .string({ error: "Name is required" })
+        .trim()
+        .min(2, "Name is too short")
+        .max(60),
+      phone,
+      email,
+    }),
+    shippingAddress: z.object({
+      district: z.enum(DISTRICTS, { error: "Select a district" }),
+      area: z.string({ error: "Area is required" }).trim().min(2).max(80),
+      address: z
+        .string({ error: "Address is required" })
+        .trim()
+        .min(10, "Please enter the full address")
+        .max(300),
+      note: z.string().trim().max(300).optional(),
+    }),
+    items: cartItemsSchema,
+    idempotencyKey: z
+      .string({ error: "Missing request key" })
+      .min(16)
+      .max(64)
+      .regex(/^[A-Za-z0-9-]+$/),
   }),
-  shippingAddress: z.object({
-    district: z.enum(DISTRICTS, { error: "Select a district" }),
-    area: z.string({ error: "Area is required" }).trim().min(2).max(80),
-    address: z
-      .string({ error: "Address is required" })
-      .trim()
-      .min(10, "Please enter the full address")
-      .max(300),
-    note: z.string().trim().max(300).optional(),
-  }),
-  items: cartItemsSchema,
-  idempotencyKey: z
-    .string({ error: "Missing request key" })
-    .min(16)
-    .max(64)
-    .regex(/^[A-Za-z0-9-]+$/),
 });

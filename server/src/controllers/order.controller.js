@@ -60,6 +60,7 @@ export const createOrderController = catchAsync(async (req, res) => {
       field: line.productId,
       message: `${line.name ?? "An item"} ${PROBLEM[line.status]}`,
     }));
+    throw error
   }
 
   const courierFee = courierFeeFor(shippingAddress.district, subtotal);
