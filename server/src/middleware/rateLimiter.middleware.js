@@ -39,3 +39,10 @@ export const quoteLimiter = make(
   30,
   "Too many requests, please slow down",
 );
+
+// Mobile networks in Bangladesh often share one IP between many people, so this is generous
+export const orderLimiter = make(
+  60 * 60 * 1000,
+  20,
+  "Too many orders from this network, please try again later",
+);
