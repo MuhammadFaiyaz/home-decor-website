@@ -63,7 +63,7 @@ export const createOrderController = catchAsync(async (req, res) => {
     throw error
   }
 
-  const courierFee = courierFeeFor(shippingAddress.district, subtotal);
+  const courierFee = courierFeeFor(shippingAddress.district);
 
   // Take the stock first. The filter `stock >= qty` makes each decrease atomic,
   // so two shoppers can never buy the last unit together.
