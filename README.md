@@ -14,6 +14,7 @@ PURON is a mobile-first home décor storefront for furniture, lighting, and déc
 - Sign up, sign in, sign out, and protected profile page
 - Email verification and password reset flows
 - Protected routes for guest-only, signed-in, and admin-only pages
+- Guest and signed-in checkout (Cash on Delivery) with an order confirmation page
 
 ### Admin experience
 
@@ -25,7 +26,7 @@ PURON is a mobile-first home décor storefront for furniture, lighting, and déc
 
 ### Current scope
 
-The public product and category APIs, storefront listing pages, product-detail pages, cart UI, authentication flows, and admin product/category screens are implemented. The cart is persisted locally and revalidated through the API; checkout and order-management flows are not implemented yet.
+The public product and category APIs, storefront listing pages, product-detail pages, cart UI, authentication flows, and admin product/category screens are implemented. The cart is persisted locally and revalidated through the API. Guest and signed-in shoppers can check out with Cash on Delivery (courier fee: ৳80 inside Dhaka, ৳130 elsewhere). Admin order management and online payment are not implemented yet.
 
 ## Technology
 
@@ -159,6 +160,7 @@ All API routes are versioned under `/api/v1`.
 | `/categories` | Public category listing and lookup; admin category CRUD |
 | `/cart/quote` | Public cart revalidation for current prices, stock, and availability |
 | `/uploads` | Admin-only ImageKit upload authentication |
+| `/orders` | Place a Cash on Delivery order (guest or signed in) |
 
 Product listings support pagination, category/search and price/stock/featured filters, plus sorting. Product prices are stored as integer paisa in MongoDB and displayed as Bangladeshi taka (৳) in the client.
 
@@ -170,4 +172,14 @@ Product listings support pagination, category/search and price/stock/featured fi
 
 ## Branding
 
-The storefront name is **PURON**. Its current visual palette uses burgundy (`#7B1E2B`), cream (`#FAF5EE`), gold (`#C9A24B`), ink (`#1F1A1A`), and blush (`#EFE4DC`).
+The storefront name is **PURON**. Its visual palette is defined as Tailwind theme tokens in `client/src/index.css`:
+
+| Token | Color | Use |
+| --- | --- | --- |
+| `brand` | blue (`#0053E2`) | Primary buttons, links, focus ring |
+| `brand-navy` | navy (`#001E60`) | Page headings |
+| `accent` | yellow (`#FFC220`) | Fills and tags, always with dark text |
+| `ink` | charcoal (`#2E2F32`) | Body text |
+| `surface` / `muted` / `line` | white, off-white (`#F3F6FB`), light grey (`#DDE3EC`) | Backgrounds and borders |
+
+Fonts are Inter (body), Playfair Display (headings), and Noto Sans Bengali for the taka sign in prices. To change the look, edit the tokens in `index.css` rather than hard-coding colors in components.
