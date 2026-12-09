@@ -83,7 +83,7 @@ const Cart = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 pb-20 lg:pb-0">
       <title>{`Cart | ${SITE.name}`}</title>
       <meta name="robots" content="noindex" />
 
@@ -142,7 +142,15 @@ const Cart = () => {
         />
       </div>
 
-   
+         {/* Phones: the checkout button sits at the bottom of the screen */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 lg:hidden">
+        <Link
+          to="/checkout"
+          className={buttonStyles({ fullWidth: true, className: "rounded-none" })}
+        >
+          Checkout · {formatPrice(total)}
+        </Link>
+      </div>
     </div>
   );
 };
