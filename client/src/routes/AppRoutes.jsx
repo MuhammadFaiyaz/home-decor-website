@@ -41,6 +41,16 @@ const router = createBrowserRouter([
         handle: { focused: true },
         lazy: page(() => import("../pages/Cart.jsx")),
       },
+            {
+        path: "/checkout",
+        handle: { focused: true },
+        lazy: page(() => import("../pages/Checkout.jsx")),
+      },
+      {
+        path: "/order-success/:orderNumber",
+        handle: { focused: true },
+        lazy: page(() => import("../pages/OrderSuccess.jsx")),
+      },
     ],
   },
 
