@@ -47,3 +47,27 @@ export const BagIcon = ({ className = "size-6", ...props }) => (
     <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" />
   </svg>
 );
+
+export const HomeIcon = ({ className = "size-6" }) => (
+  <svg {...props} className={className}>
+    <path d="M3 11l9-7.5 9 7.5" />
+    <path d="M5.5 9.5V20h13V9.5" />
+    <path d="M10 20v-5.5h4V20" />
+  </svg>
+);
+
+export const GridIcon = ({ className = "size-6" }) => (
+  <svg {...props} className={className}>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+  </svg>
+);
+
+export const UserIcon = ({ className = "size-6" }) => (
+  <svg {...props} className={className}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+  </svg>
+);
