@@ -51,3 +51,49 @@ export const resetPasswordSchema = z
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
+
+const bdPhone = z
+  .string({ error: "Phone number is required" })
+  .trim()
+  .transform((v) => v.replace(/[\s-]/g, "").replace(/^(\+88|88)(?=01)/, ""))
+  .pipe(
+    z
+      .string()
+      .regex(/^01[3-9]\d{8}$/, "Enter a valid Bangladeshi mobile number"),
+  );
+
+// Email is optional here: an empty string is allowed
+const optionalEmail = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .refine(
+    (v) => v === "" || z.email().safeParse(v).success,
+    "Enter a valid email",
+  );
+
+export const checkoutSchema = z.object({
+  customer: z.object({
+    name: z
+      .string({ error: "Name is required" })
+      .trim()
+      .min(2, "Name is too short")
+      .max(60, "Name is too long"),
+    phone: bdPhone,
+    email: optionalEmail,
+  }),
+  shippingAddress: z.object({
+    district: z.string().min(1, "Select a district"),
+    area: z
+      .string({ error: "Area is required" })
+      .trim()
+      .min(2, "Area is required")
+      .max(80),
+    address: z
+      .string({ error: "Address is required" })
+      .trim()
+      .min(10, "Please enter the full address")
+      .max(300),
+    note: z.string().trim().max(300, "Note is too long"),
+  }),
+});
