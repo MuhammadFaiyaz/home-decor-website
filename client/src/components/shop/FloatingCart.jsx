@@ -16,7 +16,7 @@ const FloatingCart = () => {
     <Link
       to="/cart"
       aria-label={`Open cart: ${count} ${count === 1 ? "item" : "items"}, ${formatPrice(total)}`}
-      className="fixed right-0 top-1/2 z-30 w-[56px] -translate-y-1/2 overflow-hidden border border-r-0 border-line bg-surface text-center shadow-lg transition hover:shadow-xl md:w-[66px]"
+      className=" hidden lg:block fixed right-0 top-1/2 z-30 w-[56px] -translate-y-1/2 overflow-hidden border border-r-0 border-line bg-surface text-center shadow-lg transition hover:shadow-xl md:w-[66px]"
     >
       <span className="flex flex-col items-center gap-0.5 bg-cart  p-1 text-[10px] leading-tight md:text-[11px] font-semibold text-white">
         <BagIcon className="size-5 md:size-6" />

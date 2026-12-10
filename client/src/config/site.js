@@ -1,9 +1,10 @@
 export const SITE = {
-  name : "PURON",
+  name: "PURON",
   tagline: "Furniture, lighting and décor",
   // Placeholder: confirm the real delivery policy with the client
-  announcement: "Free delivery over ৳3,000 · Cash on delivery",
-}
+  // SITE.announcement
+  announcement: "Cash on delivery · Delivery across Bangladesh",
+};
 
 export const HOME_HERO = {
   title: "Make every room feel like home",
@@ -25,7 +26,7 @@ export const HOME_PROMO = {
 // Placeholder: confirm the real delivery policy with the client
 export const DELIVERY = {
   title: "Delivery",
-  text: "Free over ৳3,000 · Cash on delivery · 3 to 5 days",
+  text: "Cash on delivery · Courier charge ৳80 in Dhaka, ৳130 elsewhere",
 };
 
 // Placeholder (in paisa): confirm the real free delivery rule with the client

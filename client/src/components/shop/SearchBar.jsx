@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn.js";
 import { SearchIcon } from "../ui/icons.jsx";
 import { useState } from "react";
 
-const SearchBar = ({ className }) => {
+const SearchBar = ({ className, autoFocus, onSearch }) => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [value, setValue] = useState(params.get("q") || "");
@@ -12,6 +12,7 @@ const SearchBar = ({ className }) => {
     e.preventDefault();
     const q = value.trim();
     navigate(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+    onSearch?.();
   };
 
   return (
@@ -22,6 +23,7 @@ const SearchBar = ({ className }) => {
       <input
         id="site-search"
         type="search"
+        autoFocus={autoFocus}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Search furniture, lighting and décor"
