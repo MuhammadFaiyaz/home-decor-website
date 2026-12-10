@@ -31,7 +31,7 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
         <Link to="/shop" onClick={onNavigate} className={itemClass}>
           All products
         </Link>
-        {categories.map((c) => {
+        {categories.map((c) => (
           <Link
             key={c._id}
             to={`/category/${c.slug}`}
@@ -39,8 +39,8 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             className={itemClass}
           >
             {c.name}
-          </Link>;
-        })}
+          </Link>
+        ))}
         <Link
           to="/shop?sale=true"
           onClick={onNavigate}
@@ -78,6 +78,7 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             >
               Sign in
             </Link>
+
             <Link
               to="/signup"
               onClick={onNavigate}

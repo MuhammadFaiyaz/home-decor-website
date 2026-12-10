@@ -67,3 +67,5 @@ const BottomNav = ({ onMenu, onSearch }) => {
     </nav>
   );
 };
+
+export default BottomNav
