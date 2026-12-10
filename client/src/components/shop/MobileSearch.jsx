@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 const MobileSearch = ({ open, onClose }) => {
   useEffect(() => {
     if (!open) return;
