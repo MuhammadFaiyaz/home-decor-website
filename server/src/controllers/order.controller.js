@@ -111,3 +111,40 @@ export const createOrderController = catchAsync(async (req, res) => {
 
   res.status(201).json({ success: true, data: { order } });
 });
+
+// GET /orders/my  (signed in)
+export const listMyOrdersController = catchAsync(async (req, res) => {
+  const { page, limit, status } = req.validated.query;
+  const filter = { user: req.user._id, ...(status && { status }) };
+  
+  const [orders, total] = await Promise.all([
+    orderModel
+      .find(filter)
+      .sort({ createdAt: -1, _id: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .select("-statusHistory -__v") // the list does not need the history
+      .lean(),
+    orderModel.countDocuments(filter),
+  ]);
+
+  res.json({
+    success: true,
+    data: { orders },
+    meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  });
+})
+
+// GET /orders/my/:orderNumber  (signed in, own orders only)
+export const getMyOrderController = catchAsync(async (req, res) => {
+  
+  // Someone else's order number gives 404, the same as a missing one
+  const order = await orderModel.findOne({
+    orderNumber: req.validated.params.orderNumber,
+    user: req.user._id,
+  });
+  if (!order) throw new AppError("Order not found", 404);
+
+  res.json({ success: true, data: { order } });
+})
+
