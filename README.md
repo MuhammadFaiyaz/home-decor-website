@@ -1,20 +1,21 @@
 # PURON — Home Décor Store
 
-PURON is a mobile-first home décor storefront for furniture, lighting, and décor. The project is built as a React single-page application backed by an Express REST API and MongoDB. Its interface and product pricing are localized for Bangladesh (BDT).
+PURON is a mobile-first home décor storefront for furniture, lighting, and décor. The project is built as a React single-page application backed by an Express REST API and MongoDB. Its interface and product pricing are localized for Bangladesh (BDT), and orders are paid with Cash on Delivery and delivered by courier.
 
 ## What’s in the project
 
 ### Shopper experience
 
-- Responsive storefront home page and shared shop layout
+- Responsive storefront home page and shared shop layout, with a floating bottom navigation bar and a compact search panel on phones
 - Product listing with search, category browsing, filtering, sorting, and pagination
 - Public category pages at `/category/:slug`
 - Product detail pages at `/product/:slug` with galleries, stock state, quantity controls, and product structured data
 - Persistent browser cart at `/cart` with quantity management, removal, cross-tab synchronization, and server-side price/stock quotes
+- Checkout at `/checkout` for guests and signed-in shoppers: name, mobile number, district, area, and full address, with Cash on Delivery
+- Order confirmation page at `/order-success/:orderNumber`
 - Sign up, sign in, sign out, and protected profile page
 - Email verification and password reset flows
 - Protected routes for guest-only, signed-in, and admin-only pages
-- Guest and signed-in checkout (Cash on Delivery) with an order confirmation page
 
 ### Admin experience
 
@@ -24,9 +25,17 @@ PURON is a mobile-first home décor storefront for furniture, lighting, and déc
 - Direct-to-ImageKit product image upload using short-lived signed credentials
 - Role-protected admin API endpoints
 
+### Orders and delivery
+
+- Guest and signed-in orders use the same `POST /api/v1/orders` endpoint. A valid access token links the order to the account; without one it is a guest order.
+- The browser sends only customer details, the address, product ids, and quantities. Prices, stock checks, and the courier fee are decided on the server.
+- Courier fee: ৳80 inside Dhaka district, ৳130 for every other district (`server/src/config/shipping.js`). There is no free-delivery threshold.
+- Stock is reserved with atomic updates, and a per-checkout `idempotencyKey` prevents duplicate orders from double clicks or retries.
+- Each order stores a snapshot of its items, so later price changes never alter old orders.
+
 ### Current scope
 
-The public product and category APIs, storefront listing pages, product-detail pages, cart UI, authentication flows, and admin product/category screens are implemented. The cart is persisted locally and revalidated through the API. Guest and signed-in shoppers can check out with Cash on Delivery (courier fee: ৳80 inside Dhaka, ৳130 elsewhere). Admin order management and online payment are not implemented yet.
+The public product and category APIs, storefront pages, cart, authentication flows, guest and signed-in checkout (Cash on Delivery), and admin product/category screens are implemented. Customer order history, admin order management, courier tracking, notifications, and online payment are not implemented yet.
 
 ## Technology
 
@@ -45,21 +54,22 @@ The public product and category APIs, storefront listing pages, product-detail p
 │   ├── public/             # Site icons, manifest, and social preview image
 │   └── src/
 │       ├── api/            # Axios client and API modules
-│       ├── components/     # Shop, auth, admin, layout, and shared UI
+│       ├── components/     # Shop, cart, checkout, auth, admin, layout, and shared UI
+│       ├── config/         # Site copy and the district list
 │       ├── context/        # Authentication and cart state
 │       ├── hooks/          # Data and UI hooks
-│       ├── pages/          # Storefront, account, and admin pages
+│       ├── pages/          # Storefront, checkout, account, and admin pages
 │       ├── routes/         # Route definitions and access guards
 │       └── utils/          # Validation, formatting, and product helpers
 └── server/
     └── src/
-        ├── config/         # Environment and database configuration
+        ├── config/         # Environment, database, and courier fee configuration
         ├── controllers/    # Request handlers
-        ├── middleware/    # Authentication, validation, rate limits, errors
+        ├── middleware/     # Authentication, validation, rate limits, errors
         ├── models/         # Mongoose schemas
         ├── routes/         # Versioned API routes
         ├── scripts/        # Database maintenance scripts
-        ├── utils/          # Email, image, token, and shared utilities
+        ├── utils/          # Email, image, token, cart, and shared utilities
         └── validators/     # Request validation schemas
 ```
 
@@ -98,6 +108,12 @@ Copy `server/.env.example` to `server/.env` and set at least:
 | `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT` | ImageKit settings for admin image uploads |
 
 `CLIENT_URL`, `PORT`, `NODE_ENV`, and `MONGO_URI` are required at server startup. SMTP and ImageKit settings are only needed for their corresponding features. Without SMTP, email content is printed to the development server console; production email sending requires SMTP configuration.
+
+Create the database indexes (including the unique order number and idempotency key indexes) once, and again whenever a model's indexes change:
+
+```bash
+npm run db:sync
+```
 
 Start the API:
 
@@ -159,16 +175,17 @@ All API routes are versioned under `/api/v1`.
 | `/products` | Public product listing and product lookup; admin product CRUD |
 | `/categories` | Public category listing and lookup; admin category CRUD |
 | `/cart/quote` | Public cart revalidation for current prices, stock, and availability |
+| `/orders` | `POST` places a Cash on Delivery order (guest or signed in); rate limited |
 | `/uploads` | Admin-only ImageKit upload authentication |
-| `/orders` | Place a Cash on Delivery order (guest or signed in) |
 
-Product listings support pagination, category/search and price/stock/featured filters, plus sorting. Product prices are stored as integer paisa in MongoDB and displayed as Bangladeshi taka (৳) in the client.
+Product listings support pagination, category/search and price/stock/featured filters, plus sorting. All money is stored as integer paisa in MongoDB and displayed as Bangladeshi taka (৳) in the client.
 
 ## Authentication and access
 
 - Access tokens are held in frontend memory; refresh tokens are sent as `httpOnly` cookies.
-- The API uses credentialed CORS, security headers, request validation, and rate limits on sensitive authentication endpoints.
+- The API uses credentialed CORS, security headers, request validation, and rate limits on sensitive endpoints.
 - Registration creates a regular user account. Admin pages and management endpoints require an account with the `admin` role; there is no public admin signup flow.
+- Checkout accepts requests with no token (guest). A token that is present but invalid or expired is rejected with `401`, so a signed-in shopper's order is never silently saved as a guest order.
 
 ## Branding
 
