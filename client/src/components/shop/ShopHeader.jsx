@@ -49,7 +49,7 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
           <Link
             to="/cart"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
-            className="flex min-h-11 items-center font-semibold text-ink hover:text-brand"
+            className="hidden lg:flex min-h-11 items-center font-semibold text-ink hover:text-brand"
           >
             <span className="relative">
               <CartIcon className="size-6" />
