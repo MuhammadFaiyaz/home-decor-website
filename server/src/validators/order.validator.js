@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { DISTRICTS } from "../config/shipping.js";
 import { cartItemsSchema } from "./cart.validator.js";
+import { ORDER_STATUSES } from "../models/order.model.js";
 
 // Accepts 01712345678, +8801712345678, 8801712345678, "017 1234-5678"
 const phone = z
@@ -50,5 +51,23 @@ export const createOrderValidator = z.object({
       .min(16)
       .max(64)
       .regex(/^[A-Za-z0-9-]+$/),
+  }),
+});
+
+export const listMyOrdersValidator = z.object({
+  query: z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(30).default(10),
+    status: z.enum(ORDER_STATUSES).optional(),
+  }),
+});
+
+export const orderNumberParamValidator = z.object({
+  params: z.object({
+    orderNumber: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^PUR-\d{6}-\d{4}$/, "Invalid order number"),
   }),
 });
