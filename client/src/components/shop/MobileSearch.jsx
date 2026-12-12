@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { CloseIcon } from "../ui/icons.jsx";
+import SearchBar from "./SearchBar.jsx";
 
 const MobileSearch = ({ open, onClose }) => {
   useEffect(() => {
@@ -23,20 +25,28 @@ const MobileSearch = ({ open, onClose }) => {
       />
       <div
         role="dialog"
-        aria-label="Search"
-        className="relative flex items-center gap-1 bg-surface p-3 shadow-lg"
+        aria-label="Search products"
+        className="relative bg-surface shadow-lg"
       >
-        <SearchBar autoFocus onSearch={onClose} className="flex-1" />
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close search"
-          className="flex size-11 shrink-0 items-center justify-center rounded-xl text-ink-soft hover:bg-muted"
-        >
-          <CloseIcon />
-        </button>
+        <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+          <h2 className="font-sans text-sm font-bold text-ink">
+            Search products
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="flex size-8 items-center justify-center rounded-full bg-danger-soft text-danger"
+          >
+            <CloseIcon className="size-4" />
+          </button>
+        </div>
+        <div className="p-3">
+          <SearchBar compact autoFocus onSearch={onClose} />
+        </div>
       </div>
     </div>
   );
 };
+
 export default MobileSearch;
