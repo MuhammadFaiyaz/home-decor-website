@@ -50,7 +50,7 @@ const ShopLayout = () => {
     <div
       className={cn(
         "flex min-h-screen flex-col bg-muted",
-        !focused && "pb-16 lg:pb-0", // room for the bottom nav
+        
       )}
     >
       {/* New page: start at the top. Back button: return to where you were.
@@ -80,7 +80,7 @@ const ShopLayout = () => {
         <Outlet />
       </main>
       <FloatingCart />
-      <ShopFooter />
+            <ShopFooter className={cn(!focused && "pb-24 lg:pb-0")} />
 
       <MobileMenu
         open={menuOpen}

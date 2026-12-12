@@ -1,10 +1,11 @@
 import { SITE } from "../../config/site.js";
+import { cn } from "../../utils/cn.js";
 
 const year = new Date().getFullYear()
 
 // The three links become real <Link>s when those pages exist
-const ShopFooter = () => (
-  <footer className="bg-brand-navy text-white">
+const ShopFooter = ({className}) => (
+  <footer className={cn("bg-brand-navy text-white pb-15")}>
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-1.5 px-4 py-8 text-sm md:flex-row md:items-center md:justify-between md:px-8">
       <p className="font-bold tracking-wide md:hidden">{SITE.name}</p>
       <p className="text-white/85 md:hidden">{SITE.tagline}</p>
