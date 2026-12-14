@@ -32,7 +32,7 @@ const MyOrders = () => {
   // Builds "?status=...&page=..." for the tabs and the page links
   const hrefFor = (nextPage, nextStatus = status) => {
     const next = new URLSearchParams();
-    if (nextStatus) next.set("status", nextPage);
+    if (nextStatus) next.set("status", nextStatus);
     if (nextPage > 1) next.set("page", String(nextPage));
     const text = next.toString();
     return text ? `?${text}` : "";
@@ -59,6 +59,7 @@ const MyOrders = () => {
         aria-label="Filter by status"
         className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 md:mx-0 md:px-0"
       >
+        
         {STATUS_TABS.map((tab) => (
           <Link
             key={tab.value}
