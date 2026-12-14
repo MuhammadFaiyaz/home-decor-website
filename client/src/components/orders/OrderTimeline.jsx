@@ -96,3 +96,5 @@ const OrderTimeline = ({ status, history = [] }) => {
     </ol>
   );
 };
+
+export default OrderTimeline

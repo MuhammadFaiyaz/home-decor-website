@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Button from "../components/ui/Button.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 
@@ -25,6 +25,15 @@ const Profile = () => {
           <dd className="truncate font-medium text-ink">{user.email}</dd>
         </div>
       </dl>
+      <Link
+        to="/profile/orders"
+        className="mt-6 flex items-center justify-between rounded-2xl border border-line bg-surface p-4 font-medium text-ink transition hover:border-brand"
+      >
+        My orders
+        <span aria-hidden="true" className="text-brand">
+          →
+        </span>
+      </Link>
 
       <Button variant="secondary" onClick={handleLogout} className="mt-6">
         Log out

@@ -56,6 +56,9 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             <Link to="/profile" onClick={onNavigate} className={itemClass}>
               My profile
             </Link>
+            <Link to="/profile/orders" onClick={onNavigate} className={itemClass}>
+              My orders
+            </Link>
             {user.role === "admin" && (
               <Link
                 to="/admin/products"

@@ -22,9 +22,18 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       {
         element: <ProtectedRoute />,
-        children: [{ path: "/profile", element: <Profile /> }],
+        children: [
+          { path: "/profile", element: <Profile /> },
+          {
+            path: "/profile/orders",
+            lazy: page(() => import("../pages/MyOrders.jsx")),
+          },
+          {
+            path: "/profile/orders/:orderNumber",
+            lazy: page(() => import("../pages/OrderDetails.jsx")),
+          },
+        ],
       },
-      // Next steps add here: /shop, /category/:slug, /product/:slug, /cart
       { path: "/shop", lazy: page(() => import("../pages/Shop.jsx")) },
       {
         path: "/category/:slug",
@@ -41,7 +50,7 @@ const router = createBrowserRouter([
         handle: { focused: true },
         lazy: page(() => import("../pages/Cart.jsx")),
       },
-            {
+      {
         path: "/checkout",
         handle: { focused: true },
         lazy: page(() => import("../pages/Checkout.jsx")),
@@ -51,6 +60,7 @@ const router = createBrowserRouter([
         handle: { focused: true },
         lazy: page(() => import("../pages/OrderSuccess.jsx")),
       },
+     
     ],
   },
 

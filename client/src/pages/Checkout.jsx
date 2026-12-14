@@ -115,7 +115,7 @@ const Checkout = () => {
 
       {formError && (
         <div role="alert">
-          <Alert variant="warning">{formError}</Alert>
+          <Alert variant="error">{formError}</Alert>
         </div>
       )}
 
