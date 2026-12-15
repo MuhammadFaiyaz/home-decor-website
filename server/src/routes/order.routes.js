@@ -3,14 +3,16 @@ import {
   createOrderController,
   listMyOrdersController,
   getMyOrderController,
+  trackOrderController,
 } from "../controllers/order.controller.js";
 import { optionalAuth, protect } from "../middleware/auth.middleware.js";
-import { orderLimiter } from "../middleware/rateLimiter.middleware.js";
+import { orderLimiter, trackLimiter } from "../middleware/rateLimiter.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import {
   createOrderValidator,
   listMyOrdersValidator,
   orderNumberParamValidator,
+  trackOrderValidator,
 } from "../validators/order.validator.js";
 
 const orderRouter = Router();
@@ -52,6 +54,20 @@ orderRouter.get(
   protect,
   validate(orderNumberParamValidator),
   getMyOrderController,
+);
+
+/**
+ * @route   POST /api/v1/orders/track
+ * @desc    Guest order tracking by order number and phone number
+ * @access  Public (strict rate limit)
+ * @body    { orderNumber, phone }
+ * @errors  400 validation | 404 not found | 429
+ */
+orderRouter.post(
+  "/track",
+  trackLimiter,
+  validate(trackOrderValidator),
+  trackOrderController,
 );
 
 export default orderRouter;
