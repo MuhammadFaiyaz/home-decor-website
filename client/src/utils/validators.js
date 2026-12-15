@@ -97,3 +97,12 @@ export const checkoutSchema = z.object({
     note: z.string().trim().max(300, "Note is too long"),
   }),
 });
+
+export const trackOrderSchema = z.object({
+  orderNumber: z
+    .string({ error: "Order number is required" })
+    .trim()
+    .toUpperCase()
+    .regex(/^PUR-\d{6}-\d{4}$/, "Enter a valid order number"),
+  phone: bdPhone,
+});
