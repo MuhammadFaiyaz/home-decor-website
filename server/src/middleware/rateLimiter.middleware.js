@@ -46,3 +46,10 @@ export const orderLimiter = make(
   20,
   "Too many orders from this network, please try again later",
 );
+
+// Tracking needs the order number and phone, but a limit stops guessing
+export const trackLimiter = make(
+  15 * 60 * 1000,
+  10,
+  "Too many tracking attempts, please try again later",
+);
