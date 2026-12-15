@@ -16,3 +16,9 @@ export const fetchMyOrder = async (orderNumber) => {
   const { data } = await api.get(`/orders/my/${orderNumber}`);
   return data.data.order;
 };
+
+// Guest tracking: needs both the order number and the phone used at checkout
+export const trackOrder = async (payload) => {
+  const { data } = await api.post("/orders/track", payload);
+  return data.data.order;
+};
