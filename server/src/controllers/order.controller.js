@@ -5,6 +5,7 @@ import catchAsync from "../utils/catchAsync.js";
 import { generateOrderNumber } from "../utils/orderNumber.js";
 import { buildCartLines } from "../utils/cartLines.js";
 import { courierFeeFor } from "../config/shipping.js";
+import { ORDER_COOLDOWN_HOURS } from "../config/orderRules.js";
 
 const PROBLEM = {
   unavailable: "is no longer available",
@@ -39,6 +40,33 @@ const createWithRetry = async (data) => {
   throw new AppError("Could not place the order, please try again", 500);
 };
 
+const HOUR = 60 * 60 * 1000;
+
+// Milliseconds the customer still has to wait, or 0 if they may order now.
+// A cancelled order does not count, so after an admin cancels, they can order again.
+const cooldownLeft = async ({ phone, userId }) => {
+  if (ORDER_COOLDOWN_HOURS <= 0) return;
+  const recent = await orderModel
+    .findOne({
+      createdAt: { $gte: new Date(Date.now() - ORDER_COOLDOWN_HOURS * HOUR) },
+      status: { $ne: "cancelled" },
+      $or: [{ "customer.phone": phone }, ...(userId ? [{ user: userId }] : [])],
+    })
+    .sort({ createdAt: -1 })
+    .select("createdAt")
+    .lean();
+
+  if (!recent) return 0;
+  return recent.createdAt.getTime() + ORDER_COOLDOWN_HOURS * HOUR - Date.now();
+};
+
+const formatWait = (ms) => {
+  const minutes = Math.ceil(ms / 60000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(" ");
+};
+
 /* POST /orders  (public: guest or logged in)
  The browser sends only who, where and which products. Prices, stock and
  the courier fee are all decided here. */
@@ -47,9 +75,22 @@ export const createOrderController = catchAsync(async (req, res) => {
   const { customer, shippingAddress, items, idempotencyKey } = req.body;
 
   // The same checkout sent again (double click, retry): return the first order
-  // The same checkout sent again (double click, retry): return the first order
   const existing = await orderModel.findOne({ idempotencyKey });
   if (existing) return res.json({ success: true, data: { order: existing } });
+
+  // One order per customer in ORDER_COOLDOWN_HOURS (checked after the retry
+  // check above, so a retried request still gets its first order back)
+  const wait = await cooldownLeft({
+    phone: customer.phone,
+    userId: req.user?._id,
+  });
+
+  if (wait > 0) {
+    throw new AppError(
+      `You can place one order every ${ORDER_COOLDOWN_HOURS} hours. You can order again in ${formatWait(wait)} later. To change your existing order, please call us.`,
+      429,
+    );
+  }
 
   const { lines, subtotal } = await buildCartLines(items);
 
@@ -60,7 +101,7 @@ export const createOrderController = catchAsync(async (req, res) => {
       field: line.productId,
       message: `${line.name ?? "An item"} ${PROBLEM[line.status]}`,
     }));
-    throw error
+    throw error;
   }
 
   const courierFee = courierFeeFor(shippingAddress.district);
@@ -116,7 +157,7 @@ export const createOrderController = catchAsync(async (req, res) => {
 export const listMyOrdersController = catchAsync(async (req, res) => {
   const { page, limit, status } = req.validated.query;
   const filter = { user: req.user._id, ...(status && { status }) };
-  
+
   const [orders, total] = await Promise.all([
     orderModel
       .find(filter)
@@ -133,11 +174,10 @@ export const listMyOrdersController = catchAsync(async (req, res) => {
     data: { orders },
     meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
   });
-})
+});
 
 // GET /orders/my/:orderNumber  (signed in, own orders only)
 export const getMyOrderController = catchAsync(async (req, res) => {
-  
   // Someone else's order number gives 404, the same as a missing one
   const order = await orderModel.findOne({
     orderNumber: req.validated.params.orderNumber,
@@ -146,5 +186,4 @@ export const getMyOrderController = catchAsync(async (req, res) => {
   if (!order) throw new AppError("Order not found", 404);
 
   res.json({ success: true, data: { order } });
-})
-
+});
