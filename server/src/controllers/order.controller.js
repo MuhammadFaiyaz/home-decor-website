@@ -187,3 +187,26 @@ export const getMyOrderController = catchAsync(async (req, res) => {
 
   res.json({ success: true, data: { order } });
 });
+
+// POST /orders/track  { orderNumber, phone }  (public)
+// A POST, so the phone number never appears in a URL or a log.
+export const trackOrderController = catchAsync(async (req, res) => {
+  const { orderNumber, phone } = req.body;
+
+  const order = await orderModel
+    .findOne({
+      orderNumber,
+      "customer.phone": phone,
+    })
+    .select("-user -idempotencyKey -__v");
+
+  // Same answer whether the number or the phone is wrong: nothing to guess from
+  if (!order) {
+    throw new AppError(
+      "No order found with this order number and phone number",
+      404,
+    );
+  }
+
+  res.json({ success: true, data: { order } });
+});
