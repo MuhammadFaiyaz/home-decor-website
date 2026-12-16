@@ -48,6 +48,9 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
         >
           Deals
         </Link>
+        <Link to="/track-order" onClick={onNavigate} className={itemClass}>
+          Track order
+        </Link>
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 border-t border-line pt-4">
@@ -56,7 +59,11 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             <Link to="/profile" onClick={onNavigate} className={itemClass}>
               My profile
             </Link>
-            <Link to="/profile/orders" onClick={onNavigate} className={itemClass}>
+            <Link
+              to="/profile/orders"
+              onClick={onNavigate}
+              className={itemClass}
+            >
               My orders
             </Link>
             {user.role === "admin" && (

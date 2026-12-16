@@ -111,6 +111,19 @@ const OrderSuccess = () => {
         </Link>
       )}
 
+      {!isAuthenticated && (
+        <Link
+          to="/track-order"
+          className={buttonStyles({
+            variant: "secondary",
+            fullWidth: true,
+            className: "rounded-none",
+          })}
+        >
+          Track this order
+        </Link>
+      )}
+
       <Link
         to="/shop"
         className={buttonStyles({ fullWidth: true, className: "rounded-none" })}
