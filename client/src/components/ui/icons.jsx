@@ -71,3 +71,12 @@ export const UserIcon = ({ className = "size-6" }) => (
     <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
   </svg>
 );
+
+export const TruckIcon = ({ className = "size-6" }) => (
+  <svg {...props} className={className}>
+    <path d="M2.5 6.5h11v9h-11z" />
+    <path d="M13.5 9.5h4l3 3v3h-7z" />
+    <circle cx="7" cy="17.5" r="1.6" />
+    <circle cx="17" cy="17.5" r="1.6" />
+  </svg>
+);

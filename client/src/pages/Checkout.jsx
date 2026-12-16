@@ -101,6 +101,7 @@ const Checkout = () => {
         }
       }
       if (!shown) setFormError(message);
+      toast.error(message);
     }
   });
 
@@ -152,7 +153,10 @@ const Checkout = () => {
                     className="size-14 rounded bg-muted object-cover"
                   />
                 ) : (
-                  <div className="size-14 rounded bg-muted" aria-hidden="true" />
+                  <div
+                    className="size-14 rounded bg-muted"
+                    aria-hidden="true"
+                  />
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-sm font-medium text-ink">
