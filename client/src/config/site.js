@@ -32,3 +32,10 @@ export const DELIVERY = {
 
 // Placeholder (in paisa): confirm the real free delivery rule with the client
 export const FREE_DELIVERY_OVER = 300000;
+
+// Contact channels shown in the header "Contact" menu
+export const CONTACT = {
+  phone: "01629331755",
+  whatsapp: "8801629331755", // international format, no + or spaces
+  messenger: "Puron - পূরণ",
+};
