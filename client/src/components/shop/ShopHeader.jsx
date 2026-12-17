@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useCartCount } from "../../hooks/useCartCount.js";
-import AccountMenu from "./AccountMenu.jsx";
 import Brand from "../ui/Brand.jsx";
 import { CartIcon, MenuIcon } from "../ui/icons.jsx";
-import MobileMenu from "./MobileMenu.jsx";
+import AccountMenu from "./AccountMenu.jsx";
+import ContactMenu from "./ContactMenu.jsx";
 import SearchBar from "./SearchBar.jsx";
 
-// On phones the search lives in the bottom nav, so the header stays slim
+// Phones: slim header. Search and cart live in the bottom nav.
 const ShopHeader = ({ onMenu, menuOpen }) => {
   const count = useCartCount();
   const [params] = useSearchParams();
@@ -15,31 +14,33 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-3 py-1.5 md:px-8 lg:gap-8 lg:py-4">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-2 py-1 md:gap-3 md:px-8 md:py-1.5 lg:gap-8 lg:py-4">
         <button
           type="button"
           onClick={onMenu}
           aria-label="Open menu"
           aria-expanded={menuOpen}
           aria-controls="shop-menu"
-          className="-ml-2 flex size-11 items-center justify-center rounded-xl text-ink hover:bg-muted lg:hidden"
+          className="flex size-9 items-center justify-center rounded-lg text-ink hover:bg-muted md:-ml-2 md:size-11 lg:hidden"
         >
-          <MenuIcon />
+          <MenuIcon className="size-5 md:size-6" />
         </button>
 
         <Link to="/" aria-label="PURON, home" className="shrink-0">
-          <Brand className="h-6 md:h-7 lg:h-8" />
+          <Brand className="h-5 md:h-7 lg:h-8" />
         </Link>
 
         <SearchBar key={q} className="hidden flex-1 lg:block" />
 
-        <div className="ml-auto flex items-center gap-5 lg:ml-0 lg:gap-6">
+        <div className="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-4">
+          <ContactMenu />
           <AccountMenu />
 
+          {/* Laptops only: phones have the cart in the bottom nav */}
           <Link
             to="/cart"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
-            className="hidden lg:flex min-h-11 items-center font-semibold text-ink hover:text-brand"
+            className="hidden min-h-11 items-center font-semibold text-ink hover:text-brand lg:flex"
           >
             <span className="relative">
               <CartIcon className="size-6" />
