@@ -4,7 +4,7 @@ export const SITE = {
   // Placeholder: confirm the real delivery policy with the client
   // SITE.announcement
   announcement: "Cash on delivery · Delivery across Bangladesh",
-  phone: "01XXXXXXXXX",
+    phone: "01629331755",
 };
 
 export const HOME_HERO = {
