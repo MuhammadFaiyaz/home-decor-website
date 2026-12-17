@@ -250,7 +250,7 @@ const ProductView = ({ slug }) => {
       </div>
 
       {/* Phones: sticks to the bottom while scrolling, and stops above the footer */}
-      <div className="sticky bottom-0 z-20 -mx-4 mt-2 border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:px-8 lg:hidden">
+      <div className="sticky bottom-0 z-20 -mx-3 mt-2 border-t border-line bg-surface px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:-mx-8 md:px-8 lg:hidden">
         <PurchaseButtons
           soldOut={soldOut}
           canAdd={canAdd}

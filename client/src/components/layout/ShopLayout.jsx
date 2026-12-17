@@ -47,7 +47,7 @@ const ShopLayout = () => {
   }, []);
 
   return (
-    <div className={cn("flex min-h-screen flex-col bg-muted")}>
+    <div className={cn("flex min-h-screen flex-col overflow-x-clip bg-muted")}>
       {/* New page: start at the top. Back button: return to where you were.
           Keyed by path only, so changing a filter does not jump to the top. */}
       <ScrollRestoration getKey={(location) => location.pathname} />
