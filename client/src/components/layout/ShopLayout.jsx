@@ -47,12 +47,7 @@ const ShopLayout = () => {
   }, []);
 
   return (
-    <div
-      className={cn(
-        "flex min-h-screen flex-col bg-muted",
-        
-      )}
-    >
+    <div className={cn("flex min-h-screen flex-col bg-muted")}>
       {/* New page: start at the top. Back button: return to where you were.
           Keyed by path only, so changing a filter does not jump to the top. */}
       <ScrollRestoration getKey={(location) => location.pathname} />
@@ -63,12 +58,12 @@ const ShopLayout = () => {
         Skip to content
       </a>
 
-      <div className="bg-brand-navy px-4 py-1.5 text-center text-xs text-white md:py-2 md:text-sm">
+      <div className="hidden bg-brand-navy px-4 py-1.5 text-center text-xs text-white lg:block lg:py-2 lg:text-sm">
         {SITE.announcement}
       </div>
 
       <ShopHeader onMenu={openMenu} menuOpen={menuOpen} />
-      <CategoryNav className={cn(focused && "hidden lg:block")} />
+      <CategoryNav className="hidden lg:block" />
       <main
         id="main"
         tabIndex={-1}
@@ -80,7 +75,7 @@ const ShopLayout = () => {
         <Outlet />
       </main>
       <FloatingCart />
-            <ShopFooter className={cn(!focused && "pb-24 lg:pb-0")} />
+      <ShopFooter className={cn(!focused && "pb-24 lg:pb-0")} />
 
       <MobileMenu
         open={menuOpen}
