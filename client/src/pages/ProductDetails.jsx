@@ -130,10 +130,9 @@ const ProductView = ({ slug }) => {
     return true;
   };
 
-  // Until the checkout page exists (step F), "Buy now" opens the cart
   const buyNow = () => {
     if (canAdd && !addToCart()) return;
-    navigate("/cart");
+    navigate("/checkout");
   };
 
   const category = product.category;
