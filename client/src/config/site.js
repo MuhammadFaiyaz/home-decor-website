@@ -37,5 +37,5 @@ export const FREE_DELIVERY_OVER = 300000;
 export const CONTACT = {
   phone: "01629331755",
   whatsapp: "8801629331755", // international format, no + or spaces
-  messenger: "Puron - পূরণ",
+  messenger: "Puronhomedecor",
 };
