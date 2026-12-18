@@ -8,10 +8,7 @@ export const STATUS = {
     label: "Confirmed",
     badge: "border-info/30 bg-info-soft text-info",
   },
-  shipped: {
-    label: "Shipped",
-    badge: "border-brand/30 bg-brand-soft text-brand",
-  },
+
   delivered: {
     label: "Delivered",
     badge: "border-success/30 bg-success-soft text-success",
@@ -23,7 +20,7 @@ export const STATUS = {
 };
 
 // The normal path of an order. "cancelled" is outside this path.
-export const STATUS_FLOW = ["pending", "confirmed", "shipped", "delivered"];
+export const STATUS_FLOW = ["pending", "confirmed", "delivered"];
 
 export const STATUS_TABS = [
   { value: "", label: "All" },
