@@ -83,12 +83,7 @@ const orderSchema = new mongoose.Schema(
 
     status: { type: String, enum: ORDER_STATUSES, default: "pending" },
     statusHistory: { type: [historySchema], default: [] },
-    // Filled later by the admin module
-    courier: {
-      name: String,
-      trackingId: String,
-    },
-
+   
     /* Sent by the browser once per checkout, so a double click or retry
    can never create the same order twice */
     idempotencyKey: { type: String, required: true, unique: true },
