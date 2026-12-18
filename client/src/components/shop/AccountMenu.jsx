@@ -26,20 +26,7 @@ const ICONS = {
       <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
     </Icon>
   ),
-  orders: (
-    <Icon>
-      <path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5z" />
-      <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
-    </Icon>
-  ),
-  track: (
-    <Icon>
-      <path d="M2.5 6.5h11v9h-11z" />
-      <path d="M13.5 9.5h4l3 3v3h-7z" />
-      <circle cx="7" cy="17.5" r="1.6" />
-      <circle cx="17" cy="17.5" r="1.6" />
-    </Icon>
-  ),
+
   admin: (
     <Icon>
       <rect x="4" y="4" width="7" height="7" rx="1.5" />
@@ -132,7 +119,9 @@ const AccountMenu = () => {
   };
 
   const firstName = isAuthenticated ? user.name.split(" ")[0] : "";
-  const initial = isAuthenticated ? user.name.trim().charAt(0).toUpperCase() : "";
+  const initial = isAuthenticated
+    ? user.name.trim().charAt(0).toUpperCase()
+    : "";
 
   return (
     <div
@@ -156,7 +145,9 @@ const AccountMenu = () => {
       >
         <span className="grid size-9 place-items-center rounded-full bg-brand-soft text-brand">
           {isAuthenticated ? (
-            <span className="font-serif text-base font-semibold">{initial}</span>
+            <span className="font-serif text-base font-semibold">
+              {initial}
+            </span>
           ) : (
             ICONS.profile
           )}
@@ -233,12 +224,7 @@ const AccountMenu = () => {
                 <MenuLink to="/profile" icon="profile" onClick={close}>
                   My profile
                 </MenuLink>
-                <MenuLink to="/profile/orders" icon="orders" onClick={close}>
-                  My orders
-                </MenuLink>
-                <MenuLink to="/track-order" icon="track" onClick={close}>
-                  Track an order
-                </MenuLink>
+
                 {user.role === "admin" && (
                   <MenuLink to="/admin/products" icon="admin" onClick={close}>
                     Admin panel
@@ -262,11 +248,6 @@ const AccountMenu = () => {
                   >
                     Create account
                   </Link>
-                </div>
-                <div className="border-t border-line pt-1.5">
-                  <MenuLink to="/track-order" icon="track" onClick={close}>
-                    Track an order
-                  </MenuLink>
                 </div>
               </nav>
             )}
