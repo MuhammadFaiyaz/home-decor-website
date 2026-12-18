@@ -2,12 +2,10 @@ import { Link, useLocation, useParams } from "react-router";
 import { buttonStyles } from "../components/ui/Button.jsx";
 import { SITE } from "../config/site.js";
 import { formatPrice } from "../utils/money.js";
-import { useAuth } from "../hooks/useAuth.js";
 
 const row = "flex items-center justify-between gap-3 text-ink";
 
 const OrderSuccess = () => {
-  const { isAuthenticated } = useAuth();
   const { orderNumber } = useParams();
   // The order comes from the checkout page. After a refresh it is gone,
   // and only the order number (from the URL) is shown.
@@ -97,31 +95,6 @@ const OrderSuccess = () => {
             </p>
           </div>
         </section>
-      )}
-      {isAuthenticated && (
-        <Link
-          to="/profile/orders"
-          className={buttonStyles({
-            variant: "secondary",
-            fullWidth: true,
-            className: "rounded-none",
-          })}
-        >
-          View my orders
-        </Link>
-      )}
-
-      {!isAuthenticated && (
-        <Link
-          to="/track-order"
-          className={buttonStyles({
-            variant: "secondary",
-            fullWidth: true,
-            className: "rounded-none",
-          })}
-        >
-          Track this order
-        </Link>
       )}
 
       <Link
