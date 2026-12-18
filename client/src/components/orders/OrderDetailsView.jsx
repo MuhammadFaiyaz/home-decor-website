@@ -30,8 +30,7 @@ const OrderDetailsView = ({ order }) => {
 
       {order.status === "pending" && (
         <Alert variant="info" title="We will call you to confirm.">
-          Keep your order number and phone number to track it later. Our team
-          will phone you to confirm this order. To change something, call{" "}
+          Our team will phone you to confirm this order. To change something, call{" "}
           {SITE.phone}.
         </Alert>
       )}
