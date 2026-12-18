@@ -1,6 +1,5 @@
 import { SITE } from "../../config/site.js";
 import { cn } from "../../utils/cn.js";
-import { Link } from "react-router";
 
 const year = new Date().getFullYear();
 
@@ -14,14 +13,7 @@ const ShopFooter = ({ className }) => (
         &copy; {year} {SITE.name} · {SITE.tagline}
       </p>
       <p className="flex flex-wrap items-center gap-x-3 text-white/85">
-        <Link
-          to="/track-order"
-          className="font-semibold text-white hover:underline"
-        >
-          Track order
-        </Link>
-        <span aria-hidden="true">·</span>
-        <span>Delivery · Returns · Contact</span>
+        Delivery · Returns · Contact
       </p>
       <p className="text-white/70 md:hidden">
         &copy; {year} {SITE.name}
