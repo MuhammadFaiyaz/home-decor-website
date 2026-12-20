@@ -25,7 +25,7 @@ import { formatPrice } from "../../utils/money.js";
 const LIMIT = 10;
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-blood focus:outline-none focus:ring-2 focus:ring-blood/20";
+  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
 
 const Thumb = ({ product, className }) => {
   const image = product.images?.[0];
@@ -68,7 +68,7 @@ const Actions = ({ product, onDeactivate, onActivate, busy }) => (
     <Link
       to={`/admin/products/${product._id}/edit`}
       aria-label={`Edit ${product.name}`}
-      className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-blood hover:bg-blood-soft"
+      className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-brand hover:bg-brand-soft"
     >
       Edit
     </Link>
@@ -199,7 +199,7 @@ const AdminProducts = () => {
         </h1>
         <Link
           to="/admin/products/new"
-          className="inline-flex h-12 items-center rounded-lg bg-blood px-5 font-medium text-white transition hover:bg-blood-dark active:bg-blood-deep"
+          className="inline-flex h-12 items-center rounded-lg bg-brand px-5 font-medium text-white transition hover:bg-brand-dark active:bg-brand-deep"
         >
           Add product
         </Link>
