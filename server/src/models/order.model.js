@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { DISTRICTS } from "../config/shipping.js";
+import { CANCEL_REASONS } from "../config/orderRules.js";
 
 const wholeNumber = {
   validator: Number.isInteger,
@@ -35,8 +36,25 @@ const historySchema = new mongoose.Schema(
     status: { type: String, enum: ORDER_STATUSES, required: true },
     at: { type: Date, default: Date.now },
     note: { type: String, trim: true, maxlength: 300 },
+    by: { type: mongoose.Schema.Types.ObjectId, ref: "User", select: false },
   },
   { _id: false },
+);
+
+// Internal notes: only admins read them (select: false below hides them by default)
+const noteSchema = new mongoose.Schema(
+  {
+    text: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 1,
+      maxlength: 500,
+    },
+    by: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    byName: { type: String, required: true }, // stays readable even if the admin is removed
+  },
+  { timestamps: { createdAt: "at", updatedAt: false } },
 );
 
 const orderSchema = new mongoose.Schema(
@@ -82,7 +100,21 @@ const orderSchema = new mongoose.Schema(
 
     status: { type: String, enum: ORDER_STATUSES, default: "pending" },
     statusHistory: { type: [historySchema], default: [] },
-   
+
+    deliveredAt: { type: Date }, // Set when the order becomes "delivered": sales reports use this date
+    cancelReason: { type: String, enum: Object.keys(CANCEL_REASONS) },
+
+    // Number of internal notes, so the admin list can show a note tag without loading the notes themselves
+    noteCount: { type: Number, default: 0, min: 0 },
+
+    // Never sent to customers: admin queries ask for it with .select("+adminNotes")
+    adminNotes: {
+      type: [noteSchema],
+      default: [],
+      select: false,
+      validate: [(v) => v.length <= 50, "Maximum 50 notes per order"],
+    },
+
     /* Sent by the browser once per checkout, so a double click or retry
    can never create the same order twice */
     idempotencyKey: { type: String, required: true, unique: true },
@@ -90,9 +122,8 @@ const orderSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-orderSchema.index({ user: 1, createdAt: -1 }); // "My orders"
-orderSchema.index({ "customer.phone": 1, createdAt: -1 }); // guest tracking
 orderSchema.index({ status: 1, createdAt: -1 }); // admin list
+orderSchema.index({ status: 1, deliveredAt: -1 }); // sales reports
 
 orderSchema.set("toJSON", {
   transform: (doc, ret) => {
