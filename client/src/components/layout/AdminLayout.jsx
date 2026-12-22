@@ -6,8 +6,10 @@ import Button from "../ui/Button.jsx";
 import Brand from "../ui/Brand.jsx";
 
 const NAV_ITEMS = [
+  { to: "/admin/orders", label: "Orders" },
   { to: "/admin/products", label: "Products" },
   { to: "/admin/categories", label: "Categories" },
+  { to: "/admin/inventory", label: "Inventory" },
 ];
 
 const linkClass = ({ isActive }) =>
@@ -177,13 +179,6 @@ const AdminLayout = () => {
               {item.label}
             </NavLink>
           ))}
-
-          <span
-            aria-disabled="true"
-            className="block cursor-not-allowed px-3.5 py-3 text-sm text-admin-soft"
-          >
-            Orders (soon)
-          </span>
 
           <Link
             to="/"

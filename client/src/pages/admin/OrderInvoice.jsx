@@ -61,7 +61,7 @@ const OrderInvoice = () => {
           <article className="mx-auto max-w-3xl bg-white p-8 text-black shadow print:max-w-none print:p-0 print:shadow-none">
             <header className="flex items-start justify-between gap-4 border-b-2 border-black pb-4">
               <div>
-                <p className="font-serif text-3xl font-bold">{SITE.name}</p>
+                <p className="font-serif text-3xl font-bold text-brand">{SITE.name}</p>
                 <p className="text-sm">{SITE.tagline}</p>
                 <p className="text-sm">Phone: {SITE.phone}</p>
               </div>
@@ -130,13 +130,13 @@ const OrderInvoice = () => {
         ) : (
           <article className="mx-auto max-w-md border-2 border-black bg-white p-5 text-black print:max-w-none">
             <p className="flex items-center justify-between text-sm">
-              <span className="font-bold">{SITE.name}</span>
+              <span className="font-bold text-brand">{SITE.name}</span>
               <span className="font-semibold">{order.orderNumber}</span>
             </p>
 
             <div className="my-4 border-y-2 border-black py-4">
               <p className="text-xs font-semibold uppercase tracking-wide">
-                To
+                Deliver to
               </p>
               <p className="text-2xl font-bold leading-tight">
                 {order.customer.name}
@@ -145,16 +145,16 @@ const OrderInvoice = () => {
               <p className="mt-2 text-lg leading-snug">{address}</p>
               {order.shippingAddress.note && (
                 <p className="mt-2 text-sm">
-                  Note: {order.shippingAddress.note}
+                  Delivery instructions: {order.shippingAddress.note}
                 </p>
               )}
             </div>
 
             <p className="text-center text-sm font-semibold uppercase tracking-wide">
-              {paid ? "Already paid" : "Cash to collect"}
+              {paid ? "Payment received" : "Cash to collect"}
             </p>
             {!paid && (
-              <p className="text-center text-4xl font-extrabold">
+              <p className="text-center text-4xl font-extrabold text-brand">
                 {formatPrice(order.total)}
               </p>
             )}
