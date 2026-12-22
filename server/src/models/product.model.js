@@ -81,6 +81,7 @@ productSchema.index(
   { weights: { name: 5, description: 1 } },
 );
 productSchema.index({isActive:1, isFeatured:1, createdAt:-1 })
+productSchema.index({ isActive: 1, stock: 1 }); // low-stock list
 
 productSchema.set("toJSON", {
   transform: (doc, ret) => {
