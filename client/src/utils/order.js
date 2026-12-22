@@ -37,3 +37,12 @@ export const formatDate = (iso) =>
     minute: "2-digit",
     hour12: true,
   });
+
+  // Same keys as the server (server/src/config/orderRules.js)
+export const CANCEL_REASONS = {
+  customer_declined: "Customer did not want it",
+  no_answer: "Customer did not answer the phone",
+  delivery_failed: "Delivery failed or parcel returned",
+  out_of_stock: "Out of stock",
+  other: "Other",
+};

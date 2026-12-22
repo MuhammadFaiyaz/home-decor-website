@@ -80,7 +80,19 @@ const router = createBrowserRouter([
             path: "categories",
             lazy: page(() => import("../pages/admin/AdminCategories.jsx")),
           },
+          {
+            path: "orders",
+            lazy: page(() => import("../pages/admin/AdminOrders.jsx")),
+          },
+          {
+            path: "orders/:id",
+            lazy: page(() => import("../pages/admin/AdminOrderDetails.jsx")),
+          },
         ],
+      },
+      {
+        path: "/admin/orders/:id/invoice",
+        lazy: page(() => import("../pages/admin/OrderInvoice.jsx")),
       },
     ],
   },
