@@ -249,6 +249,74 @@ const AdminOrders = () => {
               </li>
             ))}
           </ul>
+
+                    {/* Tablet and up: table */}
+          <div className="hidden overflow-x-auto rounded-xl border border-admin-line bg-surface md:block">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Orders</caption>
+              <thead className="bg-admin-bg text-xs font-medium text-admin-soft">
+                <tr>
+                  <th scope="col" className="px-4 py-3">Order</th>
+                  <th scope="col" className="px-4 py-3">Customer</th>
+                  <th scope="col" className="hidden px-4 py-3 lg:table-cell">District</th>
+                  <th scope="col" className="px-4 py-3">Total</th>
+                  <th scope="col" className="px-4 py-3">Status</th>
+                  <th scope="col" className="px-4 py-3">
+                    <span className="sr-only">Open</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr
+                    key={o._id}
+                    className={cn(
+                      "border-t border-admin-line",
+                      o.status === "pending" && "bg-accent-soft/40",
+                    )}
+                  >
+                    <td className="px-4 py-3">
+                      <p className="font-price font-semibold text-admin-ink">
+                        {o.orderNumber}
+                      </p>
+                      <p className="text-xs text-admin-soft">
+                        {formatDate(o.createdAt)}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-admin-ink">{o.customer.name}</p>
+                      <a
+                        href={`tel:${o.customer.phone}`}
+                        className="text-xs text-brand hover:underline"
+                      >
+                        {o.customer.phone}
+                      </a>
+                    </td>
+                    <td className="hidden px-4 py-3 lg:table-cell">
+                      {o.shippingAddress.district}
+                    </td>
+                    <td className="px-4 py-3 font-price font-semibold text-admin-ink">
+                      {formatPrice(o.total)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <OrderStatusBadge status={o.status} />
+                        <NoteTag count={o.noteCount} />
+                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <Link
+                        to={`/admin/orders/${o._id}`}
+                        className="inline-flex min-h-11 items-center rounded-lg px-3 font-medium text-brand hover:bg-brand-soft"
+                      >
+                        Open
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
