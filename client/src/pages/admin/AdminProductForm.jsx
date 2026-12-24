@@ -199,27 +199,6 @@ const ProductForm = ({ product, categories }) => {
                 error={errors.compareAtPrice?.message}
                 {...register("compareAtPrice")}
               />
-            </div>
-          </section>
-
-          <section className={card}>
-            <h2 className={h2}>Pricing and stock</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input
-                label="Price (৳)"
-                inputMode="decimal"
-                placeholder="1499"
-                error={errors.price?.message}
-                {...register("price")}
-              />
-              <Input
-                label="Original price (৳), optional"
-                inputMode="decimal"
-                placeholder="1999"
-                hint="Shown struck through, to show a discount"
-                error={errors.compareAtPrice?.message}
-                {...register("compareAtPrice")}
-              />
               {isEdit ? (
                 <div className="rounded-xl bg-admin-bg p-3 text-sm text-admin-soft sm:col-span-2">
                   <span className="font-medium text-admin-ink">

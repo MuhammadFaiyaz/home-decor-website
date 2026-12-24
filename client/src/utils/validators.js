@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { takaToPaisa } from "./money.js";
+import { isCommonPassword } from "./commonPasswords.js";
 
 // ---------------*****-------------
 const email = z
