@@ -22,3 +22,19 @@ export const fetchProduct = async (slug) => {
   const { data } = await api.get(`/products/${slug}`);
   return data.data.product;
 };
+
+// One product by id, with inactive ones too (for the edit form)
+export const fetchAdminProduct = async (id) => {
+  const { data } = await api.get(`/products/admin/${id}`);
+  return data.data.product;
+};
+
+export const createProduct = async (payload) => {
+  const { data } = await api.post("/products", payload);
+  return data.data.product;
+};
+
+export const updateProduct = async (id, payload) => {
+  const { data } = await api.patch(`/products/${id}`, payload);
+  return data.data.product;
+};
