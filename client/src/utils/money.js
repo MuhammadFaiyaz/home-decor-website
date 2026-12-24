@@ -9,3 +9,6 @@ export const formatPrice = (paisa) => {
 
 // A shopper types taka ("14999"), the database stores paisa (1499900)
 export const takaToPaisa = (taka) => Math.round(Number(taka) * 100);
+
+// The database stores paisa (149900), the form shows taka ("1499")
+export const paisaToTaka = (paisa) => String(paisa / 100);

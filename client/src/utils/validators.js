@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { takaToPaisa } from "./money.js";
 
+// ---------------*****-------------
 const email = z
   .string({ error: "Email is required" })
   .trim()
@@ -98,3 +100,51 @@ export const checkoutSchema = z.object({
   }),
 });
 
+const TAKA_PATTERN = /^\d+(\.\d{1,2})?$/;
+const TAKA_MESSAGE = "Enter an amount like 1499 or 1499.50";
+
+const productFields = {
+  name: z
+    .string({ error: "Name is required" })
+    .trim()
+    .min(3, "Name must be at least 3 characters")
+    .max(120, "Name is too long"),
+  description: z
+    .string({ error: "Description is required" })
+    .trim()
+    .min(10, "Description must be at least 10 characters")
+    .max(5000, "Description is too long"),
+  price: z
+    .string({ error: "Price is required" })
+    .trim()
+    .regex(TAKA_PATTERN, TAKA_MESSAGE)
+    .transform(takaToPaisa)
+    .refine((v) => v > 0, "Price must be more than 0")
+    .refine((v) => v <= 1_000_000_000, "Price is too high"),
+  // Empty means "no original price"
+  compareAtPrice: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || TAKA_PATTERN.test(v), TAKA_MESSAGE)
+    .transform((v) => (v === "" ? null : takaToPaisa(v))),
+  category: z.string().min(1, "Choose a category"),
+  sku: z.string().trim().max(50, "SKU is too long"),
+  isActive: z.boolean(),
+  isFeatured: z.boolean(),
+};
+
+const stockField = z
+  .string({ error: "Stock is required" })
+  .trim()
+  .regex(/^\d+$/, "Enter a whole number")
+  .transform(Number)
+  .refine((v) => v <= 100_000, "At most 100,000");
+
+// Stock exists only when creating: later changes go through Inventory
+export const productSchema = (isEdit) =>
+  z
+    .object(isEdit ? productFields : { ...productFields, stock: stockField })
+    .refine((d) => d.compareAtPrice === null || d.compareAtPrice > d.price, {
+      message: "Original price must be higher than the price",
+      path: ["compareAtPrice"],
+    });
