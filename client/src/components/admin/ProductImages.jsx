@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { uploadImage } from "../../api/upload.api.js";
+import { resized } from "../../utils/imageUrl.js";
 
 const MAX_IMAGES = 8;
 const MAX_MB = 5;
@@ -146,3 +148,5 @@ const ProductImages = ({ images, onChange, onBusyChange }) => {
     </div>
   );
 };
+
+export default ProductImages
