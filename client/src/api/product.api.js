@@ -38,3 +38,13 @@ export const updateProduct = async (id, payload) => {
   const { data } = await api.patch(`/products/${id}`, payload);
   return data.data.product;
 };
+
+// What a delete would affect, and what blocks it
+export const fetchProductDeleteCheck = async (id) => {
+  const { data } = await api.get(`/products/admin/${id}/delete-check`);
+  return data.data;
+};
+
+// Permanent. The server needs the product name again to be sure.
+export const deleteProductPermanently = (id, name) =>
+  api.delete(`/products/admin/${id}`, { params: { confirm: name } });
