@@ -4,6 +4,9 @@ import AppError from "../utils/AppError.js";
 import catchAsync from "../utils/catchAsync.js";
 import { uniqueSlug } from "../utils/slug.js";
 import { deleteImages, removedIds } from "../utils/imagekit.js";
+import orderModel from "../models/order.model.js";
+import stockMovementModel from "../models/stockMovement.model.js";
+import { writeAudit } from "../utils/audit.js";
 
 const SORTS = {
   newest: { createdAt: -1, _id: -1 },
@@ -178,3 +181,119 @@ export const deleteProductController = catchAsync(async (req, res) => {
   await product.save();
   res.json({ success: true, message: "Product deactivated" });
 });
+
+// ----- Permanent delete -----
+
+// One place decides what blocks a delete: the check and the delete both use it
+const getDeleteBlockers = async (product) => {
+  const [orderCount, historyCount] = await Promise.all([
+    orderModel.countDocuments({ "items.product": product._id }),
+    stockMovementModel.countDocuments({ product: product._id }),
+  ]);
+
+  const blockers = [];
+  if (product.isActive) {
+    blockers.push({
+      code: "active",
+      message:
+        "This product is still active. Deactivate it first, so nobody can buy it while you delete it.",
+    });
+  }
+
+  if (product.stock > 0) {
+    blockers.push({
+      code: "stock",
+      message: `${product.stock} ${product.stock === 1 ? "unit is" : "units are"} still in stock. Set the stock to 0 first (Inventory, Adjust, reason Damaged or Correction), so the stock history shows where they went.`,
+    });
+  }
+
+  if (orderCount > 0) {
+    blockers.push({
+      code: "orders",
+      message: `This product is in ${orderCount} ${orderCount === 1 ? "order" : "orders"}. Orders and reports refer to it, so it cannot be deleted. Keep it deactivated instead or delete it after the order delivered.`,
+    });
+  }
+
+  return { blockers, orderCount, historyCount };
+};
+
+// GET /products/admin/:id/delete-check  (admin)
+// Shown in the delete dialog before anything is deleted
+export const productDeleteCheckController = catchAsync(async (req, res) => {
+  const product = await productModel
+    .findById(req.validated.params.id)
+    .select("name sku stock isActive images");
+  if (!product) throw new AppError("Product not found", 404);
+
+  const { blockers, orderCount, historyCount } =
+    await getDeleteBlockers(product);
+
+  res.json({
+    success: true,
+    data: {
+      product: {
+        _id: product._id,
+        name: product.name,
+        sku: product.sku ?? null,
+        stock: product.stock,
+        isActive: product.isActive,
+      },
+      imageCount: product.images.length,
+      historyCount,
+      orderCount,
+      canDelete: blockers.length === 0,
+      blockers,
+    },
+  });
+});
+
+// DELETE /products/admin/:id?confirm=<product name>  (admin, permanent)
+export const permanentDeleteProductController = catchAsync(async (req, res) => {
+   const { id } = req.validated.params;
+  const { confirm } = req.validated.query;
+
+  const product = await productModel.findById(id);
+  if (!product) throw new AppError("Product not found", 404);
+
+  if (confirm !== product.name) {
+    throw new AppError("The name you typed does not match this product", 400);
+  }
+
+  const { blockers, orderCount, historyCount } = await getDeleteBlockers(product);
+  if (blockers.length) {
+    const error = new AppError(blockers[0].message, 409);
+    error.errors = blockers.map((b) => ({ field: b.code, message: b.message }));
+    throw error;
+  }
+
+  // The filter repeats the rules, so a change in the last moment stops the delete
+  const deleted = await productModel.findOneAndDelete({
+    _id: id,
+    isActive: false,
+    stock: 0,
+  });
+  if (!deleted) {
+    throw new AppError("This product just changed. Reload and check again.", 409);
+  }
+
+   await writeAudit({
+    action: "product.deleted",
+    targetType: "Product",
+    targetId: deleted._id,
+    targetName: deleted.name,
+    by: req.user._id,
+    byName: req.user.name,
+    details: {
+      sku: deleted.sku ?? null,
+      price: deleted.price,
+      imageCount: deleted.images.length,
+      stockHistoryRows: historyCount,
+      ordersContaining: orderCount, // always 0 here: a delete is refused otherwise
+    },
+  });
+
+  // Remove its pictures from ImageKit (after the database delete succeeded)
+  void deleteImages(deleted.images.map((img) => img.publicId).filter(Boolean));
+
+  res.json({ success: true, message: "Product deleted" });
+})
