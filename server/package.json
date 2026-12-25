@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "db:sync": "node src/scripts/syncIndexes.js"
+    "db:sync": "node src/scripts/syncIndexes.js",
+    "db:backfill": "node src/scripts/backfillAdminModule.js"
   },
   "keywords": [],
   "author": "",
