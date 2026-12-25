@@ -20,6 +20,7 @@ const StockAdjustDialog = ({ product, onClose }) => {
   const isCorrection = reason === "correction";
 
   const number = /^\d+$/.test(amount) ? Number(amount) : null;
+  let change = null
   if (option && number !== null) {
     change = isCorrection ? number - current : option.sign * number;
   }
