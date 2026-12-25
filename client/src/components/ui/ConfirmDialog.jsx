@@ -8,6 +8,7 @@ const ConfirmDialog = ({
   confirmLabel = "Confirm",
   danger = false,
   loading = false,
+  confirmDisabled = false,
   onConfirm,
   onCancel,
 }) => {
@@ -43,6 +44,7 @@ const ConfirmDialog = ({
           variant={danger ? "danger" : "primary"}
           onClick={onConfirm}
           loading={loading}
+          disabled={confirmDisabled}
         >
           {confirmLabel}
         </Button>
