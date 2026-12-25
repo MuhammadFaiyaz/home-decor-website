@@ -95,6 +95,8 @@ const ProductForm = ({ product, categories }) => {
         "products",
         "product",
         "inventory",
+        "inventory-summary",
+        "inventory-history",
       ]) {
         queryClient.invalidateQueries({ queryKey: [key] });
       }
