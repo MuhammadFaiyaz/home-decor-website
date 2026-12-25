@@ -67,3 +67,15 @@ export const listProductsValidator = z.object({
         q.minPrice <= q.maxPrice,
     ),
 });
+
+// The admin must type the product name again: a wrong click cannot delete anything
+export const deleteProductValidator = z.object({
+  params: z.object({ id: objectId }),
+  query: z.object({
+    confirm: z
+      .string({ error: "Type the product name to confirm" })
+      .trim()
+      .min(1, "Type the product name to confirm")
+      .max(120),
+  }),
+});
