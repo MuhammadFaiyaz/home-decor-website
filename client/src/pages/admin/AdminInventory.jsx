@@ -382,7 +382,7 @@ const AdminInventory = () => {
                           {formatDate(m.createdAt)}
                         </td>
                         <td className="px-4 py-3 font-medium text-admin-ink">
-                          {m.product?.name ?? (
+                          {m.product?.name ??  m.productName ?? (
                             <span className="text-admin-soft">
                               Deleted product
                             </span>
@@ -459,7 +459,7 @@ const MovementCard = ({ m }) => (
   <li className="rounded-xl border border-admin-line bg-surface p-3">
     <div className="flex items-start justify-between gap-2">
       <p className="min-w-0 font-medium text-admin-ink">
-        {m.product?.name ?? (
+        {m.product?.name ??  m.productName ?? (
           <span className="text-admin-soft">Deleted product</span>
         )}
       </p>

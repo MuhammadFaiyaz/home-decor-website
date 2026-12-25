@@ -18,6 +18,7 @@ import Alert from "../../components/ui/Alert.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import Pagination from "../../components/ui/Pagination.jsx";
+import ProductDeleteDialog from "../../components/admin/ProductDeleteDialog.jsx";
 import { useDebounce } from "../../hooks/useDebounce.js";
 import { resized } from "../../utils/imageUrl.js";
 import { formatPrice } from "../../utils/money.js";
@@ -54,7 +55,9 @@ const Thumb = ({ product, className }) => {
 
 const Price = ({ product }) => (
   <div>
-    <span className="font-medium text-admin-ink">{formatPrice(product.price)}</span>
+    <span className="font-medium text-admin-ink">
+      {formatPrice(product.price)}
+    </span>
     {product.compareAtPrice > 0 && (
       <span className="ml-2 text-xs text-admin-soft line-through">
         {formatPrice(product.compareAtPrice)}
@@ -63,7 +66,7 @@ const Price = ({ product }) => (
   </div>
 );
 
-const Actions = ({ product, onDeactivate, onActivate, busy }) => (
+const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
   <div className="flex items-center gap-1">
     <Link
       to={`/admin/products/${product._id}/edit`}
@@ -82,15 +85,25 @@ const Actions = ({ product, onDeactivate, onActivate, busy }) => (
         Deactivate
       </button>
     ) : (
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => onActivate(product)}
-        aria-label={`Activate ${product.name}`}
-        className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-success hover:bg-success-soft disabled:opacity-50"
-      >
-        Activate
-      </button>
+      <>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => onActivate(product)}
+          aria-label={`Activate ${product.name}`}
+          className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-success hover:bg-success-soft disabled:opacity-50"
+        >
+          Activate
+        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(product)}
+          aria-label={`Delete ${product.name} permanently`}
+          className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-danger hover:bg-danger-soft"
+        >
+          Delete
+        </button>
+      </>
     )}
   </div>
 );
@@ -175,11 +188,16 @@ const AdminProducts = () => {
 
   // Deactivate / activate
   const [target, setTarget] = useState(null); // product waiting for confirmation
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
   const toggle = useMutation({
-    mutationFn: ({ product, activate }) => setProductActive(product._id, activate),
+    mutationFn: ({ product, activate }) =>
+      setProductActive(product._id, activate),
     onSuccess: (_, { product, activate }) => {
       toast.success(
-        activate ? `${product.name} is active again` : `${product.name} deactivated`,
+        activate
+          ? `${product.name} is active again`
+          : `${product.name} deactivated`,
       );
       queryClient.invalidateQueries({ queryKey: ["admin-products"] });
       setTarget(null);
@@ -292,7 +310,9 @@ const AdminProducts = () => {
                 <div className="flex gap-3">
                   <Thumb product={p} className="size-16" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-admin-ink">{p.name}</p>
+                    <p className="truncate font-medium text-admin-ink">
+                      {p.name}
+                    </p>
                     <p className="truncate text-xs text-admin-soft">
                       {p.category?.name ?? "No category"}
                     </p>
@@ -325,11 +345,21 @@ const AdminProducts = () => {
               <caption className="sr-only">Products</caption>
               <thead className="bg-admin-bg text-xs font-medium text-admin-soft">
                 <tr>
-                  <th scope="col" className="px-4 py-3">Product</th>
-                  <th scope="col" className="hidden px-4 py-3 lg:table-cell">Category</th>
-                  <th scope="col" className="px-4 py-3">Price</th>
-                  <th scope="col" className="px-4 py-3">Stock</th>
-                  <th scope="col" className="px-4 py-3">Status</th>
+                  <th scope="col" className="px-4 py-3">
+                    Product
+                  </th>
+                  <th scope="col" className="hidden px-4 py-3 lg:table-cell">
+                    Category
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Price
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Stock
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Status
+                  </th>
                   <th scope="col" className="px-4 py-3">
                     <span className="sr-only">Actions</span>
                   </th>
@@ -342,8 +372,12 @@ const AdminProducts = () => {
                       <div className="flex items-center gap-3">
                         <Thumb product={p} className="size-11" />
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-admin-ink">{p.name}</p>
-                          <p className="truncate text-xs text-admin-soft">{p.slug}</p>
+                          <p className="truncate font-medium text-admin-ink">
+                            {p.name}
+                          </p>
+                          <p className="truncate text-xs text-admin-soft">
+                            {p.slug}
+                          </p>
                         </div>
                       </div>
                     </td>
@@ -398,10 +432,16 @@ const AdminProducts = () => {
         onConfirm={() => toggle.mutate({ product: target, activate: false })}
         onCancel={() => setTarget(null)}
       >
-        <strong className="text-admin-ink">{target?.name}</strong> will no longer
-        appear in the shop. Past orders keep it, and you can activate it again
-        any time.
+        <strong className="text-admin-ink">{target?.name}</strong> will no
+        longer appear in the shop. Past orders keep it, and you can activate it
+        again any time.
       </ConfirmDialog>
+
+      <ProductDeleteDialog
+        key={deleteTarget?._id ?? "none"}
+        product={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };
