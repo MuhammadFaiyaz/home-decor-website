@@ -6,7 +6,9 @@ import {
   getProductController,
   createProductController,
   updateProductController,
-  deleteProductController
+  deleteProductController,
+  productDeleteCheckController,
+  permanentDeleteProductController,
 } from "../controllers/product.controller.js";
 import { protect } from "../middleware/auth.middleware.js";
 import { restrictTo } from "../middleware/role.middleware.js";
@@ -15,6 +17,7 @@ import {
   createProductValidator,
   listProductsValidator,
   updateProductValidator,
+  deleteProductValidator,
 } from "../validators/product.validator.js";
 import {
   idParamValidator,
@@ -61,6 +64,19 @@ productRouter.get(
 );
 
 /**
+ * @route   GET /api/v1/products/admin/:id/delete-check
+ * @desc    What blocks deleting this product, and what a delete would affect
+ * @access  Admin
+ */
+productRouter.get(
+  "/admin/:id/delete-check",
+  protect,
+  restrictTo("admin"),
+  validate(idParamValidator),
+  productDeleteCheckController,
+);
+
+/**
  * @route   GET /api/v1/products/:slug
  * @desc    Get one active product
  * @access  Public
@@ -104,9 +120,22 @@ productRouter.patch(
 productRouter.delete(
   "/:id",
   protect,
-  restrictTo('admin'),
+  restrictTo("admin"),
   validate(idParamValidator),
-  deleteProductController
-)
+  deleteProductController,
+);
 
+/**
+ * @route   DELETE /api/v1/products/admin/:id?confirm=<product name>
+ * @desc    Permanently delete a product: inactive, stock 0, never ordered
+ * @access  Admin
+ * @errors  400 name does not match | 404 | 409 a rule blocks it
+ */
+productRouter.delete(
+  "/admin/:id",
+  protect,
+  restrictTo("admin"),
+  validate(deleteProductValidator),
+  permanentDeleteProductController,
+);
 export default productRouter;
