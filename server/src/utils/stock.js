@@ -26,14 +26,30 @@ export const giveStock = (productId, qty) =>
     )
     .select("stock");
 
-/* History must never block a sale or a cancel: 
- if writing it fails, the stock and the order 
- stay correct and the error goes to the log.
- */
+// Adds the product name to entries that have none, with one query
+const withNames = async (entries) => {
+  const ids = [
+    ...new Set(entries.filter((e) => !e.productName).map((e) => String(e.product))),
+  ];
+  if (!ids.length) return entries;
+
+  const products = await productModel
+    .find({ _id: { $in: ids } })
+    .select("name")
+    .lean();
+  const names = new Map(products.map((p) => [String(p._id), p.name]));
+
+  return entries.map((e) =>
+    e.productName ? e : { ...e, productName: names.get(String(e.product)) },
+  );
+};
+
+// History must never block a sale or a cancel: if writing it fails,
+// the stock and the order stay correct and the error goes to the log.
 export const logMovements = async (entries) => {
   if (!entries.length) return;
   try {
-    await stockMovementModel.insertMany(entries);
+    await stockMovementModel.insertMany(await withNames(entries));
   } catch (err) {
     console.error("Stock history was not saved:", err);
   }

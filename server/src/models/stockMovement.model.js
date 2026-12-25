@@ -19,6 +19,7 @@ const stockMovementSchema = new mongoose.Schema(
       ref: "Product",
       required: true,
     },
+    productName: { type: String, trim: true },
     change: {
       type: Number,
       required: true,
