@@ -330,6 +330,7 @@ const AdminProducts = () => {
                     product={p}
                     busy={toggle.isPending}
                     onDeactivate={setTarget}
+                    onDelete={setDeleteTarget}
                     onActivate={(product) =>
                       toggle.mutate({ product, activate: true })
                     }
@@ -398,6 +399,7 @@ const AdminProducts = () => {
                         product={p}
                         busy={toggle.isPending}
                         onDeactivate={setTarget}
+                        onDelete={setDeleteTarget}
                         onActivate={(product) =>
                           toggle.mutate({ product, activate: true })
                         }

@@ -142,3 +142,5 @@ const ProductDeleteDialog = ({ product, onClose }) => {
     </ConfirmDialog>
   );
 };
+
+export default  ProductDeleteDialog
