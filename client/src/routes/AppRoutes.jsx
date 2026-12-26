@@ -71,7 +71,10 @@ const router = createBrowserRouter([
         path: "/admin",
         lazy: page(() => import("../components/layout/AdminLayout.jsx")),
         children: [
-          { index: true, element: <Navigate to="/admin/products" replace /> },
+          {
+            index: true,
+            lazy: page(() => import("../pages/admin/AdminDashboard.jsx")),
+          },
           {
             path: "products",
             lazy: page(() => import("../pages/admin/AdminProducts.jsx")),
