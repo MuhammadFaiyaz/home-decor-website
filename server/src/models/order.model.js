@@ -125,6 +125,7 @@ const orderSchema = new mongoose.Schema(
 orderSchema.index({ status: 1, createdAt: -1 }); // admin list
 orderSchema.index({ status: 1, deliveredAt: -1 }); // sales reports
 orderSchema.index({ "items.product": 1 }); // is this product in any order?
+orderSchema.index({ createdAt: -1 }); // orders today, newest-first lists
 
 orderSchema.set("toJSON", {
   transform: (doc, ret) => {

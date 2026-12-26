@@ -6,6 +6,7 @@ import uploadRouter from './upload.routes.js';
 import cartRouter from "./cart.routes.js";
 import orderRouter from "./order.routes.js";
 import inventoryRouter from './inventory.routes.js';
+import reportRouter from './report.routes.js';
 
 const router = Router();
 
@@ -20,4 +21,5 @@ router.use('/uploads', uploadRouter);
 router.use("/cart", cartRouter);
 router.use("/orders", orderRouter);
 router.use("/inventory", inventoryRouter);
+router.use("/reports", reportRouter);
 export default router
