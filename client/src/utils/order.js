@@ -38,7 +38,7 @@ export const formatDate = (iso) =>
     hour12: true,
   });
 
-  // Same keys as the server (server/src/config/orderRules.js)
+// Same keys as the server (server/src/config/orderRules.js)
 export const CANCEL_REASONS = {
   customer_declined: "Customer did not want it",
   no_answer: "Customer did not answer the phone",
@@ -46,3 +46,10 @@ export const CANCEL_REASONS = {
   out_of_stock: "Out of stock",
   other: "Other",
 };
+
+export const formatDay = (ymd) =>
+  new Date(`${ymd}T00:00:00+06:00`).toLocaleDateString("en-GB", {
+    timeZone: "Asia/Dhaka",
+    day: "numeric",
+    month: "short",
+  }); // "2026-12-13" -> "13 Dec" (a calendar day in Bangladesh)
