@@ -29,7 +29,7 @@ export const inventorySummaryController = catchAsync(async (req, res) => {
 // GET /inventory/products  (admin) lowest stock first
 export const listInventoryController = catchAsync(async (req, res) => {
   const { page, limit, filter, q } = req.validated.query;
-  const where = { isActive: true };
+  const where = { isActive: filter !== "inactive"  };
 
   if (filter === "out") where.stock = 0;
   if (filter === "attention") where.stock = { $lte: LOW_STOCK_AT };

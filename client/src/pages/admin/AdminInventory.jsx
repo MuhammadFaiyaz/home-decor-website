@@ -25,6 +25,7 @@ const FILTERS = [
   { value: "attention", label: "Needs attention" },
   { value: "out", label: "Out of stock" },
   { value: "all", label: "All products" },
+  { value: "inactive", label: "Inactive products" },
 ];
 
 const Skeleton = () => (
@@ -88,7 +89,7 @@ const AdminInventory = () => {
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const filter = FILTERS.some((f) => f.value === searchParams.get("filter"))
     ? searchParams.get("filter")
-    : "attention";
+    : "all";
   const q = searchParams.get("q") || "";
   const reason = searchParams.get("reason") || "";
   const product = searchParams.get("product") || "";
@@ -275,12 +276,18 @@ const AdminInventory = () => {
         view === "stock" ? (
           <Empty
             title={
-              q ? "No products match this search" : "Nothing needs attention"
+              q
+                ? "No products match this search"
+                : filter === "inactive"
+                  ? "No inactive products"
+                  : "Nothing needs attention"
             }
             text={
               q
                 ? "Try a different name or SKU."
-                : "Every active product has enough stock."
+                : filter === "inactive"
+                  ? "Products you deactivate will be listed here."
+                  : "Every active product has enough stock."
             }
           />
         ) : (
@@ -315,6 +322,11 @@ const AdminInventory = () => {
                     </p>
                   </div>
                   <StockBadge stock={p.stock} />
+                  {filter === "inactive" && (
+                    <span className="rounded-full bg-admin-bg px-2.5 py-0.5 text-xs font-medium text-admin-soft">
+                      Inactive
+                    </span>
+                  )}
                   <div className="flex gap-1">
                     <Button
                       size="xs"
@@ -382,7 +394,7 @@ const AdminInventory = () => {
                           {formatDate(m.createdAt)}
                         </td>
                         <td className="px-4 py-3 font-medium text-admin-ink">
-                          {m.product?.name ??  m.productName ?? (
+                          {m.product?.name ?? m.productName ?? (
                             <span className="text-admin-soft">
                               Deleted product
                             </span>
@@ -418,7 +430,7 @@ const AdminInventory = () => {
         </div>
       )}
 
-       {meta && (
+      {meta && (
         <Pagination
           page={page}
           totalPages={meta.totalPages}
@@ -459,7 +471,7 @@ const MovementCard = ({ m }) => (
   <li className="rounded-xl border border-admin-line bg-surface p-3">
     <div className="flex items-start justify-between gap-2">
       <p className="min-w-0 font-medium text-admin-ink">
-        {m.product?.name ??  m.productName ?? (
+        {m.product?.name ?? m.productName ?? (
           <span className="text-admin-soft">Deleted product</span>
         )}
       </p>

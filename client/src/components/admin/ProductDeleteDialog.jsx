@@ -108,7 +108,7 @@ const ProductDeleteDialog = ({ product, onClose }) => {
               </ul>
               {data.blockers.some((b) => b.code === "stock") && (
                 <Link
-                  to={`/admin/inventory?filter=all&q=${encodeURIComponent(data.product.name)}`}
+                  to={`/admin/inventory?filter=inactive&q=${encodeURIComponent(data.product.name)}`}
                   className="mt-2 inline-block font-semibold underline"
                 >
                   Go to Inventory

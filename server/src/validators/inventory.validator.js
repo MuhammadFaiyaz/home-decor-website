@@ -11,7 +11,7 @@ const paging = {
 export const listInventoryValidator = z.object({
   query: z.object({
     ...paging,
-    filter: z.enum(["attention", "out", "all"]).default("attention"),
+    filter: z.enum(["attention", "out", "all", "inactive"]).default("all"),
     q: z.string().trim().max(60).optional(),
   }),
 });
