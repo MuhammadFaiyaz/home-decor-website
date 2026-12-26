@@ -1,9 +1,17 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
+import { StockBadge } from "../../components/admin/ProductBadges.jsx";
+import SalesChart from "../../components/admin/SalesChart.jsx";
+import Alert from "../../components/ui/Alert.jsx";
+import Button from "../../components/ui/Button.jsx";
 import { useDashboard } from "../../hooks/useDashboard.js";
 import {
   useInventoryList,
   useInventorySummary,
-} from "../../hooks/useInventory";
+} from "../../hooks/useInventory.js";
+import { cn } from "../../utils/cn.js";
+import { resized } from "../../utils/imageUrl.js";
+import { formatPrice } from "../../utils/money.js";
+import { formatDay } from "../../utils/order.js";
 
 const RANGES = [
   { value: "today", label: "Today" },

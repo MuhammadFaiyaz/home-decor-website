@@ -46,6 +46,7 @@ export const useAdjustStock = () => {
       "admin-products",
       "products",
       "product",
+      "dashboard",
     ]) {
       queryClient.invalidateQueries({ queryKey: [key] });
     }

@@ -6,6 +6,7 @@ import Button from "../ui/Button.jsx";
 import Brand from "../ui/Brand.jsx";
 
 const NAV_ITEMS = [
+  { to: "/admin", label: "Dashboard", end: true },
   { to: "/admin/orders", label: "Orders" },
   { to: "/admin/products", label: "Products" },
   { to: "/admin/categories", label: "Categories" },
@@ -146,9 +147,9 @@ const AdminLayout = () => {
       >
         <div className="flex items-start justify-between gap-2">
           <Link
-            to="/admin/products"
+            to="/admin"
             onClick={() => setOpen(false)}
-            aria-label="PURON admin, products"
+            aria-label="PURON admin, dashboard"
             className="px-3.5"
           >
             <Brand className="h-6" />
@@ -173,6 +174,7 @@ const AdminLayout = () => {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.end}
               onClick={() => setOpen(false)}
               className={linkClass}
             >

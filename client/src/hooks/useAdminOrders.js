@@ -46,7 +46,7 @@ export const useOrderActions = (id) => {
       ["admin-orders"],
       ["admin-order-stats"],
       ["admin-products"],
-      ["products"],
+      ["products"], ["dashboard"],
     ]) {
       queryClient.invalidateQueries({ queryKey: key });
     }
