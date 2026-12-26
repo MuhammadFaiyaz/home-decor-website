@@ -157,7 +157,7 @@ const AdminInventory = () => {
           label={`Low (${summary?.lowStockAt ?? 5} or fewer)`}
           value={summary?.low}
           tone="text-warning"
-          active={false}
+          active={view === "stock" && filter === "attention"}
           onClick={() => updateParams({ view: "", filter: "attention" })}
         />
         <SummaryCard
