@@ -395,7 +395,7 @@ const AdminLayout = ({ pendingOrders = 0 }) => {
           </div>
         </div>
 
-        <main className="mx-auto w-full max-w-[1220px] flex-1 px-4 py-4 lg:px-[30px] lg:py-[26px]">
+        <main className="mx-auto w-full max-w-[1220px] flex-1 px-2 py-4 lg:px-[30px] lg:py-[26px]">
           <Outlet />
         </main>
       </div>

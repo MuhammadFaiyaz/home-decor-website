@@ -31,7 +31,7 @@ const RANGES = [
 ];
 
 const card =
-  "rounded-2xl border border-[#e6ebf3] bg-surface p-4 shadow-xs md:p-5";
+  "rounded-md border border-[#e6ebf3] bg-surface p-2 shadow-xs md:p-4";
 
 const Delta = ({ now, before }) => {
   if (!before) {
@@ -61,7 +61,7 @@ const Attention = ({ to, label, value, tone, hint, icon: Icon, iconClass }) => (
   <Link
     to={to}
     className={cn(
-      "group flex flex-col justify-between gap-3 rounded-2xl border bg-surface p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md",
+      "group flex flex-col justify-between gap-3 rounded-md border bg-surface p-2 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md",
       value > 0 ? tone : "border-[#e6ebf3]",
     )}
   >
@@ -69,7 +69,7 @@ const Attention = ({ to, label, value, tone, hint, icon: Icon, iconClass }) => (
       {Icon && (
         <div
           className={cn(
-            "grid size-9 shrink-0 place-items-center rounded-xl",
+            "grid size-9 shrink-0 place-items-center rounded-md",
             iconClass,
           )}
         >
@@ -91,10 +91,10 @@ const Attention = ({ to, label, value, tone, hint, icon: Icon, iconClass }) => (
 );
 
 const KpiTile = ({ icon: Icon, iconClass, label, value }) => (
-  <div className="flex items-center gap-3.5 rounded-2xl border border-[#e6ebf3] bg-surface p-4 shadow-xs">
+  <div className="flex items-center gap-3.5 rounded-md border border-[#e6ebf3] bg-surface p-2 shadow-xs">
     <div
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-xl",
+        "grid size-11 shrink-0 place-items-center rounded-sm",
         iconClass,
       )}
     >
@@ -164,7 +164,7 @@ const AdminDashboard = () => {
               aria-pressed={range === r.value}
               onClick={() => pickRange(r.value)}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition",
+                "cursor-pointer rounded-md border px-4 py-2 text-sm font-semibold transition",
                 range === r.value
                   ? "border-brand bg-brand text-white"
                   : "border-admin-line bg-surface text-admin-text hover:border-brand",
@@ -199,7 +199,7 @@ const AdminDashboard = () => {
               </h2>
               <span className="text-xs text-admin-soft">Live queues</span>
             </div>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
               <Attention
                 to="/admin/orders?status=pending"
                 label="To confirm by phone"
@@ -326,7 +326,7 @@ const AdminDashboard = () => {
                 )}
               </p>
 
-              <dl className="mt-4 divide-y divide-admin-line/70 rounded-xl border border-admin-line/80 bg-admin-bg/50 px-3.5 text-sm">
+              <dl className="mt-4 divide-y divide-admin-line/70 rounded-sm border border-admin-line/80 bg-admin-bg/50 px-3.5 text-sm">
                 <div className="flex items-center justify-between py-2.5">
                   <dt className="text-admin-soft">Pending</dt>
                   <dd className="font-semibold tabular-nums text-admin-ink">
@@ -367,11 +367,11 @@ const AdminDashboard = () => {
               {low.isPending ? (
                 <p className="py-6 text-sm text-admin-soft">Loading…</p>
               ) : (low.data?.products ?? []).length === 0 ? (
-                <p className="mt-4 rounded-xl border border-dashed border-admin-line py-8 text-center text-sm text-admin-soft">
+                <p className="mt-4 rounded-sm border border-dashed border-admin-line py-8 text-center text-sm text-admin-soft">
                   Every active product has enough stock.
                 </p>
               ) : (
-                <ul className="mt-4 divide-y divide-admin-line/70 rounded-xl border border-admin-line/80 px-3.5">
+                <ul className="mt-4 divide-y divide-admin-line/70 rounded-sm border border-admin-line/80 px-3.5">
                   {low.data.products.map((p) => (
                     <li
                       key={p._id}
@@ -398,7 +398,7 @@ const AdminDashboard = () => {
             </div>
 
             {data.topProducts.length === 0 ? (
-              <p className="mt-4 rounded-xl border border-dashed border-admin-line py-8 text-center text-sm text-admin-soft">
+              <p className="mt-4 rounded-sm border border-dashed border-admin-line py-8 text-center text-sm text-admin-soft">
                 No delivered orders in this range yet.
               </p>
             ) : (
@@ -406,7 +406,7 @@ const AdminDashboard = () => {
                 {data.topProducts.map((p, i) => (
                   <li
                     key={p.productId}
-                    className="flex items-center gap-3 rounded-xl border border-admin-line/80 bg-admin-bg/40 p-3"
+                    className="flex items-center gap-3 rounded-sm border border-admin-line/80 bg-brand-soft/60 p-2"
                   >
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-surface text-xs font-bold text-admin-soft ring-1 ring-admin-line">
                       {i + 1}
@@ -433,10 +433,10 @@ const AdminDashboard = () => {
                       <p className="text-xs text-admin-soft">
                         {p.qty} {p.qty === 1 ? "unit" : "units"}
                       </p>
-                    </div>
-                    <p className="font-price text-sm font-semibold tabular-nums text-admin-ink">
+                    <p className="font-price text-sm text-brand font-semibold tabular-nums text-admin-ink">
                       {formatPrice(p.revenue)}
                     </p>
+                    </div>
                   </li>
                 ))}
               </ol>
