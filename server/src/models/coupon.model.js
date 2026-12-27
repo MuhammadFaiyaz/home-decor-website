@@ -15,6 +15,6 @@ const couponSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-const couponModel = await mongoose.model("Coupon", couponSchema);
+const couponModel = mongoose.model("Coupon", couponSchema);
 
 export default couponModel
