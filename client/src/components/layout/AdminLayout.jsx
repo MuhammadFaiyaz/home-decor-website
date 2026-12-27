@@ -305,7 +305,7 @@ const AdminLayout = ({ pendingOrders = 0 }) => {
             aria-label="PURON admin home"
             className="flex items-center lg:hidden"
           >
-            <Brand className="h-5" />
+            <Brand variant="light" className="h-6" />
           </Link>
 
           <div className="hidden text-[13px] text-admin-soft lg:block">
