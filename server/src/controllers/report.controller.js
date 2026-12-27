@@ -42,15 +42,13 @@ export const dashboardOverviewController = catchAsync(async (req, res) => {
               $group: {
                 _id: {
                   $dateToString: {
-                    format: {
-                      format: "%Y-%m-%d",
-                      date: "$deliveredAt",
-                      timezone: "+06:00",
-                    },
-                    revenue: { $sum: "$subtotal" },
-                    orders: { $sum: 1 },
+                    format: "%Y-%m-%d",
+                    date: "$deliveredAt",
+                    timezone: "+06:00",
                   },
                 },
+                revenue: { $sum: "$subtotal" },
+                orders: { $sum: 1 },
               },
             },
           ],

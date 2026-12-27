@@ -2,7 +2,7 @@ import { cn } from "../../utils/cn.js";
 import { formatPrice } from "../../utils/money.js";
 import { formatDay } from "../../utils/order.js";
 
-const SalesChart = ({chart}) => {
+const SalesChart = ({ days }) => {
   const max = Math.max(...days.map((d) => d.revenue), 1);
 
   return (
@@ -19,7 +19,12 @@ const SalesChart = ({chart}) => {
             className="group flex h-full flex-1 items-end"
           >
             <div
-              style={{ height: d.revenue === 0 ? "2px" : `${Math.max((d.revenue / max) * 100, 3)}%` }}
+              style={{
+                height:
+                  d.revenue === 0
+                    ? "2px"
+                    : `${Math.max((d.revenue / max) * 100, 3)}%`,
+              }}
               className={cn(
                 "w-full rounded-t transition-colors",
                 d.revenue === 0
@@ -56,7 +61,7 @@ const SalesChart = ({chart}) => {
         </tbody>
       </table>
     </div>
-  )
-}
+  );
+};
 
-export default SalesChart
+export default SalesChart;

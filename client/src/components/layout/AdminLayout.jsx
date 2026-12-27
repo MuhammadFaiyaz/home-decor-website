@@ -1,215 +1,404 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import {
+  Boxes,
+  ExternalLink,
+  FolderTree,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Package,
+  Search,
+  ShoppingBag,
+  Store,
+  X,
+} from "lucide-react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { cn } from "../../utils/cn.js";
-import Button from "../ui/Button.jsx";
 import Brand from "../ui/Brand.jsx";
 
-const NAV_ITEMS = [
-  { to: "/admin", label: "Dashboard", end: true },
-  { to: "/admin/orders", label: "Orders" },
-  { to: "/admin/products", label: "Products" },
-  { to: "/admin/categories", label: "Categories" },
-  { to: "/admin/inventory", label: "Inventory" },
+const NAV_SECTIONS = [
+  {
+    label: "OVERVIEW",
+    items: [
+      { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
+    ],
+  },
+  {
+    label: "SALES",
+    items: [
+      {
+        to: "/admin/orders",
+        label: "Orders",
+        icon: ShoppingBag,
+        badgeKey: "pendingOrders",
+      },
+    ],
+  },
+  {
+    label: "CATALOG",
+    items: [
+      { to: "/admin/products", label: "Products", icon: Package },
+      { to: "/admin/categories", label: "Categories", icon: FolderTree },
+      { to: "/admin/inventory", label: "Inventory", icon: Boxes },
+    ],
+  },
+  {
+    label: "STORE",
+    items: [{ to: "/", label: "Back to shop", icon: Store, externalStyle: true }],
+  },
 ];
 
-const linkClass = ({ isActive }) =>
-  cn(
-    "block rounded-lg px-3.5 py-3 text-sm transition",
-    isActive
-      ? "bg-brand-soft font-semibold text-brand"
-      : "text-admin-text hover:bg-admin-bg hover:text-admin-ink",
-  );
+const CRUMB_LABELS = {
+  "/admin": "Dashboard",
+  "/admin/orders": "Orders",
+  "/admin/products": "Products",
+  "/admin/categories": "Categories",
+  "/admin/inventory": "Inventory",
+};
 
-const MenuIcon = () => (
-  <svg
-    className="size-6"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M4 7h16M4 12h16M4 17h16" />
-  </svg>
+const SidebarContent = ({
+  user,
+  pendingOrders = 0,
+  onNavigate,
+  onLogout,
+  onClose,
+  showClose = false,
+}) => (
+  <aside className="flex h-full w-60 flex-col bg-brand-navy px-3.5 py-5 text-[#cdd8f0]">
+    <div className="flex items-center justify-between px-2 pb-4">
+      <Link
+        to="/admin"
+        onClick={onNavigate}
+        aria-label="PURON admin dashboard"
+        className="flex items-center gap-2 text-white"
+      >
+        <Brand className="h-6 brightness-0 invert" />
+      </Link>
+      {showClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className="grid size-10 place-items-center rounded-lg text-[#cdd8f0] transition-colors hover:bg-white/10"
+        >
+          <X className="size-5" />
+        </button>
+      )}
+    </div>
+
+    <nav
+      aria-label="Admin navigation"
+      className="flex flex-1 flex-col gap-1 overflow-y-auto"
+    >
+      {NAV_SECTIONS.map((section) => (
+        <div key={section.label} className="mt-2 first:mt-0">
+          <div className="px-2.5 pb-1.5 pt-2 text-[10.5px] font-bold tracking-[0.09em] text-[#7f93c4]">
+            {section.label}
+          </div>
+          {section.items.map((item) => {
+            const Icon = item.icon;
+            const badge = item.badgeKey === "pendingOrders" ? pendingOrders : 0;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={onNavigate}
+                className={({ isActive }) =>
+                  cn(
+                    "flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors duration-150",
+                    !item.externalStyle && isActive
+                      ? "bg-brand font-semibold text-white"
+                      : "text-[#cdd8f0] hover:bg-white/10 hover:text-white",
+                  )
+                }
+              >
+                <Icon className="size-[18px] shrink-0" />
+                <span>{item.label}</span>
+                {badge > 0 && (
+                  <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-admin-ink">
+                    {badge}
+                  </span>
+                )}
+              </NavLink>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
+
+    <div className="mt-4 flex items-center gap-2.5 border-t border-white/15 pt-3.5 text-white">
+      <div className="grid size-8 shrink-0 place-items-center rounded-full bg-accent font-serif text-sm font-bold text-admin-ink">
+        {(user?.name?.[0] || "A").toUpperCase()}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[13px] font-semibold">
+          {user?.name || "Admin"}
+        </p>
+        <p className="truncate text-[11px] text-[#9fb1db]">
+          {user?.email || ""}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={onLogout}
+        aria-label="Log out"
+        className="grid size-9 place-items-center rounded-lg text-[#9fb1db] transition-colors hover:bg-white/10 hover:text-white"
+      >
+        <LogOut className="size-[18px]" />
+      </button>
+    </div>
+  </aside>
 );
 
-const CloseIcon = () => (
-  <svg
-    className="size-6"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
-);
-
-const AdminLayout = () => {
-  const [open, setOpen] = useState(false);
+const AdminLayout = ({ pendingOrders = 0 }) => {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const desktopSearchRef = useRef(null);
+  const mobileSearchRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const { user, logout } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
 
-  const menuButtonRef = useRef();
-  const asideRef = useRef();
+  const currentLabel =
+    Object.entries(CRUMB_LABELS).find(([path]) =>
+      path === "/admin"
+        ? location.pathname === path
+        : location.pathname.startsWith(path),
+    )?.[1] ?? "Admin";
 
-  // Escape closes the mobile drawer
   useEffect(() => {
-    if (!open) return;
-
-    // Short wait so the drawer is visible before it receives focus
-    const focusTimer = setTimeout(() => {
-      asideRef.current?.querySelector("button")?.focus({ preventScroll: true });
-    }, 50);
-
-    const onKey = (e) => {
-      if (e.key === "Escape") closeDrawer();
+    const onKeyDown = (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        desktopSearchRef.current?.focus();
+      } else if (e.key === "Escape") {
+        setDrawerOpen(false);
+        setMobileSearchOpen(false);
+      }
     };
-    document.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
-    // Stop the page behind the drawer from scrolling
-    const previousOverflow = document.body.style.overflow;
+  // Lock background scroll while mobile drawer is open
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     return () => {
-      clearTimeout(focusTimer);
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = prevOverflow;
     };
-  }, [open]);
+  }, [drawerOpen]);
 
-  // If the screen grows to laptop size, close the drawer (the sidebar is permanent there)
+  // Close drawer & search panel on desktop resize
   useEffect(() => {
-    const mq = window.matchMedia("(min-width:1024px)");
-    const onChange = (e) => e.matches && setOpen(false);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e) => {
+      if (e.matches) {
+        setDrawerOpen(false);
+        setMobileSearchOpen(false);
+      }
+    };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Closes the drawer and gives focus back to the menu button
+  // Focus mobile search input once opening transition starts
+  useEffect(() => {
+    if (!mobileSearchOpen) return;
+    const timer = setTimeout(() => {
+      mobileSearchRef.current?.focus({ preventScroll: true });
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [mobileSearchOpen]);
+
   const closeDrawer = () => {
-    setOpen(false);
-    menuButtonRef.current?.focus();
+    setDrawerOpen(false);
+    menuButtonRef.current?.focus({ preventScroll: true });
+  };
+
+  const submitSearch = (e) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    setMobileSearchOpen(false);
+    navigate(q ? `/admin/orders?q=${encodeURIComponent(q)}` : "/admin/orders");
   };
 
   const handleLogout = async () => {
     navigate("/", { replace: true });
-    await logout().catch(() => {}); // state is cleared in finally, even if the request fails
+    await logout().catch(() => {});
   };
 
   return (
-    <div className="min-h-screen bg-admin-bg lg:flex">
-      {/* Top bar: mobile and tablet only */}
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b border-admin-line bg-surface px-2 lg:hidden">
-        <button
-          type="button"
-          ref={menuButtonRef}
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          aria-controls="admin-sidebar"
-          className="flex size-12 items-center justify-center rounded-lg text-admin-ink hover:bg-admin-bg"
-        >
-          <MenuIcon />
-        </button>
-        <span className="flex items-center gap-3">
-          <Brand className="h-5" />
-          <span className="text-xs font-medium text-admin-soft">Admin</span>
-        </span>
-      </header>
+    <div className="flex min-h-screen bg-admin-bg text-admin-text">
+      {/* Desktop permanent sidebar */}
+      <div className="sticky top-0 hidden h-screen shrink-0 lg:block">
+        <SidebarContent
+          user={user}
+          pendingOrders={pendingOrders}
+          onLogout={handleLogout}
+        />
+      </div>
 
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={closeDrawer}
+      {/* Mobile slide-over drawer (stays mounted for smooth close transition) */}
+      <div
+        aria-hidden={!drawerOpen}
         className={cn(
-          "fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ease-out motion-reduce:transition-none lg:hidden",
-          open ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
-      />
-
-      <aside
-        id="admin-sidebar"
-        ref={asideRef}
-        className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto overscroll-contain border-r border-admin-line bg-surface p-4",
-          "transition-[translate,visibility] motion-reduce:transition-none",
-          open
-            ? "visible translate-x-0 shadow-2xl duration-300 ease-out"
-            : "invisible -translate-x-full duration-200 ease-in",
-          "lg:visible lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-60 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:shadow-none 2xl:w-64",
+          "fixed inset-0 z-50 flex transition-[visibility] motion-reduce:transition-none lg:hidden",
+          drawerOpen
+            ? "visible duration-300 ease-out"
+            : "invisible delay-200 duration-200 ease-in",
         )}
       >
-        <div className="flex items-start justify-between gap-2">
-          <Link
-            to="/admin"
-            onClick={() => setOpen(false)}
-            aria-label="PURON admin, dashboard"
-            className="px-3.5"
-          >
-            <Brand className="h-6" />
-            <span className="mt-2 block text-xs font-medium text-admin-soft">
-              Admin
-            </span>
-          </Link>
+        <button
+          type="button"
+          tabIndex={drawerOpen ? 0 : -1}
+          aria-label="Close menu backdrop"
+          onClick={closeDrawer}
+          className={cn(
+            "fixed inset-0 bg-black/55 transition-opacity motion-reduce:transition-none",
+            drawerOpen
+              ? "opacity-100 duration-300 ease-out"
+              : "pointer-events-none opacity-0 duration-200 ease-in",
+          )}
+        />
+        <div
+          className={cn(
+            "relative z-10 h-full max-w-[85vw] transition-transform will-change-transform motion-reduce:transition-none",
+            drawerOpen
+              ? "translate-x-0 shadow-2xl duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : "-translate-x-full duration-200 ease-[cubic-bezier(0.4,0,1,1)]",
+          )}
+        >
+          <SidebarContent
+            user={user}
+            pendingOrders={pendingOrders}
+            showClose
+            onClose={closeDrawer}
+            onNavigate={() => setDrawerOpen(false)}
+            onLogout={handleLogout}
+          />
+        </div>
+      </div>
 
-          {/* Mobile and tablet only: the sidebar is permanent on laptop */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 flex h-[58px] items-center gap-2.5 border-b border-admin-line bg-surface px-3 lg:h-16 lg:px-7">
           <button
             type="button"
-            onClick={closeDrawer}
-            aria-label="Close menu"
-            className="-mr-2 -mt-2 flex size-12 shrink-0 items-center justify-center rounded-lg text-admin-soft hover:bg-admin-bg hover:text-admin-ink lg:hidden"
+            ref={menuButtonRef}
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            className="grid size-[38px] place-items-center rounded-[10px] border border-admin-line text-admin-ink transition-colors hover:bg-admin-bg lg:hidden"
           >
-            <CloseIcon />
+            <Menu className="size-5" />
           </button>
-        </div>
-
-        <nav aria-label="Admin" className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setOpen(false)}
-              className={linkClass}
-            >
-              {item.label}
-            </NavLink>
-          ))}
 
           <Link
-            to="/"
-            onClick={() => setOpen(false)}
-            className="block rounded-lg px-3.5 py-3 text-sm text-admin-text hover:bg-admin-bg hover:text-admin-ink"
+            to="/admin"
+            aria-label="PURON admin home"
+            className="flex items-center lg:hidden"
           >
-            Back to shop
+            <Brand className="h-5" />
           </Link>
-        </nav>
 
-        {/* Signed-in admin and log out, pinned to the bottom */}
-        <div className="mt-auto flex flex-col gap-3 border-t border-admin-line pt-4">
-          <div className="min-w-0 px-1">
-            <p className="truncate text-sm font-medium text-admin-ink">
-              {user.name}
-            </p>
-            <p className="truncate text-xs text-admin-soft">{user.email}</p>
+          <div className="hidden text-[13px] text-admin-soft lg:block">
+            Admin &nbsp;/&nbsp;{" "}
+            <strong className="font-semibold text-brand">{currentLabel}</strong>
           </div>
-          <Button variant="secondary" onClick={handleLogout} fullWidth>
-            Log out
-          </Button>
-        </div>
-      </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-6 md:px-8 lg:px-10 lg:py-8">
-        <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl">
-          <Outlet />
+          <div className="ml-auto flex items-center gap-1.5 lg:gap-2.5">
+            <form
+              onSubmit={submitSearch}
+              className="relative hidden items-center lg:flex"
+            >
+              <Search className="pointer-events-none absolute left-3 size-4 text-admin-soft" />
+              <input
+                ref={desktopSearchRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Order number, name or phone"
+                className="h-[38px] w-[300px] rounded-[10px] border border-admin-line bg-[#f8fafd] pl-9 pr-10 text-[13px] text-admin-ink transition-colors focus:border-brand focus:bg-surface focus:outline-none"
+              />
+              <kbd className="pointer-events-none absolute right-2.5 rounded-[6px] border border-admin-line bg-surface px-1.5 text-[11px] font-semibold text-admin-soft">
+                /
+              </kbd>
+            </form>
+
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((v) => !v)}
+              aria-label="Search orders"
+              aria-expanded={mobileSearchOpen}
+              className={cn(
+                "grid size-[38px] place-items-center rounded-[10px] text-admin-ink transition-colors hover:bg-admin-bg lg:hidden",
+                mobileSearchOpen && "bg-brand-soft text-brand",
+              )}
+            >
+              <Search className="size-5" />
+            </button>
+
+            <Link
+              to="/"
+              className="hidden h-[38px] items-center gap-1.5 rounded-[10px] border border-admin-line px-3 text-[13px] font-semibold text-admin-ink transition-colors hover:bg-[#f8fafd] lg:inline-flex"
+            >
+              <Store className="size-[17px] text-brand" />
+              <span>View shop</span>
+              <ExternalLink className="size-3.5 text-admin-soft" />
+            </Link>
+
+            <Link
+              to="/"
+              aria-label="View shop"
+              className="grid size-[38px] place-items-center rounded-[10px] text-admin-ink transition-colors hover:bg-admin-bg lg:hidden"
+            >
+              <Store className="size-5 text-brand" />
+            </Link>
+          </div>
+        </header>
+
+        {/* Mobile expandable search (smooth grid-row open & close) */}
+        <div
+          aria-hidden={!mobileSearchOpen}
+          className={cn(
+            "sticky top-[58px] z-20 grid overflow-hidden border-b border-admin-line bg-surface transition-[grid-template-rows,opacity,box-shadow] motion-reduce:transition-none lg:hidden",
+            mobileSearchOpen
+              ? "grid-rows-[1fr] opacity-100 shadow-md duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : "pointer-events-none grid-rows-[0fr] border-b-0 opacity-0 shadow-none duration-180 ease-in",
+          )}
+        >
+          <div className="min-h-0">
+            <form onSubmit={submitSearch} className="p-3">
+              <div className="flex h-11 items-center gap-2 rounded-[10px] border-2 border-brand px-3">
+                <Search className="size-[18px] text-brand" />
+                <input
+                  ref={mobileSearchRef}
+                  type="search"
+                  tabIndex={mobileSearchOpen ? 0 : -1}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Order number, name or phone"
+                  className="w-full bg-transparent text-sm text-admin-ink focus:outline-none"
+                />
+              </div>
+              <small className="mt-1.5 block text-xs text-admin-soft">
+                Press Enter to search your orders
+              </small>
+            </form>
+          </div>
         </div>
-      </main>
+
+        <main className="mx-auto w-full max-w-[1220px] flex-1 px-4 py-4 lg:px-[30px] lg:py-[26px]">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 };
