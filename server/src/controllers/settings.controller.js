@@ -1,26 +1,39 @@
 import settingsModel from "../models/settings.model.js";
+import catchAsync from "../utils/catchAsync.js";
 
-export const getSettingsController = async (_req, res, next) => {
-  try {
-    let settings = await settingsModel.findOne({ key: "default" });
-    if (!settings) {
-      settings = await settingsModel.create({ key: "default" });
-    }
-    res.json({ success: true, data: { settings } });
-  } catch (err) {
-    next(err);
-  }
-};
+// GET /settings  (public)
+export const settingsSummaryController = catchAsync(async (_req, res) => {
+  let settings = await settingsModel
+    .findOne({ key: "default" })
+    .select("-__v")
+    .lean();
 
-export const updateSettingsController = async (req, res, next) => {
-  try {
-    const settings = await settingsModel.findOneAndUpdate(
-      { key: "default" },
-      { $set: req.body },
-      { new: true, upsert: true, runValidators: true },
-    );
-    res.json({ success: true, data: { settings } });
-  } catch (err) {
-    next(err);
+  if (!settings) {
+    const created = await settingsModel.create({ key: "default" });
+    settings = created.toObject();
+    delete settings.__v;
   }
-};
+
+  res.json({ success: true, data: { settings } });
+});
+
+// PATCH /settings  (admin)
+export const updateSettingsController = catchAsync(async (req, res) => {
+  let settings = await settingsModel.findOne({ key: "default" });
+  if (!settings) {
+    settings = new settingsModel({ key: "default" });
+  }
+
+  const { heroBanner, ...rest } = req.body;
+  Object.assign(settings, rest);
+
+  if (heroBanner) {
+    settings.heroBanner = {
+      ...(settings.heroBanner?.toObject?.() ?? settings.heroBanner ?? {}),
+      ...heroBanner,
+    };
+  }
+
+  await settings.save();
+  res.json({ success: true, data: { settings } });
+});

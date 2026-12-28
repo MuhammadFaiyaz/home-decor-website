@@ -70,7 +70,7 @@ export const validateCouponController = catchAsync(async (req, res) => {
   const coupon = await couponModel.findOne({ code }).lean();
 
   if (!coupon || !coupon.isActive) {
-    throw new AppError("Invalid or inactive coupon", 400);
+    throw new AppError("Invalid or inactive coupon", 404);
   }
   if (coupon.expiresAt && new Date(coupon.expiresAt) < new Date()) {
     throw new AppError("Coupon has expired", 400);

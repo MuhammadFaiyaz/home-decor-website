@@ -1,6 +1,6 @@
 import { Router } from "express";
 import {
-  getSettingsController,
+  settingsSummaryController,
   updateSettingsController,
 } from "../controllers/settings.controller.js";
 import { protect } from "../middleware/auth.middleware.js";
@@ -15,7 +15,7 @@ const settingsRouter = Router();
  * @desc    Get store settings (delivery fees, announcement, hero banner)
  * @access  Public
  */
-settingsRouter.get("/", getSettingsController);
+settingsRouter.get("/", settingsSummaryController);
 
 /**
  * @route   PATCH /api/v1/settings
