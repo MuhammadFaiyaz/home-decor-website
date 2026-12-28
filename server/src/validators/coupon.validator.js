@@ -1,158 +1,80 @@
-import { body, param } from "express-validator";
+import { z } from "zod";
+import { objectId } from "./category.validator.js";
 
-const ALLOWED_UPDATE_FIELDS = [
-  "code",
-  "type",
-  "value",
-  "minOrderAmount",
-  "maxDiscount",
-  "category",
-  "expiresAt",
-  "usageLimit",
-  "isActive",
-];
-
-export const idParamValidator = [
-  param("id").isMongoId().withMessage("Invalid coupon ID"),
-];
-
-export const validateCouponValidator = [
-  body("code")
+const couponShape = {
+  code: z
+    .string({ error: "Coupon code is required" })
     .trim()
-    .notEmpty()
-    .withMessage("Coupon code is required")
-    .isString()
-    .isLength({ min: 2, max: 30 })
-    .withMessage("Code must be between 2 and 30 characters")
-    .toUpperCase(),
-  // Note: Only for frontend preview. Always recompute subtotal & discount on order creation.
-  body("subtotal")
-    .isFloat({ min: 0 })
-    .withMessage("Subtotal must be a non-negative number")
-    .toFloat(),
-];
-
-export const createCouponValidator = [
-  body("code")
-    .trim()
-    .notEmpty()
-    .withMessage("Coupon code is required")
-    .isLength({ min: 2, max: 30 })
-    .withMessage("Code must be between 2 and 30 characters")
-    .toUpperCase(),
-  body("type")
-    .isIn(["percentage", "fixed"])
-    .withMessage("Type must be either 'percentage' or 'fixed'"),
-  body("value")
-    .isFloat({ min: 1 })
-    .withMessage("Discount value must be at least 1")
-    .toFloat()
-    .custom((value, { req }) => {
-      if (req.body.type === "percentage" && value > 100) {
-        throw new Error("Percentage discount cannot exceed 100");
-      }
-      return true;
-    }),
-  body("minOrderAmount")
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage("Minimum order amount must be 0 or more")
-    .toFloat(),
-  body("maxDiscount")
-    .optional({ nullable: true })
-    .isFloat({ min: 0 })
-    .withMessage("Max discount must be 0 or more")
-    .toFloat(),
-  body("category")
-    .optional({ nullable: true })
-    .isMongoId()
-    .withMessage("Invalid category ID"),
-  body("expiresAt")
-    .optional({ nullable: true })
-    .isISO8601()
-    .withMessage("Expiration date must be a valid date")
-    .toDate(),
-  body("usageLimit")
-    .optional({ nullable: true })
-    .isInt({ min: 1 })
-    .withMessage("Usage limit must be at least 1")
-    .toInt(),
-  body("isActive")
-    .optional()
-    .isBoolean()
-    .withMessage("isActive must be a boolean")
-    .toBoolean(),
-];
-
-export const updateCouponValidator = [
-  ...idParamValidator,
-  // 1. Body-level check: require at least one allowed field
-  body().custom((bodyData) => {
-    const hasAtLeastOneField = ALLOWED_UPDATE_FIELDS.some(
-      (field) => bodyData?.[field] !== undefined,
-    );
-    if (!hasAtLeastOneField) {
-      throw new Error("Provide at least one field to update");
-    }
-    return true;
+    .min(2, "Code must be at least 2 characters")
+    .max(30, "Code must be at most 30 characters")
+    .transform((v) => v.toUpperCase()),
+  type: z.enum(["percentage", "fixed"], {
+    error: "Type must be either 'percentage' or 'fixed'",
   }),
-  // 2. If either type or value is changed, require both so percentage <= 100 is always enforced
-  body().custom((bodyData) => {
-    const hasType = bodyData?.type !== undefined;
-    const hasValue = bodyData?.value !== undefined;
-    if (hasType !== hasValue) {
-      throw new Error("Both 'type' and 'value' must be provided together when updating discount rules");
-    }
-    return true;
+  value: z.coerce
+    .number({ error: "Discount value is required" })
+    .min(1, "Discount value must be at least 1"),
+  minOrderAmount: z.coerce.number().min(0).optional(),
+  maxDiscount: z.coerce.number().min(0).nullable().optional(),
+  category: objectId.nullable().optional(),
+  expiresAt: z.coerce.date().nullable().optional(),
+  usageLimit: z.coerce.number().int().min(1).nullable().optional(),
+  isActive: z.boolean().optional(),
+};
+
+export const idParamValidator = z.object({
+  params: z.object({ id: objectId }),
+});
+
+// Preview only: final order creation must recompute subtotal & discount on the server
+export const validateCouponValidator = z.object({
+  body: z.object({
+    code: couponShape.code,
+    subtotal: z.coerce
+      .number({ error: "Subtotal is required" })
+      .min(0, "Subtotal must be a non-negative number"),
   }),
-  body("code")
-    .optional()
-    .trim()
-    .isLength({ min: 2, max: 30 })
-    .withMessage("Code must be between 2 and 30 characters")
-    .toUpperCase(),
-  body("type")
-    .optional()
-    .isIn(["percentage", "fixed"])
-    .withMessage("Type must be either 'percentage' or 'fixed'"),
-  body("value")
-    .optional()
-    .isFloat({ min: 1 })
-    .withMessage("Discount value must be at least 1")
-    .toFloat()
-    .custom((value, { req }) => {
-      if (req.body.type === "percentage" && value > 100) {
-        throw new Error("Percentage discount cannot exceed 100");
+});
+
+export const createCouponValidator = z.object({
+  body: z.object(couponShape).superRefine((data, ctx) => {
+    if (data.type === "percentage" && data.value > 100) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["value"],
+        message: "Percentage discount cannot exceed 100",
+      });
+    }
+  }),
+});
+
+export const updateCouponValidator = z.object({
+  params: z.object({ id: objectId }),
+  body: z
+    .object(couponShape)
+    .partial()
+    .refine((data) => Object.keys(data).length > 0, "Nothing to update")
+    .superRefine((data, ctx) => {
+      const hasType = data.type !== undefined;
+      const hasValue = data.value !== undefined;
+      if (hasType !== hasValue) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["value"],
+          message:
+            "Both type and value must be provided together when updating discount rules",
+        });
       }
-      return true;
+      if (
+        data.type === "percentage" &&
+        data.value !== undefined &&
+        data.value > 100
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["value"],
+          message: "Percentage discount cannot exceed 100",
+        });
+      }
     }),
-  body("minOrderAmount")
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage("Minimum order amount must be 0 or more")
-    .toFloat(),
-  body("maxDiscount")
-    .optional({ nullable: true })
-    .isFloat({ min: 0 })
-    .withMessage("Max discount must be 0 or more")
-    .toFloat(),
-  body("category")
-    .optional({ nullable: true })
-    .isMongoId()
-    .withMessage("Invalid category ID"),
-  body("expiresAt")
-    .optional({ nullable: true })
-    .isISO8601()
-    .withMessage("Expiration date must be a valid date")
-    .toDate(),
-  body("usageLimit")
-    .optional({ nullable: true })
-    .isInt({ min: 1 })
-    .withMessage("Usage limit must be at least 1")
-    .toInt(),
-  body("isActive")
-    .optional()
-    .isBoolean()
-    .withMessage("isActive must be a boolean")
-    .toBoolean(),
-];
+});
