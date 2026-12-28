@@ -1,85 +1,106 @@
-import couponModel from "../models/couponModel.model.js";
+import couponModel from "../models/coupon.model.js";
+import AppError from "../utils/AppError.js";
+import catchAsync from "../utils/catchAsync.js";
 
-export const listcouponModels = async (_req, res, next) => {
-  try {
-    const coupons = await couponModel.find()
-      .populate("category", "name slug")
-      .sort({ createdAt: -1 });
-    res.json({ success: true, data: { coupons } });
-  } catch (err) {
-    next(err);
-  }
-};
+// GET /coupons  (admin)
+export const listCouponsController = catchAsync(async (_req, res) => {
+  const coupons = await couponModel
+    .find()
+    .sort({ createdAt: -1, _id: -1 })
+    .select("-__v")
+    .lean();
 
-export const createcouponModel = async (req, res, next) => {
-  try {
-    const payload = { ...req.body, code: String(req.body.code).trim().toUpperCase() };
-    const coupon = await couponModel.create(payload);
-    res.status(201).json({ success: true, data: { coupon } });
-  } catch (err) {
-    next(err);
-  }
-};
+  res.json({ success: true, data: { coupons } });
+});
 
-export const updatecouponModel = async (req, res, next) => {
-  try {
-    const updates = { ...req.body };
-    if (updates.code) updates.code = String(updates.code).trim().toUpperCase();
-    const coupon = await couponModel.findByIdAndUpdate(req.params.id, updates, {
-      new: true,
-      runValidators: true,
+// GET /coupons/:id  (admin)
+export const getCouponController = catchAsync(async (req, res) => {
+  const coupon = await couponModel
+    .findById(req.validated.params.id)
+    .select("-__v")
+    .lean();
+  if (!coupon) throw new AppError("Coupon not found", 404);
+
+  res.json({ success: true, data: { coupon } });
+});
+
+// POST /coupons  (admin)
+export const createCouponController = catchAsync(async (req, res) => {
+  const exists = await couponModel.exists({ code: req.body.code });
+  if (exists) throw new AppError("Coupon code already exists", 409);
+
+  const coupon = await couponModel.create(req.body);
+  res.status(201).json({ success: true, data: { coupon } });
+});
+
+// PATCH /coupons/:id  (admin)
+export const updateCouponController = catchAsync(async (req, res) => {
+  const coupon = await couponModel.findById(req.validated.params.id);
+  if (!coupon) throw new AppError("Coupon not found", 404);
+
+  if (req.body.code && req.body.code !== coupon.code) {
+    const taken = await couponModel.exists({
+      code: req.body.code,
+      _id: { $ne: coupon._id },
     });
-    if (!coupon) return res.status(404).json({ success: false, message: "coupon not found" });
-    res.json({ success: true, data: { coupon } });
-  } catch (err) {
-    next(err);
+    if (taken) throw new AppError("Coupon code already exists", 409);
   }
-};
 
-export const deletecouponModel = async (req, res, next) => {
-  try {
-    const coupon = await couponModel.findByIdAndDelete(req.params.id);
-    if (!coupon) return res.status(404).json({ success: false, message: "coupon not found" });
-    res.json({ success: true, message: "coupon deleted" });
-  } catch (err) {
-    next(err);
+  Object.assign(coupon, req.body);
+
+  if (coupon.type === "percentage" && coupon.value > 100) {
+    throw new AppError("Percentage discount cannot exceed 100", 400);
   }
-};
 
-export const validatecouponModel = async (req, res, next) => {
-  try {
-    const code = String(req.body.code || "").trim().toUpperCase();
-    const subtotal = Number(req.body.subtotal || 0);
-    const coupon = await couponModel.findOne({ code, isActive: true });
+  await coupon.save();
+  res.json({ success: true, data: { coupon } });
+});
 
-    if (!coupon) {
-      return res.status(404).json({ success: false, message: "Invalid coupon code" });
-    }
-    if (coupon.expiresAt && new Date(coupon.expiresAt) < new Date()) {
-      return res.status(400).json({ success: false, message: "coupon has expired" });
-    }
-    if (coupon.usageLimit !== null && coupon.usedCount >= coupon.usageLimit) {
-      return res.status(400).json({ success: false, message: "coupon usage limit reached" });
-    }
-    if (subtotal < coupon.minOrderAmount) {
-      return res.status(400).json({
-        success: false,
-        message: `Minimum order of ৳${coupon.minOrderAmount} required`,
-      });
-    }
+// DELETE /coupons/:id  (admin)
+export const deleteCouponController = catchAsync(async (req, res) => {
+  const coupon = await couponModel.findByIdAndDelete(req.validated.params.id);
+  if (!coupon) throw new AppError("Coupon not found", 404);
 
-    let discount =
-      coupon.type === "percentage"
-        ? Math.round((subtotal * coupon.value) / 100)
-        : coupon.value;
+  res.json({ success: true, message: "Coupon deleted" });
+});
 
-    if (coupon.maxDiscount !== null) {
-      discount = Math.min(discount, coupon.maxDiscount);
-    }
-    discount = Math.max(0, Math.min(discount, subtotal));
+// POST /coupons/validate  (public preview; recompute on order creation)
+export const validateCouponController = catchAsync(async (req, res) => {
+  const { code, subtotal } = req.body;
+  const coupon = await couponModel.findOne({ code }).lean();
 
-    res.json({ success: true, data: { code: coupon.code, discount } });
-  } catch (err) {
-    next(err);
+  if (!coupon || !coupon.isActive) {
+    throw new AppError("Invalid or inactive coupon", 400);
   }
-};
+  if (coupon.expiresAt && new Date(coupon.expiresAt) < new Date()) {
+    throw new AppError("Coupon has expired", 400);
+  }
+  if (coupon.usageLimit != null && coupon.usedCount >= coupon.usageLimit) {
+    throw new AppError("Coupon usage limit reached", 400);
+  }
+  if (subtotal < (coupon.minOrderAmount ?? 0)) {
+    throw new AppError(
+      `Minimum order amount is ${coupon.minOrderAmount}`,
+      400,
+    );
+  }
+
+  let discount =
+    coupon.type === "percentage"
+      ? (subtotal * coupon.value) / 100
+      : coupon.value;
+
+  if (coupon.maxDiscount != null) {
+    discount = Math.min(discount, coupon.maxDiscount);
+  }
+  discount = Math.min(Math.max(discount, 0), subtotal);
+
+  res.json({
+    success: true,
+    data: {
+      code: coupon.code,
+      discount,
+      finalTotal: subtotal - discount,
+    },
+  });
+});
