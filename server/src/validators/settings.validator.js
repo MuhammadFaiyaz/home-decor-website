@@ -18,18 +18,24 @@ const heroBannerSchema = z.object({
 
 const settingsBodySchema = z
   .object({
-    deliveryInsideDhaka: z.coerce
-      .number()
+    deliveryInsideDhaka: z
+      .number({ error: "Enter the charge" })
+      .int("Must be a whole number of paisa")
       .min(0, "Inside Dhaka delivery charge must be 0 or more")
+      .max(1_000_000)
       .optional(),
-    deliveryOutsideDhaka: z.coerce
-      .number()
+    deliveryOutsideDhaka: z
+      .number({ error: "Enter the charge" })
+      .int("Must be a whole number of paisa")
       .min(0, "Outside Dhaka delivery charge must be 0 or more")
-      .optional(),
-    freeDeliveryThreshold: z.coerce
-      .number()
+      .max(1_000_000)
+      .optional(), 
+    freeDeliveryThreshold: z
+      .number({ error: "Enter the charge" })
+      .int("Must be a whole number of paisa")
       .min(0, "Free delivery threshold must be 0 or more")
-      .optional(),
+      .max(1_000_000)
+      .optional(), 
     hotline: z
       .string()
       .trim()
