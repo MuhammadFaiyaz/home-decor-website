@@ -22,6 +22,7 @@ import ProductDeleteDialog from "../../components/admin/ProductDeleteDialog.jsx"
 import { useDebounce } from "../../hooks/useDebounce.js";
 import { resized } from "../../utils/imageUrl.js";
 import { formatPrice } from "../../utils/money.js";
+import ProductFlagsCell from "../../components/admin/ProductFlagsCell.jsx";
 
 const LIMIT = 10;
 
@@ -325,6 +326,7 @@ const AdminProducts = () => {
                   <div className="flex flex-wrap gap-1.5">
                     <StockBadge stock={p.stock} />
                     <StatusBadge isActive={p.isActive} />
+                    <ProductFlagsCell product={p} />
                   </div>
                   <Actions
                     product={p}
@@ -361,6 +363,10 @@ const AdminProducts = () => {
                   <th scope="col" className="px-4 py-3">
                     Status
                   </th>
+                  {/* Desktop table header */}
+                  <th scope="col" className="px-4 py-3">
+                    Flags
+                  </th>
                   <th scope="col" className="px-4 py-3">
                     <span className="sr-only">Actions</span>
                   </th>
@@ -393,6 +399,10 @@ const AdminProducts = () => {
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge isActive={p.isActive} />
+                    </td>
+                    {/* Desktop table row */}
+                    <td className="px-4 py-3">
+                      <ProductFlagsCell product={p} />
                     </td>
                     <td className="px-4 py-3">
                       <Actions
