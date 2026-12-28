@@ -80,14 +80,14 @@ export const validateCouponController = catchAsync(async (req, res) => {
   }
   if (subtotal < (coupon.minOrderAmount ?? 0)) {
     throw new AppError(
-      `Minimum order amount is ${coupon.minOrderAmount}`,
+      `Minimum order amount is ৳${(coupon.minOrderAmount / 100).toLocaleString("en-IN")}`,
       400,
     );
   }
 
   let discount =
     coupon.type === "percentage"
-      ? (subtotal * coupon.value) / 100
+      ? Math.round((subtotal * coupon.value) / 100)
       : coupon.value;
 
   if (coupon.maxDiscount != null) {
