@@ -12,8 +12,11 @@ import {
   ShoppingBag,
   Store,
   X,
+  Settings,
+  Ticket,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth.js";
+import { useAdminOrderStats } from "../../hooks/useAdminOrders.js";
 import { cn } from "../../utils/cn.js";
 import Brand from "../ui/Brand.jsx";
 
@@ -45,7 +48,20 @@ const NAV_SECTIONS = [
   },
   {
     label: "STORE",
-    items: [{ to: "/", label: "Back to shop", icon: Store, externalStyle: true }],
+    items: [
+      { to: "/", label: "Back to shop", icon: Store, externalStyle: true },
+    ],
+  },
+  {
+    label: "MARKETING",
+    items: [{ to: "/admin/coupons", label: "Coupons", icon: Ticket }],
+  },
+  {
+    label: "STORE",
+    items: [
+      { to: "/admin/settings", label: "Settings", icon: Settings },
+      { to: "/", label: "Back to shop", icon: Store, externalStyle: true },
+    ],
   },
 ];
 
@@ -55,6 +71,8 @@ const CRUMB_LABELS = {
   "/admin/products": "Products",
   "/admin/categories": "Categories",
   "/admin/inventory": "Inventory",
+  "/admin/coupons": "Coupons",
+  "/admin/settings": "Settings",
 };
 
 const SidebarContent = ({
@@ -152,7 +170,9 @@ const SidebarContent = ({
   </aside>
 );
 
-const AdminLayout = ({ pendingOrders = 0 }) => {
+const AdminLayout = () => {
+  const { data: stats } = useAdminOrderStats();
+  const pendingOrders = stats?.counts?.pending ?? 0;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -354,13 +374,11 @@ const AdminLayout = ({ pendingOrders = 0 }) => {
               <ExternalLink className="size-3.5 text-admin-soft" />
             </Link>
 
-            <Link
-              to="/"
-              aria-label="View shop"
+            <a href="/" target="_blank" rel="noopener noreferrer"
               className="grid size-[38px] place-items-center rounded-[10px] text-admin-ink transition-colors hover:bg-admin-bg lg:hidden"
             >
               <Store className="size-5 text-brand" />
-            </Link>
+            </a>
           </div>
         </header>
 

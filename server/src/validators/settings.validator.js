@@ -1,73 +1,53 @@
-import { body } from "express-validator";
+import { z } from "zod";
 
-const ALLOWED_FIELDS = [
-  "deliveryInsideDhaka",
-  "deliveryOutsideDhaka",
-  "freeDeliveryThreshold",
-  "hotline",
-  "announcementText",
-  "announcementActive",
-  "heroBanner",
-];
+const heroBannerSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .max(120, "Hero banner title must be 120 characters or fewer")
+    .optional(),
+  subtitle: z
+    .string()
+    .trim()
+    .max(240, "Hero banner subtitle must be 240 characters or fewer")
+    .optional(),
+  imageUrl: z.string().trim().optional(),
+  linkUrl: z.string().trim().optional(),
+  isActive: z.boolean().optional(),
+});
 
-export const updateSettingsValidator = [
-  body().custom((bodyData) => {
-    const hasField = ALLOWED_FIELDS.some((f) => bodyData?.[f] !== undefined);
-    if (!hasField) {
-      throw new Error("Provide at least one settings field to update");
-    }
-    return true;
-  }),
-  body("deliveryInsideDhaka")
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage("Inside Dhaka delivery charge must be 0 or more")
-    .toFloat(),
-  body("deliveryOutsideDhaka")
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage("Outside Dhaka delivery charge must be 0 or more")
-    .toFloat(),
-  body("freeDeliveryThreshold")
-    .optional()
-    .isFloat({ min: 0 })
-    .withMessage("Free delivery threshold must be 0 or more")
-    .toFloat(),
-  body("hotline")
-    .optional()
-    .trim()
-    .isLength({ max: 40 })
-    .withMessage("Hotline must be 40 characters or fewer"),
-  body("announcementText")
-    .optional()
-    .trim()
-    .isLength({ max: 200 })
-    .withMessage("Announcement text must be 200 characters or fewer"),
-  body("announcementActive")
-    .optional()
-    .isBoolean()
-    .withMessage("announcementActive must be a boolean")
-    .toBoolean(),
-  body("heroBanner")
-    .optional()
-    .isObject()
-    .withMessage("heroBanner must be an object"),
-  body("heroBanner.title")
-    .optional()
-    .trim()
-    .isLength({ max: 120 }),
-  body("heroBanner.subtitle")
-    .optional()
-    .trim()
-    .isLength({ max: 240 }),
-  body("heroBanner.imageUrl")
-    .optional()
-    .trim(),
-  body("heroBanner.linkUrl")
-    .optional()
-    .trim(),
-  body("heroBanner.isActive")
-    .optional()
-    .isBoolean()
-    .toBoolean(),
-];
+const settingsBodySchema = z
+  .object({
+    deliveryInsideDhaka: z.coerce
+      .number()
+      .min(0, "Inside Dhaka delivery charge must be 0 or more")
+      .optional(),
+    deliveryOutsideDhaka: z.coerce
+      .number()
+      .min(0, "Outside Dhaka delivery charge must be 0 or more")
+      .optional(),
+    freeDeliveryThreshold: z.coerce
+      .number()
+      .min(0, "Free delivery threshold must be 0 or more")
+      .optional(),
+    hotline: z
+      .string()
+      .trim()
+      .max(40, "Hotline must be 40 characters or fewer")
+      .optional(),
+    announcementText: z
+      .string()
+      .trim()
+      .max(200, "Announcement text must be 200 characters or fewer")
+      .optional(),
+    announcementActive: z.boolean().optional(),
+    heroBanner: heroBannerSchema.optional(),
+  })
+  .refine(
+    (data) => Object.values(data).some((v) => v !== undefined),
+    "Provide at least one settings field to update",
+  );
+
+export const updateSettingsValidator = z.object({
+  body: settingsBodySchema,
+});

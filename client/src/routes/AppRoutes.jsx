@@ -35,7 +35,6 @@ const router = createBrowserRouter([
         handle: { focused: true },
         lazy: page(() => import("../pages/ProductDetails.jsx")),
       },
-
       {
         path: "/cart",
         handle: { focused: true },
@@ -102,6 +101,14 @@ const router = createBrowserRouter([
           {
             path: "inventory",
             lazy: page(() => import("../pages/admin/AdminInventory.jsx")),
+          },
+          {
+            path: "coupons",
+            lazy: page(() => import("../pages/admin/AdminCoupons.jsx")),
+          },
+          {
+            path: "settings",
+            lazy: page(() => import("../pages/admin/AdminSettings.jsx")),
           },
         ],
       },
