@@ -61,7 +61,7 @@ const Home = () => {
           <ProductGrid
             products={products}
             loading={list.isPending}
-            skeleton={COUNT}
+            skeletons={COUNT}
           />
         )}
       </section>
