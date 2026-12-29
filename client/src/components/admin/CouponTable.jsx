@@ -1,4 +1,5 @@
 import { cn } from "../../utils/cn.js";
+import { formatPrice } from "../../utils/money.js";
 
 const CouponTable = ({ coupons, isLoading, onToggle, onDelete }) => (
   <div className="overflow-x-auto rounded-2xl border border-[#e6ebf3] bg-surface shadow-xs">
@@ -29,11 +30,15 @@ const CouponTable = ({ coupons, isLoading, onToggle, onDelete }) => (
         ) : (
           coupons.map((c) => (
             <tr key={c._id}>
-              <td className="px-4 py-3 font-semibold text-admin-ink">{c.code}</td>
-              <td className="px-4 py-3 tabular-nums">
-                {c.type === "percentage" ? `${c.value}%` : `৳${c.value}`}
+              <td className="px-4 py-3 font-semibold text-admin-ink">
+                {c.code}
               </td>
-              <td className="px-4 py-3 tabular-nums">৳{c.minOrderAmount || 0}</td>
+              <td className="px-4 py-3 tabular-nums">
+                {c.type === "percentage" ? `${c.value}%` : formatPrice(c.value)}
+              </td>
+              <td className="px-4 py-3 tabular-nums">
+                {formatPrice(c.minOrderAmount || 0)}
+              </td>
               <td className="px-4 py-3 tabular-nums">
                 {c.usedCount}
                 {c.usageLimit ? ` / ${c.usageLimit}` : ""}

@@ -3,9 +3,10 @@ import AnnouncementCard from "../../components/admin/AnnouncementCard.jsx";
 import DeliverySettingsCard from "../../components/admin/DeliverySettingsCard.jsx";
 import HeroBannerCard from "../../components/admin/HeroBannerCard.jsx";
 import { useSettings, useUpdateSettings } from "../../hooks/useSettings.js";
+import { paisaToTaka, takaToPaisa } from "../../utils/money.js";
 
 const initialState = {
-  deliveryInsideDhaka: 70,
+  deliveryInsideDhaka: 80,
   deliveryOutsideDhaka: 130,
   freeDeliveryThreshold: 0,
   hotline: "",
@@ -15,7 +16,7 @@ const initialState = {
     title: "",
     subtitle: "",
     imageUrl: "",
-    linkUrl: "/products",
+    linkUrl: "/shop",
     isActive: true,
   },
 };
@@ -30,12 +31,16 @@ const AdminSettings = () => {
       setForm({
         ...initialState,
         ...data,
+        deliveryInsideDhaka: paisaToTaka(data.deliveryInsideDhaka),
+        deliveryOutsideDhaka: paisaToTaka(data.deliveryOutsideDhaka),
+        freeDeliveryThreshold: paisaToTaka(data.freeDeliveryThreshold),
         heroBanner: { ...initialState.heroBanner, ...(data.heroBanner || {}) },
       });
     }
   }, [data]);
 
-  const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+  const setField = (key, value) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
   const setBannerField = (key, value) =>
     setForm((prev) => ({
       ...prev,
@@ -44,7 +49,12 @@ const AdminSettings = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    mutation.mutate(form);
+    mutation.mutate({
+      ...form,
+      deliveryInsideDhaka: takaToPaisa(form.deliveryInsideDhaka),
+      deliveryOutsideDhaka: takaToPaisa(form.deliveryOutsideDhaka),
+      freeDeliveryThreshold: takaToPaisa(form.freeDeliveryThreshold),
+    });
   };
 
   return (

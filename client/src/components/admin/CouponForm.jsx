@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import {takaToPaisa} from "../../utils/money.js"
 const emptyForm = {
   code: "",
   type: "percentage",
@@ -19,7 +19,11 @@ const CouponForm = ({ onSubmit, isPending }) => {
     onSubmit(
       {
         ...form,
-        maxDiscount: form.maxDiscount === "" ? null : Number(form.maxDiscount),
+        value:
+          form.type === "fixed" ? takaToPaisa(form.value) : Number(form.value),
+        minOrderAmount: takaToPaisa(form.minOrderAmount),
+        maxDiscount:
+          form.maxDiscount === "" ? null : takaToPaisa(form.maxDiscount),
         usageLimit: form.usageLimit === "" ? null : Number(form.usageLimit),
         expiresAt: form.expiresAt || null,
       },
@@ -36,7 +40,9 @@ const CouponForm = ({ onSubmit, isPending }) => {
         required
         placeholder="Code (e.g. PURON10)"
         value={form.code}
-        onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
+        onChange={(e) =>
+          setForm({ ...form, code: e.target.value.toUpperCase() })
+        }
         className="rounded-xl border border-admin-line px-3 py-2 text-sm"
       />
       <select
@@ -61,7 +67,9 @@ const CouponForm = ({ onSubmit, isPending }) => {
         min={0}
         placeholder="Min order (৳)"
         value={form.minOrderAmount}
-        onChange={(e) => setForm({ ...form, minOrderAmount: Number(e.target.value) })}
+        onChange={(e) =>
+          setForm({ ...form, minOrderAmount: Number(e.target.value) })
+        }
         className="rounded-xl border border-admin-line px-3 py-2 text-sm"
       />
       <input
