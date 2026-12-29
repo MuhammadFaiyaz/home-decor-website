@@ -13,7 +13,6 @@ import {
   Store,
   X,
   Settings,
-  Ticket,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useAdminOrderStats } from "../../hooks/useAdminOrders.js";
@@ -49,16 +48,6 @@ const NAV_SECTIONS = [
   {
     label: "STORE",
     items: [
-      { to: "/", label: "Back to shop", icon: Store, externalStyle: true },
-    ],
-  },
-  {
-    label: "MARKETING",
-    items: [{ to: "/admin/coupons", label: "Coupons", icon: Ticket }],
-  },
-  {
-    label: "STORE",
-    items: [
       { to: "/admin/settings", label: "Settings", icon: Settings },
       { to: "/", label: "Back to shop", icon: Store, externalStyle: true },
     ],
@@ -71,7 +60,6 @@ const CRUMB_LABELS = {
   "/admin/products": "Products",
   "/admin/categories": "Categories",
   "/admin/inventory": "Inventory",
-  "/admin/coupons": "Coupons",
   "/admin/settings": "Settings",
 };
 

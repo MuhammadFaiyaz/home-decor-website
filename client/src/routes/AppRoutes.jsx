@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import Home from "../pages/Home.jsx";
 import Login from "../pages/Login.jsx";
 import Signup from "../pages/Signup.jsx";
@@ -102,10 +102,7 @@ const router = createBrowserRouter([
             path: "inventory",
             lazy: page(() => import("../pages/admin/AdminInventory.jsx")),
           },
-          {
-            path: "coupons",
-            lazy: page(() => import("../pages/admin/AdminCoupons.jsx")),
-          },
+          
           {
             path: "settings",
             lazy: page(() => import("../pages/admin/AdminSettings.jsx")),
