@@ -66,13 +66,11 @@ export const DISTRICTS = [
   "Thakurgaon",
 ];
 
-export const COURIER_FEE = {
-  insideDhaka: 8000, // ৳80
-  outsideDhaka: 13000, // ৳130
+// Fees come from store settings, all amounts in paisa
+export const courierFeeFor = (district, subtotal, settings) => {
+  const threshold = settings.freeDeliveryThreshold;
+  if (threshold > 0 && subtotal >= threshold) return 0;
+  return district === "Dhaka"
+    ? settings.deliveryInsideDhaka
+    : settings.deliveryOutsideDhaka;
 };
-
-// Set a paisa amount to give free delivery above it. null = no free delivery.
-export const FREE_DELIVERY_OVER = null;
-
-export const courierFeeFor = (district) =>
-  district === "Dhaka" ? COURIER_FEE.insideDhaka : COURIER_FEE.outsideDhaka;
