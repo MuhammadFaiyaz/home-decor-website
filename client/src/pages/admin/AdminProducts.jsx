@@ -55,7 +55,7 @@ const Thumb = ({ product, className }) => {
 };
 
 const Price = ({ product }) => (
-  <div>
+  <div className="whitespace-nowrap">
     <span className="font-medium text-admin-ink">
       {formatPrice(product.price)}
     </span>
@@ -72,7 +72,7 @@ const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
     <Link
       to={`/admin/products/${product._id}/edit`}
       aria-label={`Edit ${product.name}`}
-      className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-brand hover:bg-brand-soft"
+      className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-brand hover:bg-brand-soft"
     >
       Edit
     </Link>
@@ -81,7 +81,7 @@ const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
         type="button"
         onClick={() => onDeactivate(product)}
         aria-label={`Deactivate ${product.name}`}
-        className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-danger hover:bg-danger-soft"
+        className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-danger hover:bg-danger-soft"
       >
         Deactivate
       </button>
@@ -92,7 +92,7 @@ const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
           disabled={busy}
           onClick={() => onActivate(product)}
           aria-label={`Activate ${product.name}`}
-          className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-success hover:bg-success-soft disabled:opacity-50"
+          className="inline-flex min-h-9 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-success hover:bg-success-soft disabled:opacity-50"
         >
           Activate
         </button>
@@ -100,7 +100,7 @@ const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
           type="button"
           onClick={() => onDelete(product)}
           aria-label={`Delete ${product.name} permanently`}
-          className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-danger hover:bg-danger-soft"
+          className="inline-flex min-h-9 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-danger hover:bg-danger-soft"
         >
           Delete
         </button>
@@ -365,7 +365,7 @@ const AdminProducts = () => {
                   </th>
                   {/* Desktop table header */}
                   <th scope="col" className="px-4 py-3">
-                    Flags
+                    Featured
                   </th>
                   <th scope="col" className="px-4 py-3">
                     <span className="sr-only">Actions</span>
@@ -388,7 +388,7 @@ const AdminProducts = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="hidden px-4 py-3 lg:table-cell">
+                    <td className="hidden whitespace-nowrap px-4 py-3 lg:table-cell">
                       {p.category?.name ?? "No category"}
                     </td>
                     <td className="px-4 py-3">
