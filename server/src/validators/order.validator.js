@@ -117,4 +117,5 @@ export const createOrderValidator = z.object({
       .max(64)
       .regex(/^[A-Za-z0-9-]+$/),
   }),
+  expectedCourierFee: z.number().int().min(0),
 });
