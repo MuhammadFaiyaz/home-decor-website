@@ -19,6 +19,7 @@ import {
   restoreOrderStock,
   takeStock,
 } from "../utils/stock.js";
+import { getSettings } from "../utils/settings.js";
 
 const PROBLEM = {
   unavailable: "is no longer available",
@@ -78,7 +79,13 @@ const formatWait = (ms) => {
  the courier fee are all decided here. */
 
 export const createOrderController = catchAsync(async (req, res) => {
-  const { customer, shippingAddress, items, idempotencyKey } = req.body;
+  const {
+    customer,
+    shippingAddress,
+    items,
+    idempotencyKey,
+    expectedCourierFee,
+  } = req.body;
 
   // The same checkout sent again (double click, retry): return the first order
   const existing = await orderModel.findOne({ idempotencyKey });
@@ -110,7 +117,20 @@ export const createOrderController = catchAsync(async (req, res) => {
     throw error;
   }
 
-  const courierFee = courierFeeFor(shippingAddress.district);
+  const courierFee = courierFeeFor(
+    shippingAddress.district,
+    subtotal,
+    await getSettings(),
+  );
+
+  // Never charge more (or less) than the shopper saw
+  if (courierFee !== expectedCourierFee) {
+    const message =
+      "Delivery charge has changed. Please check the new total and place the order again.";
+    const error = new AppError(message, 409);
+    error.errors = [{ field: "courierFee", message }];
+    throw error;
+  }
 
   // Take the stock first. The filter `stock >= qty` makes each decrease atomic,
   // so two shoppers can never buy the last unit together.
@@ -155,7 +175,7 @@ export const createOrderController = catchAsync(async (req, res) => {
     throw err;
   }
 
-    await logMovements(
+  await logMovements(
     reserved.map((line) => ({
       product: line.productId,
       productName: line.name,
