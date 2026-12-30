@@ -29,13 +29,13 @@ const settingsBodySchema = z
       .int("Must be a whole number of paisa")
       .min(0, "Outside Dhaka delivery charge must be 0 or more")
       .max(1_000_000)
-      .optional(), 
+      .optional(),
     freeDeliveryThreshold: z
       .number({ error: "Enter the charge" })
       .int("Must be a whole number of paisa")
       .min(0, "Free delivery threshold must be 0 or more")
-      .max(1_000_000)
-      .optional(), 
+      .max(100_000_000)
+      .optional(),
     hotline: z
       .string()
       .trim()
