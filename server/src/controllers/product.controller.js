@@ -7,6 +7,7 @@ import { deleteImages, removedIds } from "../utils/imagekit.js";
 import orderModel from "../models/order.model.js";
 import stockMovementModel from "../models/stockMovement.model.js";
 import { writeAudit } from "../utils/audit.js";
+import { getBestSellerIds, withBestSeller } from "../utils/bestSellers.js";
 
 const SORTS = {
   newest: { createdAt: -1, _id: -1 },
@@ -94,8 +95,15 @@ const listProducts = async (query, options) => {
 
 // GET /products  (public)
 export const listProductsController = catchAsync(async (req, res) => {
-  const { products, meta } = await listProducts(req.validated.query);
-  res.json({ success: true, data: { products }, meta });
+  const [{ products, meta }, ids] = await Promise.all([
+    listProducts(req.validated.query),
+    getBestSellerIds(),
+  ]);
+  res.json({
+    success: true,
+    data: { products: products.map((p) => withBestSeller(p, ids)) },
+    meta,
+  });
 });
 
 // GET /products/admin/list  (admin, includes inactive)
@@ -128,7 +136,11 @@ export const getProductController = catchAsync(async (req, res) => {
   if (!product || !product.category?.isActive)
     throw new AppError("Product not found", 404);
 
-  res.json({ success: true, data: { product } });
+  const ids = await getBestSellerIds();
+  res.json({
+    success: true,
+    data: { product: withBestSeller(product.toJSON(), ids) },
+  });
 });
 
 const assertCategoryUsable = async (categoryId) => {
@@ -195,8 +207,7 @@ const getDeleteBlockers = async (product) => {
   if (product.isActive) {
     blockers.push({
       code: "active",
-      message:
-        "This product is still active. Deactivate it first, so nobody can buy it while you delete it.",
+      message: `This product is in ${orderCount} ${orderCount === 1 ? "order" : "orders"}. Orders and reports refer to it, so it cannot be deleted. Keep it deactivated instead.`,
     });
   }
 
@@ -249,7 +260,7 @@ export const productDeleteCheckController = catchAsync(async (req, res) => {
 
 // DELETE /products/admin/:id?confirm=<product name>  (admin, permanent)
 export const permanentDeleteProductController = catchAsync(async (req, res) => {
-   const { id } = req.validated.params;
+  const { id } = req.validated.params;
   const { confirm } = req.validated.query;
 
   const product = await productModel.findById(id);
@@ -259,7 +270,8 @@ export const permanentDeleteProductController = catchAsync(async (req, res) => {
     throw new AppError("The name you typed does not match this product", 400);
   }
 
-  const { blockers, orderCount, historyCount } = await getDeleteBlockers(product);
+  const { blockers, orderCount, historyCount } =
+    await getDeleteBlockers(product);
   if (blockers.length) {
     const error = new AppError(blockers[0].message, 409);
     error.errors = blockers.map((b) => ({ field: b.code, message: b.message }));
@@ -273,10 +285,13 @@ export const permanentDeleteProductController = catchAsync(async (req, res) => {
     stock: 0,
   });
   if (!deleted) {
-    throw new AppError("This product just changed. Reload and check again.", 409);
+    throw new AppError(
+      "This product just changed. Reload and check again.",
+      409,
+    );
   }
 
-   await writeAudit({
+  await writeAudit({
     action: "product.deleted",
     targetType: "Product",
     targetId: deleted._id,
@@ -296,4 +311,4 @@ export const permanentDeleteProductController = catchAsync(async (req, res) => {
   void deleteImages(deleted.images.map((img) => img.publicId).filter(Boolean));
 
   res.json({ success: true, message: "Product deleted" });
-})
+});
