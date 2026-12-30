@@ -13,6 +13,7 @@ import { useProduct } from "../hooks/useProduct.js";
 import { cn } from "../utils/cn.js";
 import { getPricing } from "../utils/product.js";
 import { formatPrice } from "../utils/money.js";
+import BestSellerTag from "../components/shop/BestSellerTag.jsx";
 
 const pulse = "animate-pulse rounded bg-line/70 motion-reduce:animate-none";
 
@@ -50,7 +51,14 @@ const StockPill = ({ soldOut, lowStock, stock }) => {
       </span>
     );
   return (
-    <span className={cn(style, "border border-success bg-success-soft text-success")}>In stock</span>
+    <span
+      className={cn(
+        style,
+        "border border-success bg-success-soft text-success",
+      )}
+    >
+      In stock
+    </span>
   );
 };
 
@@ -174,6 +182,8 @@ const ProductView = ({ slug }) => {
               Save {formatPrice(saving)}
             </span>
           )}
+
+          {product.isBestSeller && <BestSellerTag className="self-start" />}
 
           <h1 className="font-serif text-3xl font-semibold leading-tight text-ink md:text-4xl">
             {product.name}

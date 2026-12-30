@@ -4,6 +4,7 @@ import { resized, srcSet } from "../../utils/imageUrl.js";
 import { formatPrice } from "../../utils/money.js";
 import { getPricing } from "../../utils/product.js";
 import AddToCartButton from "./AddToCartButton.jsx";
+import BestSellerTag from "./BestSellerTag.jsx";
 
 // Real image width: 2 columns on phones, 3 on tablets, 4 on laptops, page capped at 1280px
 const SIZES =
@@ -39,6 +40,10 @@ const ProductCard = ({ product, eager = false }) => {
           >
             No image
           </div>
+        )}
+
+        {product.isBestSeller && (
+          <BestSellerTag className="absolute left-1.5 top-1.5" />
         )}
 
         {/* Saving: top right corner of the image, like "-৳3,000" */}
