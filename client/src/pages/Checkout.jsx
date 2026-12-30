@@ -15,6 +15,7 @@ import { useCreateOrder } from "../hooks/useCreateOrder.js";
 import { resized } from "../utils/imageUrl.js";
 import { formatPrice } from "../utils/money.js";
 import { checkoutSchema } from "../utils/validators.js";
+import { useSettings } from "../hooks/useSettings.js";
 
 const row = "flex items-center justify-between gap-3 text-ink";
 
@@ -24,6 +25,8 @@ const Checkout = () => {
   const { items, count, total: subtotal, clear } = useCart();
   const { mutateAsync, isPending } = useCreateOrder();
   const [formError, setFormError] = useState("");
+  const settingsQuery = useSettings();
+  const [oldFee, setOldFee] = useState(null); // { district, fee }
 
   // One key per checkout: a double click or a retry sends the same key,
   // so the server returns the first order instead of creating a second one
@@ -49,7 +52,7 @@ const Checkout = () => {
   }, [user, form]);
 
   const district = form.watch("shippingAddress.district");
-  const courierFee = estimateCourierFee(district);
+  const courierFee = estimateCourierFee(district, subtotal, settingsQuery.data);
 
   if (items.length === 0 && !placedRef.current) {
     return <Navigate to="/cart" replace />;
@@ -73,6 +76,7 @@ const Checkout = () => {
           note: values.shippingAddress.note || undefined,
         },
         items: items.map(({ productId, qty }) => ({ productId, qty })),
+        expectedCourierFee: courierFee,
         idempotencyKey: keyRef.current,
       });
 
@@ -85,6 +89,21 @@ const Checkout = () => {
     } catch (error) {
       const { message, errors } = parseAxiosError(error);
 
+      if (errors.some((e) => e.field === "courierFee")) {
+        const { district: chosen } = values.shippingAddress;
+        const { data } = await settingsQuery.refetch();
+
+        // Same fee after refetch: a product price changed, the cart will sync it
+        if (estimateCourierFee(chosen, subtotal, data) === courierFee) {
+          toast.error("Some prices have changed");
+          navigate("/cart");
+          return;
+        }
+        setOldFee({ district: chosen, fee: courierFee });
+        setFormError(message);
+        toast.error(message);
+        return;
+      }
       // Stock or price changed: the cart page re-checks and explains each item
       if (error.response?.status === 409) {
         toast.error("Some items in your cart have changed");
@@ -118,6 +137,14 @@ const Checkout = () => {
         <div role="alert">
           <Alert variant="error">{formError}</Alert>
         </div>
+      )}
+
+      {settingsQuery.isError && !settingsQuery.data && (
+        <Alert variant="error" title="Could not load delivery charges">
+          <Button variant="ghost" onClick={() => settingsQuery.refetch()}>
+            Try again
+          </Button>
+        </Alert>
       )}
 
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_24rem] lg:gap-6">
@@ -186,10 +213,18 @@ const Checkout = () => {
             <p className={row}>
               <span>Courier charge</span>
               {courierFee === null ? (
-                <span className="text-sm text-ink-soft">Select district</span>
+                <span className="text-sm text-ink-soft">
+                  {district ? "Loading…" : "Select district"}
+                </span>
               ) : (
                 <span className="font-price font-medium">
-                  {formatPrice(courierFee)}
+                  {oldFee?.district === district &&
+                    oldFee.fee !== courierFee && (
+                      <s className="mr-2 text-ink-soft">
+                        {formatPrice(oldFee.fee)}
+                      </s>
+                    )}
+                  {courierFee === 0 ? "Free" : formatPrice(courierFee)}
                 </span>
               )}
             </p>
@@ -209,7 +244,7 @@ const Checkout = () => {
             form="checkout-form"
             fullWidth
             loading={isPending}
-            disabled={authLoading}
+            disabled={authLoading || !settingsQuery.data}
             className="rounded-none"
           >
             Place order
