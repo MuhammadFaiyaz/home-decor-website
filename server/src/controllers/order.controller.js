@@ -1,5 +1,4 @@
 import orderModel from "../models/order.model.js";
-import productModel from "../models/product.model.js";
 import AppError from "../utils/AppError.js";
 import catchAsync from "../utils/catchAsync.js";
 import { generateOrderNumber } from "../utils/orderNumber.js";
@@ -14,8 +13,12 @@ import {
 } from "../config/orderRules.js";
 import { ORDER_STATUSES } from "../models/order.model.js";
 import { dhakaDayStart, dhakaNextDayStart } from "../utils/dates.js";
-import { restoreOrderStock } from "../utils/stock.js";
-import { success } from "zod";
+import {
+  giveStock,
+  logMovements,
+  restoreOrderStock,
+  takeStock,
+} from "../utils/stock.js";
 
 const PROBLEM = {
   unavailable: "is no longer available",
@@ -25,14 +28,7 @@ const PROBLEM = {
 
 // Give stock back (used when something fails halfway)
 const release = (reserved) =>
-  Promise.all(
-    reserved.map((line) =>
-      productModel.updateOne(
-        { _id: line.productId },
-        { $inc: { stock: line.qty } },
-      ),
-    ),
-  );
+  Promise.all(reserved.map((line) => giveStock(line.productId, line.qty)));
 
 // An order number is random, so on the rare duplicate we just try a new one
 const createWithRetry = async (data) => {
@@ -97,7 +93,7 @@ export const createOrderController = catchAsync(async (req, res) => {
 
   if (wait > 0) {
     throw new AppError(
-      `You can place one order every ${ORDER_COOLDOWN_HOURS} hours. You can order again in ${formatWait(wait)} later. To change your existing order, please call us.`,
+      `You can place one order every ${ORDER_COOLDOWN_HOURS} hours. You can order again in ${formatWait(wait)}. To change your existing order, please call us.`,
       429,
     );
   }
@@ -122,13 +118,12 @@ export const createOrderController = catchAsync(async (req, res) => {
   let order;
   try {
     for (const line of lines) {
-      const updated = await productModel.findOneAndUpdate(
-        { _id: line.productId, isActive: true, stock: { $gte: line.qty } },
-        { $inc: { stock: -line.qty } },
-      );
+      const updated = await takeStock(line.productId, line.qty, {
+        activeOnly: true,
+      });
       if (!updated)
         throw new AppError(`${line.name} just went out of stock`, 409);
-      reserved.push(line);
+      reserved.push({ ...line, after: updated.stock });
     }
 
     order = await createWithRetry({
@@ -159,6 +154,20 @@ export const createOrderController = catchAsync(async (req, res) => {
     }
     throw err;
   }
+
+    await logMovements(
+    reserved.map((line) => ({
+      product: line.productId,
+      productName: line.name,
+      change: -line.qty,
+      before: line.after + line.qty,
+      after: line.after,
+      reason: "order_placed",
+      order: order._id,
+      orderNumber: order.orderNumber,
+      by: req.user?._id ?? null,
+    })),
+  );
 
   res.status(201).json({ success: true, data: { order } });
 });
@@ -350,7 +359,7 @@ export const addOrderNoteController = catchAsync(async (req, res) => {
 
 // DELETE /orders/admin/:id?confirm=PUR-...  (admin, permanent)
 export const removeOrderController = catchAsync(async (req, res) => {
-   const { id } = req.validated.params;
+  const { id } = req.validated.params;
   const { confirm } = req.validated.query;
 
   const order = await orderModel.findOneAndDelete({
@@ -368,7 +377,7 @@ export const removeOrderController = catchAsync(async (req, res) => {
     throw new AppError("A delivered order cannot be removed", 409);
   }
 
-   // A cancelled order already gave its stock back. An active one must not lose it.
+  // A cancelled order already gave its stock back. An active one must not lose it.
   if (CANCELLABLE.includes(order.status)) {
     await restoreOrderStock(order, {
       reason: "order_removed",
@@ -377,4 +386,4 @@ export const removeOrderController = catchAsync(async (req, res) => {
   }
 
   res.json({ success: true, message: "Order removed" });
-})
+});
