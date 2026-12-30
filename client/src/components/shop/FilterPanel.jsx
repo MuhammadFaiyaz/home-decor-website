@@ -91,7 +91,7 @@ const FilterPanel = ({
             return (
               <li key={c._id}>
                 <Link
-                  to={`${c.slug ? `/category/${c.slug}` : "/shop"} ${carryQuery}`}
+                  to={`${c.slug ? `/category/${c.slug}` : "/shop"}${carryQuery}`}
                   aria-current={current ? "page" : undefined}
                   className={cn(
                     "block rounded-lg px-3 py-2.5 text-sm transition hover:bg-muted",
@@ -132,7 +132,8 @@ const FilterPanel = ({
           checked={values.inStock}
           onChange={(e) => update({ inStock: e.target.checked })}
           className="size-5 accent-brand"
-        /> In stock
+        />{" "}
+        In stock
       </label>
       <label className={checkRow}>
         <input

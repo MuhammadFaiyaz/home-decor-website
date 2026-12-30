@@ -76,7 +76,7 @@ const ProductListing = ({ categorySlug }) => {
   // The page no longer exists (for example the last product was hidden): go to the last one
   useEffect(() => {
     if (!list.data || list.isPlaceholderData) return;
-    if (values.page > totalPages) {
+    if (values.page >  Math.max(totalPages, 1)) {
       update({ page: totalPages||1 }, { resetPage: false, replace: true });
     }
   }, [list.data, list.isPlaceholderData, values.page, totalPages, update]);
