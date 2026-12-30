@@ -1,20 +1,10 @@
 import settingsModel from "../models/settings.model.js";
 import catchAsync from "../utils/catchAsync.js";
+import { getSettings } from "../utils/settings.js";
 
 // GET /settings  (public)
 export const settingsSummaryController = catchAsync(async (_req, res) => {
-  let settings = await settingsModel
-    .findOne({ key: "default" })
-    .select("-__v")
-    .lean();
-
-  if (!settings) {
-    const created = await settingsModel.create({ key: "default" });
-    settings = created.toObject();
-    delete settings.__v;
-  }
-
-  res.json({ success: true, data: { settings } });
+  res.json({ success: true, data: { settings: await getSettings() } });
 });
 
 // PATCH /settings  (admin)
