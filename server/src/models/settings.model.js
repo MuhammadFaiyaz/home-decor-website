@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 const bannerSchema = new mongoose.Schema(
   {
     title: { type: String, default: "" },
+    imagePublicId: { type: String, default: "" },
     subtitle: { type: String, default: "" },
     imageUrl: { type: String, default: "" },
     linkUrl: { type: String, default: "/shop" },
@@ -20,7 +21,11 @@ const settingsSchema = new mongoose.Schema(
     hotline: { type: String, default: "" },
     announcementText: { type: String, default: "" },
     announcementActive: { type: Boolean, default: false },
-    heroBanner: { type: bannerSchema, default: () => ({}) },
+    heroBanner: {
+      type: [bannerSchema],
+      default: [],
+      validate: [(v) => v.length <= 5, "At most 5 banners"],
+    },
   },
   { timestamps: true },
 );
