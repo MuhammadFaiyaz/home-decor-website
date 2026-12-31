@@ -59,7 +59,7 @@ const reducer = (items, action) => {
           position === index
             ? {
                 ...existing,
-                qty: Math.min(existing.qty + 1, item.stock),
+                qty: Math.min(existing.qty + qty, item.stock),
                 stock: item.stock,
                 price: item.price,
               }
