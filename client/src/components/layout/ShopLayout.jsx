@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, ScrollRestoration, useMatches } from "react-router";
-import { SITE } from "../../config/site.js";
 import { cn } from "../../utils/cn.js";
 import VerifyEmailBanner from "../auth/VerifyEmailBanner.jsx";
 import BottomNav from "../shop/BottomNav.jsx";
@@ -10,12 +9,16 @@ import MobileMenu from "../shop/MobileMenu.jsx";
 import MobileSearch from "../shop/MobileSearch.jsx";
 import ShopFooter from "../shop/ShopFooter.jsx";
 import ShopHeader from "../shop/ShopHeader.jsx";
+import { useSettings } from "../../hooks/useSettings.js";
 
 const ShopLayout = () => {
   // Product, cart and checkout pages have their own action bar:
   // no category bar and no bottom nav on small screens
   const focused = useMatches().some((m) => m.handle?.focused);
-
+  const { data: settings } = useSettings();
+  const announcement = settings?.announcementActive
+    ? settings.announcementText
+    : "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const openerRef = useRef(null);
@@ -58,9 +61,11 @@ const ShopLayout = () => {
         Skip to content
       </a>
 
-      <div className="hidden bg-brand-navy px-4 py-1.5 text-center text-xs text-white lg:block lg:py-2 lg:text-sm">
-        {SITE.announcement}
-      </div>
+      {announcement && (
+        <div className="hidden bg-brand-navy px-4 py-1.5 text-center text-xs text-white lg:block lg:py-2 lg:text-sm">
+          {announcement}
+        </div>
+      )}
 
       <ShopHeader onMenu={openMenu} menuOpen={menuOpen} />
       <CategoryNav className="hidden lg:block" />
