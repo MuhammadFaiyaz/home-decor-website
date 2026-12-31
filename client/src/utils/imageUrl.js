@@ -11,7 +11,7 @@ export const resized = (url, width) => {
 
 // A few fixed widths only, so each copy is cached and reused
 export const srcSet = (url, widths = [320, 480, 640]) => {
-  isImageKit(url)
+  return isImageKit(url)
     ? widths.map((w) => `${resized(url, w)} ${w}w `).join(", ")
     : undefined;
 };
