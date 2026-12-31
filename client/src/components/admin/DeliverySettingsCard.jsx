@@ -5,10 +5,9 @@ const DeliverySettingsCard = ({ form, onChange }) => (
       <input
         type="number"
         min={0}
+        required
         value={form.deliveryInsideDhaka}
-        onChange={(e) =>
-          onChange("deliveryInsideDhaka", Number(e.target.value))
-        }
+        onChange={(e) => onChange("deliveryInsideDhaka", e.target.value)}
         className="w-full rounded-xl border border-admin-line px-3 py-2"
       />
     </label>
@@ -17,10 +16,9 @@ const DeliverySettingsCard = ({ form, onChange }) => (
       <input
         type="number"
         min={0}
+        required
         value={form.deliveryOutsideDhaka}
-        onChange={(e) =>
-          onChange("deliveryOutsideDhaka", Number(e.target.value))
-        }
+        onChange={(e) => onChange("deliveryOutsideDhaka", e.target.value)}
         className="w-full rounded-xl border border-admin-line px-3 py-2"
       />
     </label>
@@ -31,10 +29,9 @@ const DeliverySettingsCard = ({ form, onChange }) => (
       <input
         type="number"
         min={0}
+        required
         value={form.freeDeliveryThreshold}
-        onChange={(e) =>
-          onChange("freeDeliveryThreshold", Number(e.target.value))
-        }
+        onChange={(e) => onChange("freeDeliveryThreshold", e.target.value)}
         className="w-full rounded-xl border border-admin-line px-3 py-2"
       />
       <p className="text-xs text-admin-soft">0 means no free delivery</p>
