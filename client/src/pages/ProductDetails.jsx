@@ -13,6 +13,7 @@ import { useProduct } from "../hooks/useProduct.js";
 import { cn } from "../utils/cn.js";
 import { getPricing } from "../utils/product.js";
 import { formatPrice } from "../utils/money.js";
+import { useSettings } from "../hooks/useSettings.js";
 import BestSellerTag from "../components/shop/BestSellerTag.jsx";
 
 const pulse = "animate-pulse rounded bg-line/70 motion-reduce:animate-none";
@@ -82,6 +83,7 @@ const ProductView = ({ slug }) => {
     refetch,
   } = useProduct(slug);
   const { items, add } = useCart();
+  const { data: settings } = useSettings();
   const navigate = useNavigate();
   const [qty, setQty] = useState(1);
 
@@ -254,7 +256,14 @@ const ProductView = ({ slug }) => {
             <h2 className="font-sans text-base font-bold text-ink">
               {DELIVERY.title}
             </h2>
-            <p className="mt-1 text-ink-soft">{DELIVERY.text}</p>
+            <p className="mt-1 text-ink-soft">
+              {" "}
+              Cash on delivery
+              {settings &&
+                ` · Courier charge ${formatPrice(settings.deliveryInsideDhaka)} in Dhaka, ${formatPrice(settings.deliveryOutsideDhaka)} elsewhere`}
+              {settings?.freeDeliveryThreshold > 0 &&
+                ` · Free delivery from ${formatPrice(settings.freeDeliveryThreshold)}`}
+            </p>
           </section>
         </div>
       </div>
