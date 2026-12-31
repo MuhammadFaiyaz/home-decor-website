@@ -112,6 +112,7 @@ export const createOrderValidator = z.object({
     }),
     items: cartItemsSchema,
     expectedCourierFee: z.number().int().min(0),
+    expectedSubtotal: z.number().int().min(0),
     idempotencyKey: z
       .string({ error: "Missing request key" })
       .min(16)

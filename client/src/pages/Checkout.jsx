@@ -77,6 +77,7 @@ const Checkout = () => {
         },
         items: items.map(({ productId, qty }) => ({ productId, qty })),
         expectedCourierFee: courierFee,
+        expectedSubtotal: subtotal,
         idempotencyKey: keyRef.current,
       });
 
