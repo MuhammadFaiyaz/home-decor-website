@@ -21,7 +21,7 @@ const settingsSchema = new mongoose.Schema(
     hotline: { type: String, default: "" },
     announcementText: { type: String, default: "" },
     announcementActive: { type: Boolean, default: false },
-    heroBanner: {
+    heroBanners: {
       type: [bannerSchema],
       default: [],
       validate: [(v) => v.length <= 5, "At most 5 banners"],

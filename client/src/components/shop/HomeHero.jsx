@@ -93,10 +93,20 @@ const Slider = ({ banners }) => {
 
       {count > 1 && (
         <>
-          <button type="button" onClick={() => go(-1)} aria-label="Previous banner" className={cn(arrow, "left-2")}>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous banner"
+            className={cn(arrow, "left-2")}
+          >
             ‹
           </button>
-          <button type="button" onClick={() => go(1)} aria-label="Next banner" className={cn(arrow, "right-2")}>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next banner"
+            className={cn(arrow, "right-2")}
+          >
             ›
           </button>
           <div className="absolute inset-x-0 bottom-2 flex justify-center">
@@ -109,7 +119,12 @@ const Slider = ({ banners }) => {
                 aria-current={i === current}
                 className="grid size-6 place-items-center"
               >
-                <span className={cn("size-2 rounded-full", i === current ? "bg-white" : "bg-white/50")} />
+                <span
+                  className={cn(
+                    "size-2 rounded-full",
+                    i === current ? "bg-white" : "bg-white/50",
+                  )}
+                />
               </button>
             ))}
           </div>
@@ -126,7 +141,10 @@ const HomeHero = () => {
   );
 
   return (
-    <section aria-label="Featured" className="grid gap-4 lg:grid-cols-3 lg:gap-5">
+    <section
+      aria-label="Featured"
+      className="grid gap-4 lg:grid-cols-3 lg:gap-5"
+    >
       <div className={HOME_PROMO.enabled ? "lg:col-span-2" : "lg:col-span-3"}>
         {isPending ? (
           <div className="h-full min-h-64 animate-pulse rounded-3xl bg-line/70 md:min-h-80" />
@@ -138,24 +156,24 @@ const HomeHero = () => {
       </div>
 
       {HOME_PROMO.enabled && (
-      <section
-        aria-label="Offer"
-        className="flex flex-col justify-center gap-3 rounded-3xl bg-brand-soft p-6 md:p-8"
-      >
-        <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold text-ink">
-          {HOME_PROMO.tag}
-        </span>
-        <h2 className="font-serif text-2xl leading-snug text-brand-navy md:text-3xl">
-          {HOME_PROMO.title}
-        </h2>
-        <Link
-          to={HOME_PROMO.to}
-          className="self-start py-2 font-semibold text-brand underline-offset-4 hover:underline"
+        <section
+          aria-label="Offer"
+          className="hidden flex-col justify-center gap-3 rounded-3xl bg-brand-soft p-6 md:p-8 lg:flex"
         >
-          {HOME_PROMO.linkLabel}
-        </Link>
-      </section>
-    )}
+          <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold text-ink">
+            {HOME_PROMO.tag}
+          </span>
+          <h2 className="font-serif text-2xl leading-snug text-brand-navy md:text-3xl">
+            {HOME_PROMO.title}
+          </h2>
+          <Link
+            to={HOME_PROMO.to}
+            className="self-start py-2 font-semibold text-brand underline-offset-4 hover:underline"
+          >
+            {HOME_PROMO.linkLabel}
+          </Link>
+        </section>
+      )}
     </section>
   );
 };
