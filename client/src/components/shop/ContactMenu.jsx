@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTACT } from "../../config/site.js";
 import { cn } from "../../utils/cn.js";
+import { useSettings } from "../../hooks/useSettings.js";
 
 const Svg = ({ className = "size-[18px]", children }) => (
   <svg
