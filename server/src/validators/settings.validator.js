@@ -1,19 +1,24 @@
 import { z } from "zod";
 
 const heroBannerSchema = z.object({
-  title: z
+  title: z.string().trim().max(120).default(""),
+  subtitle: z.string().trim().max(240).default(""),
+  imageUrl: z
     .string()
     .trim()
-    .max(120, "Hero banner title must be 120 characters or fewer")
-    .optional(),
-  subtitle: z
+    .max(500)
+    .refine((v) => !v || v.startsWith("https://"), "Image must start with https://")
+    .default(""),
+  imagePublicId: z.string().trim().max(200).default(""),
+  linkUrl: z
     .string()
     .trim()
-    .max(240, "Hero banner subtitle must be 240 characters or fewer")
-    .optional(),
-  imageUrl: z.string().trim().optional(),
-  linkUrl: z.string().trim().optional(),
-  isActive: z.boolean().optional(),
+    .max(200)
+    .transform((v) => v || "/shop")
+    // Own pages only: blocks "//other.com" and "javascript:"
+    .refine((v) => /^\/(?![/\\])[^\s\\]*$/.test(v), "Link must start with /")
+    .default("/shop"),
+  isActive: z.boolean().default(true),
 });
 
 const settingsBodySchema = z
@@ -39,7 +44,11 @@ const settingsBodySchema = z
     hotline: z
       .string()
       .trim()
-      .max(40, "Hotline must be 40 characters or fewer")
+      .transform((v) => v.replace(/[\s-]/g, "").replace(/^(\+88|88)(?=01)/, ""))
+      .refine(
+        (v) => !v || /^01[3-9]\d{8}$/.test(v),
+        "Enter a valid Bangladeshi mobile number",
+      )
       .optional(),
     announcementText: z
       .string()
@@ -47,7 +56,7 @@ const settingsBodySchema = z
       .max(200, "Announcement text must be 200 characters or fewer")
       .optional(),
     announcementActive: z.boolean().optional(),
-    heroBanner: heroBannerSchema.optional(),
+    heroBanners: z.array(heroBannerSchema).max(5, "At most 5 banners").optional(),
   })
   .refine(
     (data) => Object.values(data).some((v) => v !== undefined),
