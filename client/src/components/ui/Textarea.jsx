@@ -30,11 +30,9 @@ const Textarea = ({
         aria-invalid={Boolean(error)}
         aria-describedby={error || hint ? `${id}-msg` : undefined}
         className={cn(
-          "w-full resize-y rounded-xl border bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-soft",
-          "focus:outline-none focus:ring-2",
-          error
-            ? "border-danger focus:border-danger focus:ring-danger/20"
-            : "border-line focus:border-brand focus:ring-brand/20",
+          "w-full resize-y rounded-md border border-line bg-muted px-4 py-3 text-sm text-ink placeholder:text-ink-soft",
+          "outline-none transition-colors focus:border-brand focus:ring-0 focus:shadow-none",
+          error && "border-danger focus:border-danger"
         )}
       />
 

@@ -4,82 +4,66 @@ import Select from "../ui/Select.jsx";
 import Textarea from "../ui/Textarea.jsx";
 
 const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
-  const { register, formState } = form;
-  const errors = formState.errors;
+  const {
+    register,
+    formState: { errors },
+  } = form;
 
   return (
     <form
       id={id}
       onSubmit={onSubmit}
       noValidate
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 md:p-5"
+      className="flex flex-col gap-2 rounded-2xl border border-line/80 border-l-3 border-l-brand bg-muted/60 p-5 shadow-sm md:p-6"
     >
-      <h2 className="font-sans text-lg font-bold text-ink">
-        Delivery details
+      <h2 className="relative border-b border-brand/50 pb-3 pl-4 text-lg font-semibold text-ink">
+        <span className="absolute bottom-3 left-0 top-0 w-1 rounded-full bg-brand" />
+        ডেলিভারি ঠিকানা
       </h2>
 
-      <Input
-        label="Full name"
-        autoComplete="name"
-        error={errors.customer?.name?.message}
-        {...register("customer.name")}
-      />
-
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         <Input
-          label="Mobile number"
+          placeholder="আপনার নাম"
+          autoComplete="name"
+          error={errors.customer?.name?.message}
+          {...register("customer.name")}
+        />
+
+        <Input
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="01XXXXXXXXX"
-          hint="The courier will call this number"
+          placeholder="আপনার মোবাইল নম্বর"
           error={errors.customer?.phone?.message}
           {...register("customer.phone")}
         />
-        <Input
-          label="Email (optional)"
-          type="email"
-          autoComplete="email"
-          error={errors.customer?.email?.message}
-          {...register("customer.email")}
-        />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Select
-          label="District"
-          placeholder="Select district"
-          error={errors.shippingAddress?.district?.message}
-          {...register("shippingAddress.district")}
-        >
-          {DISTRICTS.map((district) => (
-            <option key={district} value={district}>
-              {district}
-            </option>
-          ))}
-        </Select>
-        <Input
-          label="Area / Thana"
-          autoComplete="address-level2"
-          placeholder="e.g. Mirpur"
-          error={errors.shippingAddress?.area?.message}
-          {...register("shippingAddress.area")}
-        />
-      </div>
-
-      <Textarea
-        label="Full address"
-        autoComplete="street-address"
-        placeholder="House, road, block, landmark"
-        error={errors.shippingAddress?.address?.message}
-        {...register("shippingAddress.address")}
+      <Input
+        type="email"
+        autoComplete="email"
+        placeholder="ইমেইল ঠিকানা (ঐচ্ছিক)"
+        error={errors.customer?.email?.message}
+        {...register("customer.email")}
       />
 
-      <Textarea
-        label="Note for the courier (optional)"
-        rows={2}
-        error={errors.shippingAddress?.note?.message}
-        {...register("shippingAddress.note")}
+      <Select
+        placeholder="জেলা নির্বাচন করুন"
+        error={errors.shippingAddress?.district?.message}
+        {...register("shippingAddress.district")}
+      >
+        {DISTRICTS.map((district) => (
+          <option key={district} value={district}>
+            {district}
+          </option>
+        ))}
+      </Select>
+
+      <Input
+        autoComplete="street-address"
+        placeholder="থানা, বাড়ি/ফ্ল্যাট নম্বর, রোড/এলাকা"
+        error={errors.shippingAddress?.address?.message}
+        {...register("shippingAddress.address")}
       />
     </form>
   );

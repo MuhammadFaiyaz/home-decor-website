@@ -1,4 +1,3 @@
-
 import { useId } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../../utils/cn.js";
@@ -18,12 +17,9 @@ const Select = ({
   const id = idProp ?? generatedId;
 
   return (
-    <div className={cn("flex min-w-0 flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
-        <label
-          htmlFor={id}
-          className="text-sm font-semibold tracking-wide text-ink"
-        >
+        <label htmlFor={id} className="text-sm font-medium text-ink">
           {label}
         </label>
       )}
@@ -36,14 +32,10 @@ const Select = ({
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
           className={cn(
-            "h-[50px] w-full appearance-none rounded-md border bg-muted/30 px-4 pr-11 text-sm text-ink",
-            "transition-all duration-200",
-            "hover:border-ink-soft/50",
-            "focus:bg-surface focus:outline-none focus:ring-4",
-            "disabled:cursor-not-allowed disabled:opacity-60",
-            error
-              ? "border-danger focus:border-danger focus:ring-danger/10"
-              : "border-line focus:border-brand focus:ring-brand/10",
+            "h-11 w-full appearance-none rounded-md border border-line bg-muted pl-4 pr-10 text-sm text-ink",
+            "cursor-pointer outline-none transition-colors focus:border-brand focus:ring-0 focus:shadow-none",
+            !props.value && "text-ink-soft",
+            error && "border-danger focus:border-danger"
           )}
         >
           {placeholder && (
@@ -55,18 +47,16 @@ const Select = ({
         </select>
 
         <ChevronDown
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 size-[18px] -translate-y-1/2 text-ink-soft"
+          size={18}
+          strokeWidth={1.8}
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft"
         />
       </div>
 
       {(error || hint) && (
         <p
           id={`${id}-msg`}
-          className={cn(
-            "text-xs leading-relaxed",
-            error ? "text-danger" : "text-ink-soft",
-          )}
+          className={cn("text-xs", error ? "text-danger" : "text-ink-soft")}
         >
           {error || hint}
         </p>

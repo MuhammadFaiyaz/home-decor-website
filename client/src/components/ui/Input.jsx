@@ -1,7 +1,22 @@
-
 import { useId, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
 import { cn } from "../../utils/cn.js";
+
+const EyeIcon = ({ off }) => (
+  <svg
+    className="size-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    {off && <path d="M3 3l18 18" />}
+  </svg>
+);
 
 const Input = ({
   id: idProp,
@@ -15,18 +30,15 @@ const Input = ({
 }) => {
   const generatedId = useId();
   const id = idProp ?? generatedId;
-  const [visible, setVisible] = useState(false);
 
+  const [visible, setVisible] = useState(false);
   const isPassword = type === "password";
   const inputType = isPassword && visible ? "text" : type;
 
   return (
-    <div className={cn("flex min-w-0 flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
-        <label
-          htmlFor={id}
-          className="text-sm font-semibold tracking-wide text-ink"
-        >
+        <label htmlFor={id} className="text-sm font-medium text-ink">
           {label}
         </label>
       )}
@@ -40,31 +52,21 @@ const Input = ({
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
           className={cn(
-            "h-[50px] w-full rounded-md border bg-muted/30 px-4 text-sm text-ink",
-            "placeholder:text-ink-faint",
-            "transition-all duration-200",
-            "hover:border-ink-soft/50",
-            "focus:bg-surface focus:outline-none focus:ring-4",
-            "disabled:cursor-not-allowed disabled:opacity-60",
+            "h-12 w-full rounded-md border border-line bg-muted px-4 text-sm text-ink placeholder:text-ink-soft",
+            "outline-none transition-colors focus:border-brand focus:ring-0 focus:shadow-none",
             isPassword && "pr-12",
-            error
-              ? "border-danger focus:border-danger focus:ring-danger/10"
-              : "border-line focus:border-brand focus:ring-brand/10",
+            error && "border-danger focus:border-danger"
           )}
         />
 
         {isPassword && (
           <button
             type="button"
-            onClick={() => setVisible((value) => !value)}
+            onClick={() => setVisible((v) => !v)}
             aria-label={visible ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-ink-soft transition-colors hover:text-brand"
+            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-ink-soft hover:text-ink"
           >
-            {visible ? (
-              <EyeOff className="size-[18px]" />
-            ) : (
-              <Eye className="size-[18px]" />
-            )}
+            <EyeIcon off={visible} />
           </button>
         )}
       </div>
@@ -72,10 +74,7 @@ const Input = ({
       {(error || hint) && (
         <p
           id={`${id}-msg`}
-          className={cn(
-            "text-xs leading-relaxed",
-            error ? "text-danger" : "text-ink-soft",
-          )}
+          className={cn("text-sm", error ? "text-danger" : "text-ink-soft")}
         >
           {error || hint}
         </p>
