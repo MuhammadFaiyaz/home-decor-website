@@ -85,6 +85,7 @@ export const createOrderController = catchAsync(async (req, res) => {
     items,
     idempotencyKey,
     expectedCourierFee,
+    expectedSubtotal,
   } = req.body;
 
   // The same checkout sent again (double click, retry): return the first order
@@ -114,6 +115,14 @@ export const createOrderController = catchAsync(async (req, res) => {
       field: line.productId,
       message: `${line.name ?? "An item"} ${PROBLEM[line.status]}`,
     }));
+    throw error;
+  }
+
+  // Product prices may have changed since the shopper opened checkout
+  if (subtotal !== expectedSubtotal) {
+    const message = "Some prices have changed. Please check your cart.";
+    const error = new AppError(message, 409);
+    error.errors = [{ field: "subtotal", message }];
     throw error;
   }
 
