@@ -80,6 +80,11 @@ const ContactMenu = () => {
   const wrapRef = useRef(null);
   const buttonRef = useRef(null);
 
+  const { data: settings } = useSettings();
+  const hotline = settings?.hotline;
+  const phone = hotline || CONTACT.phone;
+  const whatsapp = hotline ? `88${hotline}` : CONTACT.whatsapp;
+
   useEffect(() => {
     if (!open) return;
     const onDown = (e) => {
@@ -150,14 +155,14 @@ const ContactMenu = () => {
 
           <div className="flex flex-col gap-0.5 p-2">
             <Row
-              href={`tel:${CONTACT.phone}`}
+              href={`tel:${phone}`}
               icon={<PhoneIcon />}
               color="brand"
               title="Call us"
-              hint={CONTACT.phone}
+              hint={phone}
             />
             <Row
-              href={`https://wa.me/${CONTACT.whatsapp}?text=${hello}`}
+              href={`https://wa.me/${whatsapp}?text=${hello}`}
               icon={<WhatsAppLogo />}
               color="green"
               title="WhatsApp"
