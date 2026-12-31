@@ -111,11 +111,11 @@ export const createOrderValidator = z.object({
       note: z.string().trim().max(300).optional(),
     }),
     items: cartItemsSchema,
+    expectedCourierFee: z.number().int().min(0),
     idempotencyKey: z
       .string({ error: "Missing request key" })
       .min(16)
       .max(64)
       .regex(/^[A-Za-z0-9-]+$/),
   }),
-  expectedCourierFee: z.number().int().min(0),
 });
