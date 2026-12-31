@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { fetchSettings, updateSettings } from "../api/settings.api.js";
-import { parseAxiosError } from "../utils/axios.js";
+import { parseAxiosError } from "../api/axios.js";
 
 const KEY = ["store-settings"];
 
