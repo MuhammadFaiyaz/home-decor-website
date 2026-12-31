@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { fetchSettings, updateSettings } from "../api/settings.api.js";
+import { parseAxiosError } from "../utils/axios.js";
 
 const KEY = ["store-settings"];
 
@@ -21,6 +22,9 @@ export const useUpdateSettings = () => {
       }
       toast.success("Store settings updated");
     },
-    onError: (e) => toast.error(e.response?.data?.message || "Update failed"),
+    onError: (e) => {
+      const { message, errors } = parseAxiosError(e);
+      toast.error(errors[0]?.message || message);
+    },
   });
 };
