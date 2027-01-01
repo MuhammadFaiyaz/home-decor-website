@@ -12,17 +12,19 @@ import { SITE } from "../config/site.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { useCart } from "../hooks/useCart.js";
 import { useCreateOrder } from "../hooks/useCreateOrder.js";
-import { resized } from "../utils/imageUrl.js";
+import CheckoutItems from "../components/checkout/CheckoutItems.jsx";
+import { useCartSync } from "../hooks/useCartSync.js";
 import { formatPrice } from "../utils/money.js";
 import { checkoutSchema } from "../utils/validators.js";
 import { useSettings } from "../hooks/useSettings.js";
 
-const row = "flex items-center justify-between gap-3 text-ink";
+const row = "flex items-center justify-between gap-3 text-ink/65";
 
 const Checkout = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
-  const { items, count, total: subtotal, clear } = useCart();
+  const { items, count, total: subtotal, setQty, remove, clear } = useCart();
+  const { checking, notices } = useCartSync();
   const { mutateAsync, isPending } = useCreateOrder();
   const [formError, setFormError] = useState("");
   const settingsQuery = useSettings();
@@ -140,6 +142,12 @@ const Checkout = () => {
         </div>
       )}
 
+      {notices.length > 0 && (
+        <div role="status">
+          <Alert variant="warning">{notices.join(" ")}</Alert>
+        </div>
+      )}
+
       {settingsQuery.isError && !settingsQuery.data && (
         <Alert variant="error" title="Could not load delivery charges">
           <Button variant="ghost" onClick={() => settingsQuery.refetch()}>
@@ -148,70 +156,40 @@ const Checkout = () => {
         </Alert>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-[1fr_24rem] lg:gap-6">
-        <div className="flex flex-col gap-4">
+      <div className="grid items-start gap-4 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr] lg:gap-x-6">
+        <CheckoutItems
+          items={items}
+          onQty={setQty}
+          onRemove={remove}
+          className="lg:col-start-2 lg:row-start-1"
+        />
+
+        <div className="flex flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <AddressForm form={form} onSubmit={submit} />
 
-          <section className="rounded-2xl border border-line bg-muted p-4 md:p-5">
-            <h4 className="font-sans text-lg font-bold text-ink">Cash on Delivery</h4>
-            <p className="mt-2 rounded-xl border border-brand/50 bg-brand-tint p-3 text-sm text-brand-navy">
-               Pay the courier when your order arrives.
+          <section className="rounded-xl border border-line bg-muted p-4 md:p-5">
+            <h4 className="font-sans text-lg font-bold text-ink">
+              Cash on Delivery
+            </h4>
+            <p className="mt-2 rounded-md border border-brand/50 bg-brand-tint p-3 text-sm text-brand-navy">
+              Pay the courier when your order arrives.
             </p>
           </section>
         </div>
 
         <aside
           aria-label="Order summary"
-          className="flex flex-col gap-3 rounded-2xl border border-line bg-muted p-4 md:p-5 lg:sticky lg:top-4"
+          className="flex flex-col gap-3 rounded-xl border border-line bg-muted p-4 md:p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-2"
         >
-          <h4 className="font-sans text-lg font-bold text-ink">
-            Order summary
-          </h4>
-
-          <ul className="flex flex-col gap-3">
-            {items.map((item) => (
-              <li key={item.productId} className="flex items-center gap-3">
-                {item.image ? (
-                  <img
-                    src={resized(item.image, 120)}
-                    alt=""
-                    width="56"
-                    height="56"
-                    className="size-14 rounded bg-muted object-cover"
-                  />
-                ) : (
-                  <div
-                    className="size-14 rounded bg-muted"
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-medium text-ink">
-                    {item.name}
-                  </p>
-                  <p className="text-sm text-ink-soft">Qty {item.qty}</p>
-                </div>
-                <p className="font-price text-sm font-medium text-ink">
-                  {formatPrice(item.price * item.qty)}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-col gap-2 border-t border-line pt-3">
+          <div className="flex flex-col gap-2">
             <p className={row}>
-              <span>
-                Subtotal{" "}
-                <span className="text-sm text-ink-soft">
-                  ({count} {count === 1 ? "item" : "items"})
-                </span>
-              </span>
-              <span className="font-price font-medium">
+              <span className="font-bold">Subtotal</span> 
+              <span className="font-price font-medium text-sm">
                 {formatPrice(subtotal)}
               </span>
             </p>
             <p className={row}>
-              <span>Courier charge</span>
+              <span className="font-bold">Courier charge</span>
               {courierFee === null ? (
                 <span className="text-sm text-ink-soft">
                   {district ? "Loading…" : "Select district"}
@@ -228,9 +206,9 @@ const Checkout = () => {
                 </span>
               )}
             </p>
-            <p className={`${row} border-t border-line pt-3 text-lg font-bold`}>
+            <p className={`${row}text-ink border-t border-line pt-3 font-bold`}>
               <span>Total to pay</span>
-              <span className="font-price text-xl">
+              <span className="font-price text-lg">
                 {courierFee === null
                   ? formatPrice(subtotal)
                   : formatPrice(subtotal + courierFee)}
@@ -244,8 +222,8 @@ const Checkout = () => {
             form="checkout-form"
             fullWidth
             loading={isPending}
-            disabled={authLoading || !settingsQuery.data}
-            className="rounded-none"
+            disabled={authLoading || !settingsQuery.data || checking}
+            className="rounded-sm"
           >
             Place order
           </Button>

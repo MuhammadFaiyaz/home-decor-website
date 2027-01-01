@@ -6,43 +6,26 @@ const QuantityStepper = ({
   min = 1,
   max,
   label = "Quantity",
-  bordered = true,
-  square = false,
 }) => {
-  const step = cn(
-    "grid size-9 shrink-0 place-items-center text-md text-ink transition",
-    "hover:bg-muted disabled:text-ink-soft/40 disabled:hover:bg-transparent",
-    square && "border-r border-line",
-    !square && "rounded-full",
-  );
-
   return (
     <div
       role="group"
       aria-label={label}
-      className={cn(
-        "inline-flex items-center",
-        square
-          ? "h-8 overflow-hidden border border-line bg-surface"
-          : bordered && "h-12 rounded-full border border-line bg-surface px-1",
-      )}
+      className="inline-flex h-8 items-center overflow-hidden rounded-full bg-surface border border-line"
     >
       <button
         type="button"
         aria-label="Decrease quantity"
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
-        className={step}
+        className="grid size-8 place-items-center text-base text-brand transition hover:bg-muted disabled:text-ink-soft/40 border border-line rounded-l-full"
       >
         <span aria-hidden="true">−</span>
       </button>
 
       <output
         aria-live="polite"
-        className={cn(
-          "min-w-7 text-center text-sm font-semibold tabular-nums text-ink",
-          square && "grid h-9 min-w-12 place-items-center border-r border-line",
-        )}
+        className="min-w-7 text-center text-sm font-semibold tabular-nums text-ink"
       >
         {value}
       </output>
@@ -50,9 +33,9 @@ const QuantityStepper = ({
       <button
         type="button"
         aria-label="Increase quantity"
-        disabled={value >= max}
+        disabled={max !== undefined && value >= max}
         onClick={() => onChange(value + 1)}
-        className={cn(step, square && "border-r-0")}
+        className="grid size-8 place-items-center rounded-r-full bg-brand/5 text-base text-brand transition hover:bg-brand/10 disabled:text-ink-soft/40 border border-line"
       >
         <span aria-hidden="true">+</span>
       </button>

@@ -6,9 +6,9 @@ import QuantityStepper from "../ui/QuantityStepper.jsx";
 const CheckoutItems = ({ items, onQty, onRemove, className = "" }) => (
   <section
     aria-label="Your items"
-    className={`rounded-2xl border border-line bg-surface p-4 ${className}`}
+    className={`rounded-xl border border-line bg-surface p-3 ${className}`}
   >
-    <h2 className="border-l-4 border-brand pl-3 font-sans text-lg font-bold text-ink">
+    <h2 className="border-l-4 border-brand pl-3 font-sans text-md font-bold text-ink">
       Your items
     </h2>
 
@@ -29,7 +29,7 @@ const CheckoutItems = ({ items, onQty, onRemove, className = "" }) => (
 
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-ink">{item.name}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-3">
               <span className="text-sm text-ink-soft">Qty:</span>
               <QuantityStepper
                 value={item.qty}
@@ -48,9 +48,9 @@ const CheckoutItems = ({ items, onQty, onRemove, className = "" }) => (
             type="button"
             onClick={() => onRemove(item.productId)}
             aria-label={`Remove ${item.name}`}
-            className="grid size-7 shrink-0 cursor-pointer place-items-center rounded bg-danger text-white hover:opacity-90"
+            className="grid size-5 shrink-0 cursor-pointer place-items-center rounded bg-danger/90 text-white hover:opacity-90"
           >
-            <X size={16} />
+            <X size={12} />
           </button>
         </li>
       ))}
