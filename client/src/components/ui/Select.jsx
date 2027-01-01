@@ -108,7 +108,7 @@ const Select = ({
           aria-haspopup="listbox"
           aria-invalid={Boolean(error)}
           className={cn(
-            "flex h-11 w-full items-center justify-between rounded-md border border-line bg-muted px-4 text-sm transition-colors",
+            "flex h-11 w-full items-center justify-between rounded-md border border-line bg-surface px-4 text-sm transition-colors",
             "outline-none focus:border-brand focus:ring-0",
             error && "border-danger"
           )}

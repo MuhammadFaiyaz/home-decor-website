@@ -167,11 +167,11 @@ const Checkout = () => {
         <div className="flex flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <AddressForm form={form} onSubmit={submit} />
 
-          <section className="rounded-xl border border-line bg-muted p-4 md:p-5">
+          <section className="rounded-xl border border-line bg-surface p-3 md:p-5">
             <h4 className="font-sans text-lg font-bold text-ink">
               Cash on Delivery
             </h4>
-            <p className="mt-2 rounded-md border border-brand/50 bg-brand-tint p-3 text-sm text-brand-navy">
+            <p className="mt-2 rounded-md border border-brand/20 bg-brand-tint p-3 text-sm text-brand-navy">
               Pay the courier when your order arrives.
             </p>
           </section>
@@ -179,7 +179,7 @@ const Checkout = () => {
 
         <aside
           aria-label="Order summary"
-          className="flex flex-col gap-3 rounded-xl border border-line bg-muted p-4 md:p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-2"
+          className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3 md:p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-2"
         >
           <div className="flex flex-col gap-2">
             <p className={row}>
@@ -208,7 +208,7 @@ const Checkout = () => {
             </p>
             <p className={`${row}text-ink border-t border-line pt-3 font-bold`}>
               <span>Total to pay</span>
-              <span className="font-price text-lg">
+              <span className="font-price text-brand/90 text-md">
                 {courierFee === null
                   ? formatPrice(subtotal)
                   : formatPrice(subtotal + courierFee)}
