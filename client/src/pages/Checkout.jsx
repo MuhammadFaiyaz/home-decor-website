@@ -168,7 +168,7 @@ const Checkout = () => {
           <AddressForm form={form} onSubmit={submit} />
 
           <section className="rounded-xl border border-line bg-surface p-3 md:p-5">
-            <h4 className="font-sans text-lg font-bold text-ink">
+            <h4 className="font-sans text-md font-bold text-ink">
               Cash on Delivery
             </h4>
             <p className="mt-2 rounded-md border border-brand/20 bg-brand-tint p-3 text-sm text-brand-navy">
