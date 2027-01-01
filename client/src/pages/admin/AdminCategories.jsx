@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { ChevronDown, Search, X } from "lucide-react";
 import { parseAxiosError } from "../../api/axios.js";
 import {
   deleteCategory,
@@ -14,7 +15,7 @@ import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
 
 const ListSkeleton = () => (
   <div className="flex flex-col gap-3">
@@ -107,12 +108,15 @@ const AdminCategories = () => {
           <h1 className="font-serif text-2xl font-semibold text-admin-ink md:text-3xl">
             Categories
           </h1>
-          <p className="mt-0.5 text-sm text-admin-soft">
+          <p className="mt-0.5 ml-1 text-sm text-admin-soft">
             {categories.length}{" "}
             {categories.length === 1 ? "category" : "categories"} total
           </p>
         </div>
         <Button
+          shape="square"
+          size="xs"
+          className="lg:h-12 lg:px-5"
           onClick={() => {
             setEditing(null);
             setModalOpen(true);
@@ -122,22 +126,23 @@ const AdminCategories = () => {
         </Button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_14rem]">
-        <div>
+      <div className="grid gap-2 rounded-xl border border-admin-line bg-surface p-2 shadow-xs sm:grid-cols-2 lg:flex lg:items-center">
+        <div className="relative lg:flex-1">
           <label htmlFor="category-search" className="sr-only">
             Search categories
           </label>
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
           <input
             id="category-search"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name or slug"
-            className={fieldClass}
+            className={`${fieldClass} pl-9 pr-3`}
           />
         </div>
 
-        <div>
+        <div className="relative lg:w-52">
           <label htmlFor="category-status" className="sr-only">
             Status
           </label>
@@ -145,13 +150,28 @@ const AdminCategories = () => {
             id="category-status"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className={fieldClass}
+            className={`${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`}
           >
-            <option value="">Active and inactive</option>
+            <option value="">All statuses</option>
             <option value="active">Active only</option>
             <option value="inactive">Inactive only</option>
           </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
         </div>
+
+        {filtering && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setStatus("");
+            }}
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold text-danger transition-colors hover:bg-danger-soft sm:col-span-2"
+          >
+            <X className="size-4" />
+            Clear
+          </button>
+        )}
       </div>
 
       {isPending ? (
