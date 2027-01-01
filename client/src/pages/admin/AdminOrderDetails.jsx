@@ -1,10 +1,20 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import {
+  ArrowLeft,
+  Ban,
+  Check,
+  Phone,
+  Printer,
+  Trash2,
+  Undo2,
+} from "lucide-react";
 import OrderStatusBadge from "../../components/orders/OrderStatusBadge.jsx";
 import OrderTimeline from "../../components/orders/OrderTimeline.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
+import Select from "../../components/ui/Select.jsx";
 import Textarea from "../../components/ui/Textarea.jsx";
 import { useAdminOrder, useOrderActions } from "../../hooks/useAdminOrders.js";
 import { resized } from "../../utils/imageUrl.js";
@@ -16,11 +26,16 @@ import {
   STATUS_FLOW,
 } from "../../utils/order.js";
 
-const card = "rounded-xl border border-admin-line bg-surface p-4 md:p-5";
+const card =
+  "rounded-xl border border-admin-line bg-surface p-4 shadow-xs md:p-5";
 const h2 = "mb-3 font-sans text-base font-bold text-admin-ink";
 const row = "flex items-center justify-between gap-3 text-admin-text";
 const fieldClass =
-  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] px-3 text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
+const labelClass =
+  "mb-1.5 mt-3 block text-xs font-semibold uppercase tracking-wider text-admin-soft";
+const linkButton =
+  "inline-flex h-10 items-center gap-1.5 rounded-md border border-admin-line px-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft";
 
 const AdminOrderDetails = () => {
   const { id } = useParams();
@@ -38,9 +53,10 @@ const AdminOrderDetails = () => {
   const back = (
     <Link
       to="/admin/orders"
-      className="text-sm font-semibold text-brand hover:underline"
+      className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
     >
-      ← All orders
+      <ArrowLeft className="size-4" aria-hidden="true" />
+      All orders
     </Link>
   );
 
@@ -156,12 +172,13 @@ const AdminOrderDetails = () => {
         <div className="flex flex-wrap gap-2">
           {next && (
             <Button
-              shape="rounded"
-              size="sm"
+              shape="square"
+              size="xs"
               loading={setStatus.isPending && setStatus.variables === next}
               disabled={busy}
               onClick={() => setStatus.mutate(next)}
             >
+              <Check className="size-4" aria-hidden="true" />
               Mark as {STATUS[next].label.toLowerCase()}
             </Button>
           )}
@@ -169,50 +186,55 @@ const AdminOrderDetails = () => {
           {prev && (
             <Button
               variant="secondary"
-              shape="rounded"
-              size="sm"
+              shape="square"
+              size="xs"
               loading={setStatus.isPending && setStatus.variables === prev}
               disabled={busy}
               onClick={() => setStatus.mutate(prev)}
             >
+              <Undo2 className="size-4" aria-hidden="true" />
               Move back to {STATUS[prev].label.toLowerCase()}
             </Button>
           )}
 
           <a
             href={`tel:${order.customer.phone}`}
-            className="inline-flex h-11 items-center rounded-xl border-2 border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-soft"
+            className={linkButton}
           >
+            <Phone className="size-4" aria-hidden="true" />
             Call customer
           </a>
           <a
             href={`/admin/orders/${order._id}/invoice`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center rounded-xl border-2 border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-soft"
+            className={linkButton}
           >
+            <Printer className="size-4" aria-hidden="true" />
             Invoice and label
           </a>
 
           {canCancel && (
             <Button
               variant="danger"
-              shape="rounded"
-              size="sm"
+              shape="square"
+              size="xs"
               disabled={busy}
               onClick={() => setDialog("cancel")}
             >
+              <Ban className="size-4" aria-hidden="true" />
               Cancel order
             </Button>
           )}
           {canRemove && (
             <Button
               variant="danger"
-              shape="rounded"
-              size="sm"
+              shape="square"
+              size="xs"
               disabled={busy}
               onClick={() => setDialog("remove")}
             >
+              <Trash2 className="size-4" aria-hidden="true" />
               Remove permanently
             </Button>
           )}
@@ -332,7 +354,7 @@ const AdminOrderDetails = () => {
               <Button
                 type="submit"
                 size="xs"
-                shape="rounded"
+                shape="square"
                 loading={addNote.isPending}
                 disabled={!noteText.trim()}
                 className="self-end"
@@ -366,14 +388,16 @@ const AdminOrderDetails = () => {
         onCancel={closeDialog}
       >
         <p>The items go back into stock. This cannot be undone.</p>
-        <label htmlFor="cancel-reason" className="mt-3 block font-medium text-admin-ink">
+        <label htmlFor="cancel-reason" className={labelClass}>
           Reason
         </label>
-        <select
+        <Select
           id="cancel-reason"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          className={`${fieldClass} mt-1`}
+          compact
+          searchable={false}
+          inline
         >
           <option value="">Choose a reason</option>
           {Object.entries(CANCEL_REASONS).map(([value, label]) => (
@@ -381,8 +405,8 @@ const AdminOrderDetails = () => {
               {label}
             </option>
           ))}
-        </select>
-        <label htmlFor="cancel-note" className="mt-3 block font-medium text-admin-ink">
+        </Select>
+        <label htmlFor="cancel-note" className={labelClass}>
           Note (optional)
         </label>
         <input
@@ -390,7 +414,7 @@ const AdminOrderDetails = () => {
           value={cancelNote}
           onChange={(e) => setCancelNote(e.target.value)}
           maxLength={200}
-          className={`${fieldClass} mt-1`}
+          className={fieldClass}
         />
         {!reason && (
           <p className="mt-2 text-xs text-admin-soft">
@@ -425,7 +449,7 @@ const AdminOrderDetails = () => {
             setRemoveError("");
           }}
           autoComplete="off"
-          className={`${fieldClass} mt-1`}
+          className={fieldClass}
         />
         {removeError && (
           <p role="alert" className="mt-1 text-sm text-danger">
