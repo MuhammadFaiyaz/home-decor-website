@@ -1,7 +1,6 @@
 import { DISTRICTS } from "../../config/bangladesh.js";
 import Input from "../ui/Input.jsx";
 import Select from "../ui/Select.jsx";
-import Textarea from "../ui/Textarea.jsx";
 
 const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
   const {
@@ -14,7 +13,7 @@ const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
       id={id}
       onSubmit={onSubmit}
       noValidate
-      className="flex flex-col gap-2 rounded-2xl border border-line/80 border-l-3 border-l-brand bg-muted/60 p-5 shadow-sm md:p-6"
+      className="flex flex-col gap-2 rounded-lg border border-line/80 border-l-3 border-l-brand bg-muted/60 p-5 shadow-sm md:p-6"
     >
       <h2 className="relative border-b border-brand/50 pb-3 pl-4 text-lg font-semibold text-ink">
         <span className="absolute bottom-3 left-0 top-0 w-1 rounded-full bg-brand" />

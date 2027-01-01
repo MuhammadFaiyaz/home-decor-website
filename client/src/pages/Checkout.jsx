@@ -126,7 +126,7 @@ const Checkout = () => {
   });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 ">
       <title>{`Checkout | ${SITE.name}`}</title>
       <meta name="robots" content="noindex" />
 
@@ -152,22 +152,21 @@ const Checkout = () => {
         <div className="flex flex-col gap-4">
           <AddressForm form={form} onSubmit={submit} />
 
-          <section className="rounded-2xl border border-line bg-surface p-4 md:p-5">
-            <h2 className="font-sans text-lg font-bold text-ink">Payment</h2>
-            <p className="mt-2 rounded-xl border border-brand bg-brand-tint p-3 text-sm text-brand-navy">
-              <span className="font-semibold">Cash on Delivery.</span> Pay the
-              courier when your order arrives.
+          <section className="rounded-2xl border border-line bg-muted p-4 md:p-5">
+            <h4 className="font-sans text-lg font-bold text-ink">Cash on Delivery</h4>
+            <p className="mt-2 rounded-xl border border-brand/50 bg-brand-tint p-3 text-sm text-brand-navy">
+               Pay the courier when your order arrives.
             </p>
           </section>
         </div>
 
         <aside
           aria-label="Order summary"
-          className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5 lg:sticky lg:top-4"
+          className="flex flex-col gap-3 rounded-2xl border border-line bg-muted p-4 md:p-5 lg:sticky lg:top-4"
         >
-          <h2 className="font-sans text-lg font-bold text-ink">
+          <h4 className="font-sans text-lg font-bold text-ink">
             Order summary
-          </h2>
+          </h4>
 
           <ul className="flex flex-col gap-3">
             {items.map((item) => (
