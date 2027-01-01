@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { ChevronDown, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { parseAxiosError } from "../../api/axios.js";
 import {
   deleteCategory,
@@ -13,6 +13,7 @@ import CategoryTable from "../../components/admin/CategoryTable.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
+import Select from "../../components/ui/Select.jsx";
 
 const fieldClass =
   "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
@@ -146,17 +147,17 @@ const AdminCategories = () => {
           <label htmlFor="category-status" className="sr-only">
             Status
           </label>
-          <select
+          <Select
             id="category-status"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className={`${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`}
+            compact
+            searchable={false}
           >
             <option value="">All statuses</option>
             <option value="active">Active only</option>
             <option value="inactive">Inactive only</option>
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
+          </Select>
         </div>
 
         {filtering && (

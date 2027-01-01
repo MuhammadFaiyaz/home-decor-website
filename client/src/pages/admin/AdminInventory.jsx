@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import {
   AlertTriangle,
-  ChevronDown,
   History,
   Package,
   PackageX,
@@ -15,6 +14,7 @@ import StockAdjustDialog from "../../components/admin/StockAdjustDialog.jsx";
 import Alert from "../../components/ui/Alert.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Pagination from "../../components/ui/Pagination.jsx";
+import Select from "../../components/ui/Select.jsx";
 import { useDebounce } from "../../hooks/useDebounce.js";
 import {
   useInventoryList,
@@ -31,8 +31,6 @@ const LIMIT = 20;
 const fieldClass =
   "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
 
-const selectClass = `${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`;
-
 const toolbarClass =
   "flex flex-col gap-2 rounded-xl border border-admin-line bg-surface p-2 shadow-xs sm:flex-row sm:items-center";
 
@@ -41,10 +39,6 @@ const tableWrap =
 
 const theadClass =
   "bg-brand text-xs font-semibold uppercase tracking-wider text-white";
-
-const Chevron = () => (
-  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
-);
 
 const FILTERS = [
   { value: "attention", label: "Needs attention" },
@@ -331,19 +325,19 @@ const AdminInventory = () => {
             <label htmlFor="inv-filter" className="sr-only">
               Show
             </label>
-            <select
+            <Select
               id="inv-filter"
               value={filter}
               onChange={(e) => updateParams({ filter: e.target.value })}
-              className={selectClass}
+              compact
+              searchable={false}
             >
               {FILTERS.map((f) => (
                 <option key={f.value} value={f.value}>
                   {f.label}
                 </option>
               ))}
-            </select>
-            <Chevron />
+            </Select>
           </div>
 
           {filtering && (
@@ -366,11 +360,12 @@ const AdminInventory = () => {
             <label htmlFor="inv-reason" className="sr-only">
               Reason
             </label>
-            <select
+            <Select
               id="inv-reason"
               value={reason}
               onChange={(e) => updateParams({ reason: e.target.value })}
-              className={selectClass}
+              compact
+              searchable={false}
             >
               <option value="">All reasons</option>
               {Object.entries(REASON_LABEL).map(([value, text]) => (
@@ -378,8 +373,7 @@ const AdminInventory = () => {
                   {text}
                 </option>
               ))}
-            </select>
-            <Chevron />
+            </Select>
           </div>
           {product && (
             <button

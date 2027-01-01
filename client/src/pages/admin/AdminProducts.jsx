@@ -7,7 +7,6 @@ import {
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import {
-  ChevronDown,
   Eye,
   EyeOff,
   Pencil,
@@ -28,6 +27,7 @@ import Button from "../../components/ui/Button.jsx";
 import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import Pagination from "../../components/ui/Pagination.jsx";
 import ProductDeleteDialog from "../../components/admin/ProductDeleteDialog.jsx";
+import Select from "../../components/ui/Select.jsx";
 import { useDebounce } from "../../hooks/useDebounce.js";
 import { resized } from "../../utils/imageUrl.js";
 import { formatPrice } from "../../utils/money.js";
@@ -38,11 +38,6 @@ const LIMIT = 10;
 
 const fieldClass =
   "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
-
-const selectClass = `${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`;
-
-const chevronClass =
-  "pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft";
 
 const Thumb = ({ product, className }) => {
   const image = product.images?.[0];
@@ -296,11 +291,11 @@ const AdminProducts = () => {
           <label htmlFor="product-category" className="sr-only">
             Category
           </label>
-          <select
+          <Select
             id="product-category"
             value={category}
             onChange={(e) => updateParams({ category: e.target.value })}
-            className={selectClass}
+            compact
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -308,25 +303,24 @@ const AdminProducts = () => {
                 {c.name}
               </option>
             ))}
-          </select>
-          <ChevronDown className={chevronClass} />
+          </Select>
         </div>
 
         <div className="relative lg:w-52">
           <label htmlFor="product-status" className="sr-only">
             Status
           </label>
-          <select
+          <Select
             id="product-status"
             value={status}
             onChange={(e) => updateParams({ status: e.target.value })}
-            className={selectClass}
+            compact
+            searchable={false}
           >
             <option value="">All statuses</option>
             <option value="active">Active only</option>
             <option value="inactive">Inactive only</option>
-          </select>
-          <ChevronDown className={chevronClass} />
+          </Select>
         </div>
 
         {filtering && (

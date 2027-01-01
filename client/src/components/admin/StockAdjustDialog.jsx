@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { useAdjustStock } from "../../hooks/useInventory.js";
 import { ADJUST_REASONS, MAX_STOCK } from "../../utils/inventory.js";
 import ConfirmDialog from "../ui/ConfirmDialog.jsx";
+import Select from "../ui/Select.jsx";
 
 const fieldClass =
   "mt-1.5 h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] px-3 text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
@@ -22,7 +22,7 @@ const StockAdjustDialog = ({ product, onClose }) => {
   const isCorrection = reason === "correction";
 
   const number = /^\d+$/.test(amount) ? Number(amount) : null;
-  let change = null
+  let change = null;
   if (option && number !== null) {
     change = isCorrection ? number - current : option.sign * number;
   }
@@ -75,14 +75,16 @@ const StockAdjustDialog = ({ product, onClose }) => {
       </label>
 
       <div className="relative">
-        <select
+        <Select
           id="adjust-reason"
           value={reason}
           onChange={(e) => {
             setReason(e.target.value);
             setError("");
           }}
-          className={`${fieldClass} cursor-pointer appearance-none pr-9`}
+          compact
+          searchable={false}
+          inline
         >
           <option value="">Choose a reason</option>
           {ADJUST_REASONS.map((r) => (
@@ -90,8 +92,7 @@ const StockAdjustDialog = ({ product, onClose }) => {
               {r.label}
             </option>
           ))}
-        </select>
-        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 mt-[3px] size-4 -translate-y-1/2 text-admin-soft" />
+        </Select>
       </div>
 
       {option && (
@@ -144,7 +145,7 @@ const StockAdjustDialog = ({ product, onClose }) => {
         </p>
       )}
     </ConfirmDialog>
-  )
+  );
 };
 
 export default StockAdjustDialog;
