@@ -296,7 +296,8 @@ const AdminLayout = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex h-[58px] items-center gap-2.5 border-b border-admin-line bg-surface px-3 lg:h-16 lg:px-7">
+        <header className="sticky top-0 z-30 flex h-[58px] items-center gap-2.5 border-b border-admin-line bg-surface px-3 lg:h-16 lg:px-4">
+          {" "}
           <button
             type="button"
             ref={menuButtonRef}
@@ -307,7 +308,6 @@ const AdminLayout = () => {
           >
             <Menu className="size-5" />
           </button>
-
           <Link
             to="/admin"
             aria-label="PURON admin home"
@@ -315,12 +315,10 @@ const AdminLayout = () => {
           >
             <Brand variant="light" className="h-6" />
           </Link>
-
           <div className="hidden text-[13px] text-admin-soft lg:block">
             Admin &nbsp;/&nbsp;{" "}
             <strong className="font-semibold text-brand">{currentLabel}</strong>
           </div>
-
           <div className="ml-auto flex items-center gap-1.5 lg:gap-2.5">
             <form
               onSubmit={submitSearch}

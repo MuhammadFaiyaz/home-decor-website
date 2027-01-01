@@ -6,7 +6,15 @@ import {
 } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
+import {
+  ChevronDown,
+  Eye,
+  EyeOff,
+  Pencil,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 import { parseAxiosError } from "../../api/axios.js";
 import { fetchAdminCategories } from "../../api/category.api.js";
@@ -29,7 +37,12 @@ import { cn } from "../../utils/cn.js";
 const LIMIT = 10;
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
+
+const selectClass = `${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`;
+
+const chevronClass =
+  "pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft";
 
 const Thumb = ({ product, className }) => {
   const image = product.images?.[0];
@@ -256,29 +269,30 @@ const AdminProducts = () => {
         </h1>
         <Link
           to="/admin/products/new"
-          className="inline-flex h-12 items-center rounded-lg bg-brand px-5 font-medium text-white transition hover:bg-brand-dark active:bg-brand-deep"
+          className="inline-flex h-10 lg:h-12 items-center rounded-lg bg-brand px-3 lg:px-5 text-white text-md transition hover:bg-brand-dark active:bg-brand-deep"
         >
           Add product
         </Link>
       </div>
 
       {/* Filters */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_14rem_14rem]">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="grid gap-2 rounded-xl border border-admin-line bg-surface p-2 shadow-xs sm:grid-cols-2 lg:flex lg:items-center">
+        <div className="relative sm:col-span-2 lg:flex-1">
           <label htmlFor="product-search" className="sr-only">
             Search products
           </label>
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
           <input
             id="product-search"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search products"
-            className={fieldClass}
+            className={`${fieldClass} pl-9 pr-3`}
           />
         </div>
 
-        <div>
+        <div className="relative lg:w-52">
           <label htmlFor="product-category" className="sr-only">
             Category
           </label>
@@ -286,7 +300,7 @@ const AdminProducts = () => {
             id="product-category"
             value={category}
             onChange={(e) => updateParams({ category: e.target.value })}
-            className={fieldClass}
+            className={selectClass}
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -295,9 +309,10 @@ const AdminProducts = () => {
               </option>
             ))}
           </select>
+          <ChevronDown className={chevronClass} />
         </div>
 
-        <div>
+        <div className="relative lg:w-52">
           <label htmlFor="product-status" className="sr-only">
             Status
           </label>
@@ -305,13 +320,28 @@ const AdminProducts = () => {
             id="product-status"
             value={status}
             onChange={(e) => updateParams({ status: e.target.value })}
-            className={fieldClass}
+            className={selectClass}
           >
-            <option value="">Active and inactive</option>
+            <option value="">All statuses</option>
             <option value="active">Active only</option>
             <option value="inactive">Inactive only</option>
           </select>
+          <ChevronDown className={chevronClass} />
         </div>
+
+        {filtering && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              updateParams({ q: "", category: "", status: "" });
+            }}
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold text-danger transition-colors hover:bg-danger-soft sm:col-span-2"
+          >
+            <X className="size-4" />
+            Clear
+          </button>
+        )}
       </div>
 
       {/* Content: loading, error, empty, list */}
@@ -383,9 +413,9 @@ const AdminProducts = () => {
           <div className="hidden overflow-x-auto rounded-xl border border-admin-line bg-surface md:block">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Products</caption>
-              <thead className="bg-admin-bg text-xs font-medium text-admin-soft">
+              <thead className="bg-brand text-xs font-semibold uppercase tracking-wider text-white">
                 <tr>
-                  <th scope="col" className="w-px py-3 pl-3 pr-2">
+                  <th scope="col" className="w-px py-3 pl-3">
                     Product
                   </th>
                   <th scope="col" className="w-1/2 px-2 py-3">
@@ -409,7 +439,7 @@ const AdminProducts = () => {
               <tbody>
                 {products.map((p) => (
                   <tr key={p._id} className="border-t border-admin-line">
-                    <td className="py-2.5 pl-3 pr-2">
+                    <td className="py-2.5 pl-3">
                       <div className="flex items-center gap-3">
                         <Thumb product={p} className="size-11" />
                         <div className="w-40 min-w-0 lg:w-48 xl:w-72">
@@ -422,7 +452,7 @@ const AdminProducts = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-2 py-2.5">
+                    <td className="whitespace-nowrap px-2 py-2">
                       <Price product={p} />
                     </td>
                     <td className="whitespace-nowrap px-2 py-2.5">
