@@ -6,7 +6,7 @@ import { HOME_HERO, HOME_PROMO } from "../../config/site.js";
 import { cn } from "../../utils/cn.js";
 import { buttonStyles } from "../ui/Button.jsx";
 
-const DELAY = 5000;
+const DELAY = 3000;
 const arrow =
   "absolute top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-lg text-ink";
 
