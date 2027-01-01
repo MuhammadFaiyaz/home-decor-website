@@ -168,35 +168,80 @@ const Checkout = () => {
             Order summary
           </h4>
 
-          <ul className="flex flex-col gap-3">
-            {items.map((item) => (
-              <li key={item.productId} className="flex items-center gap-3">
-                {item.image ? (
-                  <img
-                    src={resized(item.image, 120)}
-                    alt=""
-                    width="56"
-                    height="56"
-                    className="size-14 rounded bg-muted object-cover"
-                  />
-                ) : (
-                  <div
-                    className="size-14 rounded bg-muted"
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-medium text-ink">
-                    {item.name}
-                  </p>
-                  <p className="text-sm text-ink-soft">Qty {item.qty}</p>
-                </div>
-                <p className="font-price text-sm font-medium text-ink">
-                  {formatPrice(item.price * item.qty)}
-                </p>
-              </li>
-            ))}
-          </ul>
+         <ul className="flex flex-col divide-y divide-line">
+  {items.map((item) => (
+    <li key={item.productId} className="flex items-center gap-3 py-3">
+      {/* Product image */}
+      {item.image ? (
+        <img
+          src={resized(item.image, 120)}
+          alt={item.name}
+          width="48"
+          height="48"
+          className="size-12 shrink-0 rounded-lg border border-line bg-surface object-cover"
+        />
+      ) : (
+        <div className="size-12 shrink-0 rounded-lg bg-surface" />
+      )}
+
+      {/* Product details */}
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-medium text-ink">
+          {item.name}
+        </p>
+
+        <div className="mt-1.5 flex items-center gap-2">
+          <span className="text-xs text-ink-soft">Qty:</span>
+
+          <div className="flex items-center rounded-lg border border-line bg-surface">
+            <button
+              type="button"
+              disabled={item.qty <= 1}
+              onClick={() =>
+                onQtyChange(item.productId, item.qty - 1)
+              }
+              aria-label={`Decrease quantity of ${item.name}`}
+              className="grid size-7 place-items-center text-ink-soft hover:text-brand disabled:opacity-40"
+            >
+              −
+            </button>
+
+            <span className="min-w-6 text-center text-sm tabular-nums">
+              {item.qty}
+            </span>
+
+            <button
+              type="button"
+              onClick={() =>
+                onQtyChange(item.productId, item.qty + 1)
+              }
+              aria-label={`Increase quantity of ${item.name}`}
+              className="grid size-7 place-items-center text-brand hover:bg-brand/5"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Price and remove */}
+      <div className="flex shrink-0 flex-col items-end gap-2">
+        <button
+          type="button"
+          onClick={() => onRemove(item.productId)}
+          aria-label={`Remove ${item.name}`}
+          className="grid size-6 place-items-center rounded-md bg-danger/10 text-danger hover:bg-danger/20"
+        >
+          ×
+        </button>
+
+        <span className="font-price text-sm font-semibold text-ink">
+          {formatPrice(item.price * item.qty)}
+        </span>
+      </div>
+    </li>
+  ))}
+</ul>
 
           <div className="flex flex-col gap-2 border-t border-line pt-3">
             <p className={row}>
