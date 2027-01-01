@@ -6,7 +6,7 @@ import QuantityStepper from "../ui/QuantityStepper.jsx";
 const CheckoutItems = ({ items, onQty, onRemove, className = "" }) => (
   <section
     aria-label="Your items"
-    className={`rounded-xl border border-line bg-surface p-3 ${className}`}
+    className={`rounded-xl border border-line bg-surface p-3 ${className} shadow-sm md:p-5`}
   >
     <h2 className="border-l-4 border-brand pl-3 font-sans text-md font-bold text-ink">
       Your items

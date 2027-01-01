@@ -167,7 +167,7 @@ const Checkout = () => {
         <div className="flex flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <AddressForm form={form} onSubmit={submit} />
 
-          <section className="rounded-xl border border-line bg-surface p-3 md:p-5">
+          <section className="rounded-xl border border-line bg-surface p-3 md:p-5 shadow-sm">
             <h4 className="font-sans text-md font-bold text-ink">
               Cash on Delivery
             </h4>
@@ -179,7 +179,7 @@ const Checkout = () => {
 
         <aside
           aria-label="Order summary"
-          className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3 md:p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-2"
+          className="flex flex-col gap-3 rounded-xl border border-line bg-surface shadow-sm p-3 md:p-5 lg:sticky lg:top-4 lg:col-start-2 lg:row-start-2"
         >
           <div className="flex flex-col gap-2">
             <p className={row}>
