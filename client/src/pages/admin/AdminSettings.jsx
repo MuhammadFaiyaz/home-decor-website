@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Save } from "lucide-react";
 import AnnouncementCard from "../../components/admin/AnnouncementCard.jsx";
 import DeliverySettingsCard from "../../components/admin/DeliverySettingsCard.jsx";
 import HeroBannerCard from "../../components/admin/HeroBannerCard.jsx";
@@ -64,7 +65,7 @@ const AdminSettings = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex min-w-0 flex-col gap-4">
       <title>Store Settings | Admin</title>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -76,13 +77,17 @@ const AdminSettings = () => {
             Delivery fees, announcement bar, and homepage banners.
           </p>
         </div>
-        <button
+        <Button
           type="submit"
-          disabled={mutation.isPending || uploading}
-          className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+          shape="square"
+          size="xs"
+          className="w-full sm:w-auto lg:h-12 lg:px-5"
+          loading={mutation.isPending}
+          disabled={uploading}
         >
-          {mutation.isPending ? "Saving..." : "Save changes"}
-        </button>
+          <Save className="size-4" aria-hidden="true" />
+          Save changes
+        </Button>
       </div>
 
       <DeliverySettingsCard form={form} onChange={setField} />

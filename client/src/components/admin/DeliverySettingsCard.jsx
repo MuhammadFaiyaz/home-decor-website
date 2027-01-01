@@ -1,50 +1,62 @@
+import { Truck } from "lucide-react";
+import {
+  cardClass,
+  cardHeadClass,
+  fieldClass,
+  iconClass,
+  labelClass,
+  titleClass,
+} from "./formStyles.js";
+
+const AMOUNTS = [
+  { key: "deliveryInsideDhaka", label: "Inside Dhaka (৳)" },
+  { key: "deliveryOutsideDhaka", label: "Outside Dhaka (৳)" },
+  {
+    key: "freeDeliveryThreshold",
+    label: "Free delivery above (৳)",
+    hint: "0 means no free delivery",
+  },
+];
+
 const DeliverySettingsCard = ({ form, onChange }) => (
-  <section className="grid gap-4 rounded-2xl border border-[#e6ebf3] bg-surface p-5 shadow-xs sm:grid-cols-3">
-    <label className="space-y-1 text-sm">
-      <span className="font-medium text-admin-ink">Inside Dhaka (৳)</span>
-      <input
-        type="number"
-        min={0}
-        required
-        value={form.deliveryInsideDhaka}
-        onChange={(e) => onChange("deliveryInsideDhaka", e.target.value)}
-        className="w-full rounded-xl border border-admin-line px-3 py-2"
-      />
-    </label>
-    <label className="space-y-1 text-sm">
-      <span className="font-medium text-admin-ink">Outside Dhaka (৳)</span>
-      <input
-        type="number"
-        min={0}
-        required
-        value={form.deliveryOutsideDhaka}
-        onChange={(e) => onChange("deliveryOutsideDhaka", e.target.value)}
-        className="w-full rounded-xl border border-admin-line px-3 py-2"
-      />
-    </label>
-    <label className="space-y-1 text-sm">
-      <span className="font-medium text-admin-ink">
-        Free delivery above (৳)
-      </span>
-      <input
-        type="number"
-        min={0}
-        required
-        value={form.freeDeliveryThreshold}
-        onChange={(e) => onChange("freeDeliveryThreshold", e.target.value)}
-        className="w-full rounded-xl border border-admin-line px-3 py-2"
-      />
-      <p className="text-xs text-admin-soft">0 means no free delivery</p>
-    </label>
-    <label className="space-y-1 text-sm sm:col-span-3">
-      <span className="font-medium text-admin-ink">Hotline / WhatsApp</span>
-      <input
-        value={form.hotline}
-        onChange={(e) => onChange("hotline", e.target.value)}
-        placeholder="+8801XXXXXXXXX"
-        className="w-full rounded-xl border border-admin-line px-3 py-2"
-      />
-    </label>
+  <section className={cardClass}>
+    <div className={cardHeadClass}>
+      <h2 className={titleClass}>
+        <span className={iconClass}>
+          <Truck className="size-4" aria-hidden="true" />
+        </span>
+        Delivery and contact
+      </h2>
+    </div>
+
+    <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
+      {AMOUNTS.map(({ key, label, hint }) => (
+        <label key={key} className="block min-w-0">
+          <span className={labelClass}>{label}</span>
+          <input
+            type="number"
+            min={0}
+            required
+            value={form[key]}
+            onChange={(e) => onChange(key, e.target.value)}
+            className={fieldClass}
+          />
+          {hint && (
+            <span className="mt-1 block text-xs text-admin-soft">{hint}</span>
+          )}
+        </label>
+      ))}
+
+      <label className="block min-w-0 sm:col-span-3">
+        <span className={labelClass}>Hotline / WhatsApp</span>
+        <input
+          value={form.hotline}
+          onChange={(e) => onChange("hotline", e.target.value)}
+          placeholder="+8801XXXXXXXXX"
+          className={fieldClass}
+        />
+      </label>
+    </div>
   </section>
 );
 
