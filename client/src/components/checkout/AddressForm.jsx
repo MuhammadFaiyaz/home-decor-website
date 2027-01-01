@@ -17,12 +17,12 @@ const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
     >
       <h2 className="relative border-b border-brand/50 pb-3 pl-4 text-lg font-semibold text-ink">
         <span className="absolute bottom-3 left-0 top-0 w-1 rounded-full bg-brand" />
-        ডেলিভারি ঠিকানা
+        Delivery Address
       </h2>
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Input
-          placeholder="আপনার নাম"
+          placeholder="Your name"
           autoComplete="name"
           error={errors.customer?.name?.message}
           {...register("customer.name")}
@@ -32,7 +32,7 @@ const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="আপনার মোবাইল নম্বর"
+          placeholder="Your mobile number"
           error={errors.customer?.phone?.message}
           {...register("customer.phone")}
         />
@@ -41,13 +41,13 @@ const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
       <Input
         type="email"
         autoComplete="email"
-        placeholder="ইমেইল ঠিকানা (ঐচ্ছিক)"
+        placeholder="Email address (optional)"
         error={errors.customer?.email?.message}
         {...register("customer.email")}
       />
 
       <Select
-        placeholder="জেলা নির্বাচন করুন"
+        placeholder="Select district"
         error={errors.shippingAddress?.district?.message}
         {...register("shippingAddress.district")}
       >
@@ -60,7 +60,7 @@ const AddressForm = ({ form, onSubmit, id = "checkout-form" }) => {
 
       <Input
         autoComplete="street-address"
-        placeholder="থানা, বাড়ি/ফ্ল্যাট নম্বর, রোড/এলাকা"
+        placeholder="Thana, house/flat number, road/area"
         error={errors.shippingAddress?.address?.message}
         {...register("shippingAddress.address")}
       />
