@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 import { parseAxiosError } from "../../api/axios.js";
 import { fetchAdminCategories } from "../../api/category.api.js";
@@ -23,6 +24,7 @@ import { useDebounce } from "../../hooks/useDebounce.js";
 import { resized } from "../../utils/imageUrl.js";
 import { formatPrice } from "../../utils/money.js";
 import ProductFlagsCell from "../../components/admin/ProductFlagsCell.jsx";
+import { cn } from "../../utils/cn.js";
 
 const LIMIT = 10;
 
@@ -67,47 +69,83 @@ const Price = ({ product }) => (
   </div>
 );
 
-const Actions = ({ product, onDeactivate, onActivate, onDelete, busy }) => (
-  <div className="flex items-center gap-1">
-    <Link
-      to={`/admin/products/${product._id}/edit`}
-      aria-label={`Edit ${product.name}`}
-      className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-brand hover:bg-brand-soft"
+// bar: full-width footer on phone cards. Otherwise icon buttons for the table.
+const Actions = ({
+  product,
+  onDeactivate,
+  onActivate,
+  onDelete,
+  busy,
+  bar = false,
+}) => {
+  const button = (tone) =>
+    cn(
+      "cursor-pointer transition disabled:opacity-50",
+      bar
+        ? "flex min-h-11 flex-1 items-center justify-center gap-1.5 text-xs font-semibold"
+        : "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-lg border border-admin-line text-xs font-semibold lg:px-2.5",
+      tone,
+    );
+
+  const content = (Icon, text) => (
+    <>
+      <Icon className="size-4" aria-hidden="true" />
+      <span className={bar ? undefined : "hidden lg:inline"}>{text}</span>
+    </>
+  );
+
+  return (
+    <div
+      className={
+        bar
+          ? "flex divide-x divide-admin-line border-t border-admin-line"
+          : "flex justify-end gap-1.5"
+      }
     >
-      Edit
-    </Link>
-    {product.isActive ? (
-      <button
-        type="button"
-        onClick={() => onDeactivate(product)}
-        aria-label={`Deactivate ${product.name}`}
-        className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs font-medium text-danger hover:bg-danger-soft"
+      <Link
+        to={`/admin/products/${product._id}/edit`}
+        aria-label={`Edit ${product.name}`}
+        title="Edit"
+        className={button("text-brand hover:bg-brand-soft")}
       >
-        Deactivate
-      </button>
-    ) : (
-      <>
+        {content(Pencil, "Edit")}
+      </Link>
+      {product.isActive ? (
         <button
           type="button"
-          disabled={busy}
-          onClick={() => onActivate(product)}
-          aria-label={`Activate ${product.name}`}
-          className="inline-flex min-h-9 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-success hover:bg-success-soft disabled:opacity-50"
+          onClick={() => onDeactivate(product)}
+          aria-label={`Deactivate ${product.name}`}
+          title="Deactivate"
+          className={button("text-danger hover:bg-danger-soft")}
         >
-          Activate
+          {content(EyeOff, "Deactivate")}
         </button>
-        <button
-          type="button"
-          onClick={() => onDelete(product)}
-          aria-label={`Delete ${product.name} permanently`}
-          className="inline-flex min-h-9 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-danger hover:bg-danger-soft"
-        >
-          Delete
-        </button>
-      </>
-    )}
-  </div>
-);
+      ) : (
+        <>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => onActivate(product)}
+            aria-label={`Activate ${product.name}`}
+            title="Activate"
+            className={button("text-success hover:bg-success-soft")}
+          >
+            {content(Eye, "Activate")}
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(product)}
+            aria-label={`Delete ${product.name} permanently`}
+            title="Delete"
+            className={button("text-danger hover:bg-danger-soft")}
+          >
+            {content(Trash2, "Delete")}
+          </button>
+        </>
+      )}
+    </div>
+  );
+};
 
 const ListSkeleton = () => (
   <div className="flex flex-col gap-3">
@@ -306,9 +344,9 @@ const AdminProducts = () => {
             {products.map((p) => (
               <li
                 key={p._id}
-                className="rounded-xl border border-admin-line bg-surface p-3"
+                className="overflow-hidden rounded-xl border border-admin-line bg-surface"
               >
-                <div className="flex gap-3">
+                <div className="flex items-start gap-3 p-3">
                   <Thumb product={p} className="size-16" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-admin-ink">
@@ -320,24 +358,23 @@ const AdminProducts = () => {
                     <div className="mt-1 text-sm">
                       <Price product={p} />
                     </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <StockBadge stock={p.stock} />
+                      <StatusBadge isActive={p.isActive} />
+                    </div>
                   </div>
+                  <ProductFlagsCell product={p} />
                 </div>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    <StockBadge stock={p.stock} />
-                    <StatusBadge isActive={p.isActive} />
-                    <ProductFlagsCell product={p} />
-                  </div>
-                  <Actions
-                    product={p}
-                    busy={toggle.isPending}
-                    onDeactivate={setTarget}
-                    onDelete={setDeleteTarget}
-                    onActivate={(product) =>
-                      toggle.mutate({ product, activate: true })
-                    }
-                  />
-                </div>
+                <Actions
+                  bar
+                  product={p}
+                  busy={toggle.isPending}
+                  onDeactivate={setTarget}
+                  onDelete={setDeleteTarget}
+                  onActivate={(product) =>
+                    toggle.mutate({ product, activate: true })
+                  }
+                />
               </li>
             ))}
           </ul>
@@ -348,63 +385,57 @@ const AdminProducts = () => {
               <caption className="sr-only">Products</caption>
               <thead className="bg-admin-bg text-xs font-medium text-admin-soft">
                 <tr>
-                  <th scope="col" className="px-4 py-3">
+                  <th scope="col" className="w-px py-3 pl-3 pr-2">
                     Product
                   </th>
-                  <th scope="col" className="hidden px-4 py-3 lg:table-cell">
-                    Category
-                  </th>
-                  <th scope="col" className="px-4 py-3">
+                  <th scope="col" className="w-1/2 px-2 py-3">
                     Price
                   </th>
-                  <th scope="col" className="px-4 py-3">
+                  <th scope="col" className="w-px px-2 py-3">
                     Stock
                   </th>
-                  <th scope="col" className="px-4 py-3">
+                  <th scope="col" className="w-px px-2 py-3">
                     Status
                   </th>
                   {/* Desktop table header */}
-                  <th scope="col" className="px-4 py-3">
+                  <th scope="col" className="w-1/2 px-2 py-3">
                     Featured
                   </th>
-                  <th scope="col" className="px-4 py-3">
-                    <span className="sr-only">Actions</span>
+                  <th scope="col" className="w-px py-3 pl-2 pr-3 text-right">
+                    Actions
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {products.map((p) => (
                   <tr key={p._id} className="border-t border-admin-line">
-                    <td className="px-4 py-3">
+                    <td className="py-2.5 pl-3 pr-2">
                       <div className="flex items-center gap-3">
                         <Thumb product={p} className="size-11" />
-                        <div className="min-w-0">
+                        <div className="w-40 min-w-0 lg:w-48 xl:w-72">
                           <p className="truncate font-medium text-admin-ink">
                             {p.name}
                           </p>
                           <p className="truncate text-xs text-admin-soft">
-                            {p.slug}
+                            {p.category?.name ?? "No category"}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="hidden whitespace-nowrap px-4 py-3 lg:table-cell">
-                      {p.category?.name ?? "No category"}
-                    </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-2 py-2.5">
                       <Price product={p} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-2 py-2.5">
                       <StockBadge stock={p.stock} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-2 py-2.5">
                       <StatusBadge isActive={p.isActive} />
                     </td>
                     {/* Desktop table row */}
-                    <td className="px-4 py-3">
+                    <td className="px-2 py-2.5">
                       <ProductFlagsCell product={p} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="py-2.5 pl-2 pr-3">
                       <Actions
                         product={p}
                         busy={toggle.isPending}

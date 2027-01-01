@@ -277,7 +277,7 @@ const AdminLayout = () => {
         />
         <div
           className={cn(
-            "relative z-10 h-full max-w-[85vw] transition-transform will-change-transform motion-reduce:transition-none",
+            "relative z-10 h-full max-w-[85vw] transition-transform  motion-reduce:transition-none",
             drawerOpen
               ? "translate-x-0 shadow-2xl duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "-translate-x-full duration-200 ease-[cubic-bezier(0.4,0,1,1)]",
@@ -362,7 +362,10 @@ const AdminLayout = () => {
               <ExternalLink className="size-3.5 text-admin-soft" />
             </Link>
 
-            <a href="/" target="_blank" rel="noopener noreferrer"
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="grid size-[38px] place-items-center rounded-[10px] text-admin-ink transition-colors hover:bg-admin-bg lg:hidden"
             >
               <Store className="size-5 text-brand" />
@@ -401,7 +404,7 @@ const AdminLayout = () => {
           </div>
         </div>
 
-        <main className="mx-auto w-full max-w-[1220px] flex-1 px-2 py-4 lg:px-[30px] lg:py-[26px]">
+        <main className="mx-auto w-full max-w-[1400px] flex-1 p-2  lg:py-4">
           <Outlet />
         </main>
       </div>
