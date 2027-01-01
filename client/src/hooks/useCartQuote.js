@@ -5,11 +5,9 @@ import { useDebounce } from "./useDebounce.js";
 // Asks the server for the real price and stock of everything in the cart.
 // The request is built from the debounced text, so key and request always match.
 export const useCartQuote = (items) => {
+    const current = items.map((i) => `${i.productId}:${i.qty}`).join(",");
   // Waiting 500ms avoids one request for every click on "+"
-  const signature = useDebounce(
-    items.map((i) => `${i.productId}:${i.qty}`).join(","),
-    500,
-  );
+  const signature = useDebounce(current, 500);
 
   const lines = signature
     ? signature.split(",").map((part) => {
@@ -18,7 +16,7 @@ export const useCartQuote = (items) => {
       })
     : [];
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ["cart-quote", signature],
     queryFn: () => quoteCart(lines),
     enabled: lines.length > 0,
@@ -26,4 +24,7 @@ export const useCartQuote = (items) => {
     staleTime: 0, // opening the cart always checks again
     retry: 1,
   });
+
+  // True while the cart has changes that are not sent yet
+  return { ...query, isOutdated: current !== signature };
 };
