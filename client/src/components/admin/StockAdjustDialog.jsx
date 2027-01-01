@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { useAdjustStock } from "../../hooks/useInventory.js";
 import { ADJUST_REASONS, MAX_STOCK } from "../../utils/inventory.js";
 import ConfirmDialog from "../ui/ConfirmDialog.jsx";
 
 const fieldClass =
-  "mt-1 h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
-const label = "mt-3 block font-medium text-admin-ink";
+  "mt-1.5 h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] px-3 text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
+const label =
+  "mt-3 block text-xs font-semibold uppercase tracking-wider text-admin-soft";
 
 // Render it with key={product?._id}, so the form starts fresh for every product
 const StockAdjustDialog = ({ product, onClose }) => {
@@ -59,31 +61,38 @@ const StockAdjustDialog = ({ product, onClose }) => {
       onConfirm={submit}
       onCancel={onClose}
     >
-       <p>
-        <strong className="text-admin-ink">{product?.name}</strong> has{" "}
-        <strong className="text-admin-ink">{current}</strong> in stock.
-      </p>
+      <div className="flex items-center justify-between gap-3 rounded-[10px] border border-admin-line bg-admin-bg px-3 py-2.5">
+        <p className="min-w-0 truncate text-sm font-semibold text-admin-ink">
+          {product?.name}
+        </p>
+        <span className="shrink-0 rounded-full bg-brand px-2.5 py-0.5 text-xs font-bold text-white">
+          {current} in stock
+        </span>
+      </div>
 
       <label htmlFor="adjust-reason" className={label}>
         Reason
       </label>
 
-      <select
-        id="adjust-reason"
-        value={reason}
-        onChange={(e) => {
-          setReason(e.target.value);
-          setError("");
-        }}
-        className={fieldClass}
-      >
-        <option value="">Choose a reason</option>
-        {ADJUST_REASONS.map((r) => (
-          <option key={r.value} value={r.value}>
-            {r.label}
-          </option>
-        ))}
-      </select>
+      <div className="relative">
+        <select
+          id="adjust-reason"
+          value={reason}
+          onChange={(e) => {
+            setReason(e.target.value);
+            setError("");
+          }}
+          className={`${fieldClass} cursor-pointer appearance-none pr-9`}
+        >
+          <option value="">Choose a reason</option>
+          {ADJUST_REASONS.map((r) => (
+            <option key={r.value} value={r.value}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 mt-[3px] size-4 -translate-y-1/2 text-admin-soft" />
+      </div>
 
       {option && (
         <>
@@ -117,7 +126,7 @@ const StockAdjustDialog = ({ product, onClose }) => {
           />
 
           {after !== null && change !== 0 && after >= 0 && (
-            <p className="mt-3 rounded-lg bg-admin-bg px-3 py-2 text-admin-ink">
+            <p className="mt-3 rounded-[10px] bg-brand-soft px-3 py-2 text-sm text-brand">
               Stock will go from <strong>{current}</strong> to{" "}
               <strong>{after}</strong> ({change > 0 ? "+" : ""}
               {change})
@@ -127,7 +136,10 @@ const StockAdjustDialog = ({ product, onClose }) => {
       )}
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-danger">
+        <p
+          role="alert"
+          className="mt-3 rounded-[10px] bg-danger-soft px-3 py-2 text-sm text-danger"
+        >
           {error}
         </p>
       )}
