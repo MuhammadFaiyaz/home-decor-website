@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import {
+  AlertTriangle,
+  ChevronDown,
+  History,
+  Package,
+  PackageX,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import { StockBadge } from "../../components/admin/ProductBadges.jsx";
 import StockAdjustDialog from "../../components/admin/StockAdjustDialog.jsx";
 import Alert from "../../components/ui/Alert.jsx";
@@ -19,7 +29,22 @@ import { formatDate } from "../../utils/order.js";
 const LIMIT = 20;
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-admin-line bg-surface px-4 text-base text-admin-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "h-10 w-full rounded-[10px] border border-admin-line bg-[#f8fafd] text-sm text-admin-ink transition-colors hover:border-brand/40 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20";
+
+const selectClass = `${fieldClass} cursor-pointer appearance-none pl-3 pr-9 font-medium`;
+
+const toolbarClass =
+  "flex flex-col gap-2 rounded-xl border border-admin-line bg-surface p-2 shadow-xs sm:flex-row sm:items-center";
+
+const tableWrap =
+  "overflow-x-auto rounded-xl border border-admin-line bg-surface";
+
+const theadClass =
+  "bg-brand text-xs font-semibold uppercase tracking-wider text-white";
+
+const Chevron = () => (
+  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
+);
 
 const FILTERS = [
   { value: "attention", label: "Needs attention" },
@@ -65,22 +90,96 @@ const Thumb = ({ product }) => {
   );
 };
 
-const SummaryCard = ({ label, value, tone, active, onClick }) => (
+const SummaryCard = ({
+  label,
+  value,
+  tone,
+  icon: Icon,
+  iconClass,
+  active,
+  onClick,
+}) => (
   <button
     type="button"
     onClick={onClick}
     aria-pressed={active}
     className={cn(
-      "cursor-pointer rounded-xl border bg-surface p-4 text-left transition hover:shadow-md",
+      "flex cursor-pointer items-center gap-3 rounded-xl border bg-surface p-3 text-left shadow-xs transition hover:shadow-md md:p-4",
       active ? "border-brand ring-2 ring-brand/20" : "border-admin-line",
     )}
   >
-    <p className="text-xs font-medium text-admin-soft">{label}</p>
-    <p className={cn("mt-1 font-price text-3xl font-bold", tone)}>
-      {value ?? "–"}
-    </p>
+    <span
+      className={cn(
+        "hidden size-11 shrink-0 place-items-center rounded-[10px] sm:grid",
+        iconClass,
+      )}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+    </span>
+    <span className="min-w-0">
+      <span className="block text-xs font-medium text-admin-soft">{label}</span>
+      <span className={cn("block font-price text-2xl font-bold", tone)}>
+        {value ?? "–"}
+      </span>
+    </span>
   </button>
 );
+
+// bar: full-width footer on phone cards. Otherwise buttons for the table.
+const StockActions = ({ product, onAdjust, onHistory, bar = false }) => {
+  const button = (tone) =>
+    cn(
+      "inline-flex cursor-pointer items-center justify-center gap-1.5 text-xs font-semibold transition",
+      bar
+        ? "min-h-11 flex-1"
+        : "h-9 rounded-lg border border-admin-line px-2.5",
+      tone,
+    );
+
+  return (
+    <div
+      className={
+        bar
+          ? "flex divide-x divide-admin-line border-t border-admin-line"
+          : "flex justify-end gap-1.5"
+      }
+    >
+      <button
+        type="button"
+        onClick={() => onAdjust(product)}
+        aria-label={`Adjust stock of ${product.name}`}
+        className={button("text-brand hover:bg-brand-soft")}
+      >
+        <SlidersHorizontal className="size-4" aria-hidden="true" />
+        Adjust
+      </button>
+      <button
+        type="button"
+        onClick={() => onHistory(product)}
+        aria-label={`Stock history of ${product.name}`}
+        className={button("text-admin-text hover:bg-admin-bg")}
+      >
+        <History className="size-4" aria-hidden="true" />
+        History
+      </button>
+    </div>
+  );
+};
+
+const ProductInfo = ({ product, inactive }) => (
+  <div className="flex min-w-0 items-center gap-3">
+    <Thumb product={product} />
+    <div className="min-w-0">
+      <p className="truncate font-medium text-admin-ink">{product.name}</p>
+      <p className="truncate text-xs text-admin-soft">
+        {product.category?.name ?? "No category"}
+        {product.sku ? ` · ${product.sku}` : ""}
+        {inactive ? " · Inactive" : ""}
+      </p>
+    </div>
+  </div>
+);
+
 const AdminInventory = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -138,6 +237,9 @@ const AdminInventory = () => {
   const meta = current.data?.meta;
   const productName = history.data?.movements?.[0]?.product?.name;
 
+  const showHistory = (p) => updateParams({ view: "history", product: p._id });
+  const filtering = Boolean(q || filter !== "all");
+
   return (
     <div className="flex flex-col gap-5">
       <title>Inventory | Admin</title>
@@ -148,6 +250,8 @@ const AdminInventory = () => {
 
       <div className="grid grid-cols-3 gap-3">
         <SummaryCard
+          icon={PackageX}
+          iconClass="bg-danger-soft text-danger"
           label="Out of stock"
           value={summary?.out}
           tone="text-danger"
@@ -155,6 +259,8 @@ const AdminInventory = () => {
           onClick={() => updateParams({ view: "", filter: "out" })}
         />
         <SummaryCard
+          icon={AlertTriangle}
+          iconClass="bg-warning-soft text-warning"
           label={`Low (${summary?.lowStockAt ?? 5} or fewer)`}
           value={summary?.low}
           tone="text-warning"
@@ -162,6 +268,8 @@ const AdminInventory = () => {
           onClick={() => updateParams({ view: "", filter: "attention" })}
         />
         <SummaryCard
+          icon={Package}
+          iconClass="bg-brand-soft text-brand"
           label="Active products"
           value={summary?.active}
           tone="text-admin-ink"
@@ -171,7 +279,11 @@ const AdminInventory = () => {
       </div>
 
       {/* View switch */}
-      <div className="flex gap-2" role="group" aria-label="Inventory view">
+      <div
+        className="flex w-fit gap-1 rounded-xl border border-admin-line bg-surface p-1"
+        role="group"
+        aria-label="Inventory view"
+      >
         {[
           ["stock", "Stock"],
           ["history", "History"],
@@ -187,10 +299,10 @@ const AdminInventory = () => {
               })
             }
             className={cn(
-              "cursor-pointer rounded-full border px-5 py-2 text-sm font-semibold transition",
+              "cursor-pointer rounded-[10px] px-5 py-1.5 text-sm font-semibold transition",
               view === value
-                ? "border-brand bg-brand text-white"
-                : "border-admin-line bg-surface text-admin-text hover:border-brand",
+                ? "bg-brand text-white"
+                : "text-admin-text hover:bg-admin-bg",
             )}
           >
             {text}
@@ -199,22 +311,23 @@ const AdminInventory = () => {
       </div>
 
       {view === "stock" ? (
-        <div className="grid gap-3 sm:grid-cols-[1fr_14rem]">
-          <div>
+        <div className={toolbarClass}>
+          <div className="relative sm:flex-1">
             <label htmlFor="inv-search" className="sr-only">
               Search products
             </label>
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-admin-soft" />
             <input
               id="inv-search"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name or SKU"
-              className={fieldClass}
+              className={`${fieldClass} pl-9 pr-3`}
             />
           </div>
 
-          <div>
+          <div className="relative sm:w-52">
             <label htmlFor="inv-filter" className="sr-only">
               Show
             </label>
@@ -222,7 +335,7 @@ const AdminInventory = () => {
               id="inv-filter"
               value={filter}
               onChange={(e) => updateParams({ filter: e.target.value })}
-              className={fieldClass}
+              className={selectClass}
             >
               {FILTERS.map((f) => (
                 <option key={f.value} value={f.value}>
@@ -230,11 +343,26 @@ const AdminInventory = () => {
                 </option>
               ))}
             </select>
+            <Chevron />
           </div>
+
+          {filtering && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                updateParams({ q: "", filter: "" });
+              }}
+              className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-semibold text-danger transition-colors hover:bg-danger-soft"
+            >
+              <X className="size-4" />
+              Clear
+            </button>
+          )}
         </div>
       ) : (
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="w-full sm:w-64">
+        <div className={toolbarClass}>
+          <div className="relative sm:w-64">
             <label htmlFor="inv-reason" className="sr-only">
               Reason
             </label>
@@ -242,7 +370,7 @@ const AdminInventory = () => {
               id="inv-reason"
               value={reason}
               onChange={(e) => updateParams({ reason: e.target.value })}
-              className={fieldClass}
+              className={selectClass}
             >
               <option value="">All reasons</option>
               {Object.entries(REASON_LABEL).map(([value, text]) => (
@@ -251,14 +379,16 @@ const AdminInventory = () => {
                 </option>
               ))}
             </select>
+            <Chevron />
           </div>
           {product && (
             <button
               type="button"
               onClick={() => updateParams({ product: "" })}
-              className="cursor-pointer rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-brand hover:bg-brand-light"
+              className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-brand-soft px-3 text-sm font-semibold text-brand hover:bg-brand-light"
             >
-              {productName ?? "One product"} ✕
+              {productName ?? "One product"}
+              <X className="size-4" />
             </button>
           )}
         </div>
@@ -305,49 +435,76 @@ const AdminInventory = () => {
           )}
         >
           {view === "stock" ? (
-            <ul className="flex flex-col gap-3">
-              {items.map((p) => (
-                <li
-                  key={p._id}
-                  className="flex flex-wrap items-center gap-3 rounded-xl border border-admin-line bg-surface p-3"
-                >
-                  <Thumb product={p} />
-                  <div className="min-w-0 flex-1 basis-40">
-                    <p className="truncate font-medium text-admin-ink">
-                      {p.name}
-                    </p>
-                    <p className="truncate text-xs text-admin-soft">
-                      {p.category?.name ?? "No category"}
-                      {p.sku ? ` · ${p.sku}` : ""}
-                    </p>
-                  </div>
-                  <StockBadge stock={p.stock} />
-                  {filter === "inactive" && (
-                    <span className="rounded-full bg-admin-bg px-2.5 py-0.5 text-xs font-medium text-admin-soft">
-                      Inactive
-                    </span>
-                  )}
-                  <div className="flex gap-1">
-                    <Button
-                      size="xs"
-                      shape="rounded"
-                      onClick={() => setAdjusting(p)}
-                    >
-                      Adjust
-                    </Button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateParams({ view: "history", product: p._id })
-                      }
-                      className="inline-flex h-10 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-brand hover:bg-brand-soft"
-                    >
-                      History
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <>
+              {/* Phones: cards */}
+              <ul className="flex flex-col gap-3 md:hidden">
+                {items.map((p) => (
+                  <li
+                    key={p._id}
+                    className="overflow-hidden rounded-xl border border-admin-line bg-surface"
+                  >
+                    <div className="flex items-start justify-between gap-3 p-3">
+                      <ProductInfo
+                        product={p}
+                        inactive={filter === "inactive"}
+                      />
+                      <StockBadge stock={p.stock} />
+                    </div>
+                    <StockActions
+                      bar
+                      product={p}
+                      onAdjust={setAdjusting}
+                      onHistory={showHistory}
+                    />
+                  </li>
+                ))}
+              </ul>
+
+              {/* Tablet and up: table */}
+              <div className={cn("hidden md:block", tableWrap)}>
+                <table className="w-full text-left text-sm">
+                  <caption className="sr-only">Stock levels</caption>
+                  <thead className={theadClass}>
+                    <tr>
+                      <th scope="col" className="w-1/2 py-3 pl-3 pr-2">
+                        Product
+                      </th>
+                      <th scope="col" className="w-1/2 px-2 py-3">
+                        Stock
+                      </th>
+                      <th
+                        scope="col"
+                        className="w-px py-3 pl-2 pr-3 text-right"
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {items.map((p) => (
+                      <tr key={p._id} className="border-t border-admin-line">
+                        <td className="max-w-0 py-2.5 pl-3 pr-2">
+                          <ProductInfo
+                            product={p}
+                            inactive={filter === "inactive"}
+                          />
+                        </td>
+                        <td className="whitespace-nowrap px-2 py-2.5">
+                          <StockBadge stock={p.stock} />
+                        </td>
+                        <td className="py-2.5 pl-2 pr-3">
+                          <StockActions
+                            product={p}
+                            onAdjust={setAdjusting}
+                            onHistory={showHistory}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           ) : (
             <>
               {/* Phones: cards */}
@@ -358,10 +515,10 @@ const AdminInventory = () => {
               </ul>
 
               {/* Tablet and up: table */}
-              <div className="hidden overflow-x-auto rounded-xl border border-admin-line bg-surface md:block">
+              <div className={cn("hidden md:block", tableWrap)}>
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">Stock history</caption>
-                  <thead className="bg-admin-bg text-xs font-medium text-admin-soft">
+                  <thead className={theadClass}>
                     <tr>
                       <th scope="col" className="px-4 py-3">
                         When
