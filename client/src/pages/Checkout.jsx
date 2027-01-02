@@ -40,7 +40,7 @@ const Checkout = () => {
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
       customer: { name: "", phone: "", email: "" },
-      shippingAddress: { district: "", area: "", address: "", note: "" },
+      shippingAddress: { district: "", address: "", note: "" },
     },
   });
 
@@ -73,7 +73,6 @@ const Checkout = () => {
         },
         shippingAddress: {
           district: values.shippingAddress.district,
-          area: values.shippingAddress.area,
           address: values.shippingAddress.address,
           note: values.shippingAddress.note || undefined,
         },

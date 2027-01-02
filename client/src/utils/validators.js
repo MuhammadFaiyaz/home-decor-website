@@ -110,11 +110,6 @@ export const checkoutSchema = z.object({
   }),
   shippingAddress: z.object({
     district: z.string().min(1, "Select a district"),
-    area: z
-      .string({ error: "Area is required" })
-      .trim()
-      .min(2, "Area is required")
-      .max(80),
     address: z
       .string({ error: "Address is required" })
       .trim()

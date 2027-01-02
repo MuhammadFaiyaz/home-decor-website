@@ -102,7 +102,6 @@ export const createOrderValidator = z.object({
     }),
     shippingAddress: z.object({
       district: z.enum(DISTRICTS, { error: "Select a district" }),
-      area: z.string({ error: "Area is required" }).trim().min(2).max(80),
       address: z
         .string({ error: "Address is required" })
         .trim()

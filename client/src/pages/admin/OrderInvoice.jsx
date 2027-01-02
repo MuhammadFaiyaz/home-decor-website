@@ -17,7 +17,7 @@ const OrderInvoice = () => {
     return <p className="p-6 text-danger">Could not load this order.</p>;
 
   const paid = order.status === "delivered";
-  const address = `${order.shippingAddress.address}, ${order.shippingAddress.area}, ${order.shippingAddress.district}`;
+  const address = `${order.shippingAddress.address}, ${order.shippingAddress.district}`;
 
   return (
     <div className="min-h-screen bg-muted print:bg-white">

@@ -57,7 +57,7 @@ const OrderSuccess = () => {
             <p className="font-medium text-ink">{order.customer.name}</p>
             <p>{order.customer.phone}</p>
             <p>
-              {order.shippingAddress.address}, {order.shippingAddress.area},{" "}
+              {order.shippingAddress.address}, {" "}
               {order.shippingAddress.district}
             </p>
           </div>

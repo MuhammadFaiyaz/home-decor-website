@@ -77,7 +77,6 @@ const orderSchema = new mongoose.Schema(
     },
     shippingAddress: {
       district: { type: String, required: true, enum: DISTRICTS },
-      area: { type: String, required: true, trim: true, maxlength: 80 },
       address: { type: String, required: true, trim: true, maxlength: 300 },
       note: { type: String, trim: true, maxlength: 300 },
     },

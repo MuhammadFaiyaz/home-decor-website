@@ -313,7 +313,7 @@ const AdminOrderDetails = () => {
               </p>
               {order.customer.email && <p>{order.customer.email}</p>}
               <p className="mt-2">
-                {order.shippingAddress.address}, {order.shippingAddress.area},{" "}
+                {order.shippingAddress.address},{" "}
                 {order.shippingAddress.district}
               </p>
               {order.shippingAddress.note && (
