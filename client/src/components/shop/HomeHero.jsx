@@ -28,7 +28,7 @@ const Slider = ({ banners }) => {
   return (
     <div
       aria-roledescription="carousel"
-      className="relative grid h-full min-h-64 overflow-hidden rounded-3xl bg-brand-navy md:min-h-96"
+      className="relative grid h-full min-h-64 overflow-hidden rounded-md bg-brand-navy md:min-h-96"
       onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
       onFocus={() => setPaused(true)}

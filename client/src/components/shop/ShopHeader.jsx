@@ -14,7 +14,7 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-1 md:gap-3 md:px-8 md:py-1.5 lg:gap-8 lg:py-3">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-1 md:gap-3 md:px-8 md:py-2.5 lg:gap-8 lg:py-3.5">
         <button
           type="button"
           onClick={onMenu}

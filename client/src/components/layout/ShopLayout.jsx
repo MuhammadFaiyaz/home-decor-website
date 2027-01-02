@@ -72,7 +72,7 @@ const ShopLayout = () => {
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto w-full max-w-7xl flex-1 px-3 py-3 focus:outline-none md:px-8 md:py-6"
+        className="mx-auto w-full max-w-7xl flex-1 px-3 py-1 focus:outline-none md:px-8 md:py-3"
       >
         <div className="mb-3 empty:hidden">
           <VerifyEmailBanner />
