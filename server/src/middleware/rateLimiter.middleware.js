@@ -47,3 +47,15 @@ export const orderLimiter = make(
   "Too many orders from this network, please try again later",
 );
 
+// Stops someone with an open session from guessing the current password
+export const passwordLimiter = make(
+  15 * 60 * 1000,
+  10,
+  "Too many attempts, please try again in 15 minutes",
+);
+
+export const avatarLimiter = make(
+  60 * 60 * 1000,
+  20,
+  "Too many photo uploads, please try again later",
+);
