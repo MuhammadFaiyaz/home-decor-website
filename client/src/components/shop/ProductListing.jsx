@@ -191,7 +191,7 @@ const ProductListing = ({ categorySlug }) => {
       <div className="grid items-start gap-5 lg:grid-cols-[15rem_1fr]">
         <aside
           aria-label="Filters"
-          className="sticky top-4 hidden rounded-none border border-line border-l-4 border-l-brand bg-surface p-4 shadow-sm lg:block"
+          className="sticky top-4 hidden rounded-lg border border-line border-l-4 border-l-brand bg-surface p-4 shadow-sm lg:block"
         >
           {panel}
         </aside>
