@@ -34,6 +34,10 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    avatar: {
+      url: { type: String },
+      publicId: { type: String }, // ImageKit file id, needed to delete it
+    },
     isVerified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
 
