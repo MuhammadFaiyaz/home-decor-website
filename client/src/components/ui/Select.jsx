@@ -14,6 +14,7 @@ const Select = ({
   searchPlaceholder = "Search...",
   compact = false,
   inline = false,
+  prefix,
   children,
   ...props
 }) => {
@@ -122,6 +123,7 @@ const Select = ({
               selectedOption ? "text-ink" : "text-ink-soft",
             )}
           >
+            {prefix}
             {selectedOption?.label ?? placeholder}
           </span>
 
