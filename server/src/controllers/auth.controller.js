@@ -12,6 +12,7 @@ import {
   sendPasswordResetEmail,
   sendVerificationEmail,
 } from "../utils/emailTemplates.js";
+import { deleteImages, uploadBuffer } from "../utils/imagekit.js";
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCK_TIME_MS = 15 * 60 * 1000; // 15 minutes
@@ -127,10 +128,22 @@ export const refreshController = catchAsync(async (req, res) => {
     throw new AppError("Session expired, please log in again", 401);
   }
 
-  const user = await userModel.findById(payload.sub).select("+refreshTokens");
+  const user = await userModel
+    .findById(payload.sub)
+    .select("+refreshTokens +passwordChangedAt");
   if (!user || !user.isActive) {
     res.clearCookie("refreshToken", clearCookieOptions);
     throw new AppError("Please log in again", 401);
+  }
+
+  // Older than the last password change: sign out this device only.
+  // Without this it would look like token reuse and end every session.
+  if (
+    user.passwordChangedAt &&
+    payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)
+  ) {
+    res.clearCookie("refreshToken", clearCookieOptions);
+    throw new AppError("Password changed, please log in again", 401);
   }
 
   const hash = hashToken(token);
@@ -260,4 +273,72 @@ export const resetPasswordController = catchAsync(async (req, res) => {
   
   res.clearCookie("refreshToken", clearCookieOptions);
   res.json({ success: true, message: "Password updated. Please log in." });
+});
+
+// PATCH /auth/me  { name }
+export const updateProfileController = catchAsync(async (req, res) => {
+  const user = req.user;
+  user.name = req.body.name;
+  await user.save();
+
+  res.json({ success: true, data: { user } });
+});
+
+// POST /auth/change-password  { currentPassword, password }
+export const changePasswordController = catchAsync(async (req, res) => {
+  const { currentPassword, password } = req.body;
+
+  const user = await userModel
+    .findById(req.user._id)
+    .select("+password +refreshTokens");
+
+  if (!(await user.comparePassword(currentPassword))) {
+    // 400, not 401: a 401 would make the client try to refresh the session
+    const error = new AppError("Current password is incorrect", 400);
+    error.errors = [
+      { field: "currentPassword", message: "Current password is incorrect" },
+    ];
+    throw error;
+  }
+
+  user.password = password; // pre('save') hashes it
+  user.refreshTokens = []; // log out every device
+  await user.save();
+
+  // A fresh session keeps this device logged in
+  const accessToken = await startSession(user, req, res);
+  res.json({ success: true, data: { accessToken } });
+});
+
+// PUT /auth/me/avatar  (raw JPEG body)
+export const uploadAvatarController = catchAsync(async (req, res) => {
+  const file = req.body;
+  const isJpeg =
+    Buffer.isBuffer(file) &&
+    file.length > 3 &&
+    file[0] === 0xff &&
+    file[1] === 0xd8 &&
+    file[2] === 0xff;
+  if (!isJpeg) throw new AppError("Upload a valid image", 400);
+
+  const user = req.user;
+  const oldId = user.avatar?.publicId;
+
+  user.avatar = await uploadBuffer(file, `${user._id}.jpg`, "/avatars");
+  await user.save();
+  if (oldId) void deleteImages([oldId]);
+
+  res.json({ success: true, data: { user } });
+});
+
+// DELETE /auth/me/avatar
+export const removeAvatarController = catchAsync(async (req, res) => {
+  const user = req.user;
+  const oldId = user.avatar?.publicId;
+
+  user.avatar = undefined;
+  await user.save();
+  if (oldId) void deleteImages([oldId]);
+
+  res.json({ success: true, data: { user } });
 });
