@@ -17,8 +17,8 @@ import PageNumbers from "./PageNumbers.jsx";
 import ProductGrid from "./ProductGrid.jsx";
 import SortSelect from "./SortSelect.jsx";
 
-// 12 fills whole rows with 2, 3 and 4 columns
-const LIMIT = 12;
+// 20 fills whole rows with 2, 4 and 5 columns
+const LIMIT = 20;
 const ProductListing = ({ categorySlug }) => {
   const { searchParams, values, update, clearFilters, activeCount } =
     useListingParams();
