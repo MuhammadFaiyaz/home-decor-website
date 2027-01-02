@@ -14,7 +14,7 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-3 py-1 md:gap-3 md:px-8 md:py-1.5 lg:gap-8 lg:py-3">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-1 md:gap-3 md:px-8 md:py-1.5 lg:gap-8 lg:py-3">
         <button
           type="button"
           onClick={onMenu}
@@ -30,11 +30,13 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
           <Brand className="h-5 md:h-7 lg:h-8" />
         </Link>
 
-        <SearchBar key={q} className="hidden flex-1 lg:block" />
+        <SearchBar
+          key={q}
+          className="hidden flex-1 lg:mx-auto lg:block lg:max-w-xl"
+        />
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-4">
           <ContactMenu />
-          <AccountMenu />
 
           {/* Laptops only: phones have the cart in the bottom nav */}
           <Link
@@ -49,6 +51,8 @@ const ShopHeader = ({ onMenu, menuOpen }) => {
               </span>
             </span>
           </Link>
+
+          <AccountMenu />
         </div>
       </div>
     </header>
