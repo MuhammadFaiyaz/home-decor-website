@@ -55,6 +55,29 @@ export const resetPasswordSchema = z
     path: ["confirmPassword"],
   });
 
+export const profileSchema = z.object({
+  name: z
+    .string({ error: "Name is required" })
+    .trim()
+    .min(3, "Name must be at least 3 characters")
+    .max(60, "Name is too long"),
+});
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required"),
+    password,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  })
+  .refine((data) => data.currentPassword !== data.password, {
+    message: "Choose a password different from the current one",
+    path: ["password"],
+  });
+
 const bdPhone = z
   .string({ error: "Phone number is required" })
   .trim()
