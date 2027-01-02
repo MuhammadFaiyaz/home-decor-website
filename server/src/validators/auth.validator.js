@@ -7,6 +7,11 @@ const email = z
   .toLowerCase()
   .email("Enter a valid email")
   .max(256);
+const name = z
+  .string({ error: "Name is required" })
+  .trim()
+  .min(3, "Name must be at least 3 characters")
+  .max(60);
 const password = z
   .string({ error: "Password is required" })
   .min(8, "Password must be at least 8 characters")
@@ -21,11 +26,7 @@ const password = z
 
 export const registerValidator = z.object({
   body: z.object({
-    name: z
-      .string({ error: "Name is required" })
-      .trim()
-      .min(3, "Name must be at least 3 characters")
-      .max(60),
+    name,
     email,
     password,
   }),
@@ -53,4 +54,22 @@ export const verifyEmailValidator = z.object({
 });
 export const resetPasswordValidator = z.object({
   body: z.object({ token, password }),
+});
+
+export const updateProfileValidator = z.object({
+  body: z.object({ name }),
+});
+
+export const changePasswordValidator = z.object({
+  body: z
+    .object({
+      currentPassword: z
+        .string({ error: "Current password is required" })
+        .min(1, "Current password is required"),
+      password,
+    })
+    .refine((b) => b.currentPassword !== b.password, {
+      message: "Choose a password different from the current one",
+      path: ["password"],
+    }),
 });
