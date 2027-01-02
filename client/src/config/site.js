@@ -14,15 +14,6 @@ export const HOME_HERO = {
   ctaTo: "/shop",
 };
 
-// Placeholder copy. Replace it with a REAL offer, or set enabled to false.
-// Never publish a discount that does not exist: it misleads customers.
-export const HOME_PROMO = {
-  enabled: true,
-  tag: "New this week",
-  title: "Fresh ideas for your living room",
-  linkLabel: "Shop living room",
-  to: "/category/living-room",
-};
 
 // Placeholder: confirm the real delivery policy with the client
 export const DELIVERY = {
