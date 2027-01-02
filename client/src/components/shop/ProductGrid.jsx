@@ -1,8 +1,8 @@
 import ProductCard, { ProductCardSkeleton } from "./ProductCard.jsx";
 
 const COLUMNS = {
-  wide: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
-  withSidebar: "grid-cols-2 md:grid-cols-3", // Shop and Category pages
+  wide: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5",
+  withSidebar: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5", // Shop and Category pages
 };
 
 const ProductGrid = ({
