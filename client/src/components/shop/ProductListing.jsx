@@ -1,4 +1,5 @@
 import { keepPreviousData } from "@tanstack/react-query";
+import { SlidersHorizontal } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useCategories } from "../../hooks/useCategories.js";
@@ -169,16 +170,17 @@ const ProductListing = ({ categorySlug }) => {
 
       {/* Phones and tablets: two buttons side by side, like the design */}
       <div className="grid grid-cols-2 gap-2 lg:hidden">
-        <Button
+        <button
           ref={filtersButtonRef}
-          variant="secondary"
-          size="sm"
+          type="button"
           aria-expanded={filtersOpen}
           aria-controls="filters-drawer"
           onClick={() => setFiltersOpen(true)}
+          className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-surface text-sm font-medium text-ink hover:border-brand"
         >
-          Filters{activeCount > 0 && `(${activeCount})`}
-        </Button>
+          <SlidersHorizontal size={16} className="text-ink-soft" />
+          Filters{activeCount > 0 && ` (${activeCount})`}
+        </button>
 
         <SortSelect
           value={values.sort}
@@ -189,7 +191,7 @@ const ProductListing = ({ categorySlug }) => {
       <div className="grid items-start gap-5 lg:grid-cols-[15rem_1fr]">
         <aside
           aria-label="Filters"
-          className="sticky top-4 hidden rounded-2xl border border-line bg-surface p-4 lg:block"
+          className="sticky top-4 hidden rounded-none border border-line border-l-4 border-l-brand bg-surface p-4 shadow-sm lg:block"
         >
           {panel}
         </aside>
@@ -254,7 +256,12 @@ const ProductListing = ({ categorySlug }) => {
         title="Filters"
       >
         {panel}
-        <Button onClick={closeFilters} fullWidth className="mt-auto">
+        <Button
+          shape="square"
+          onClick={closeFilters}
+          fullWidth
+          className="mt-auto shrink-0"
+        >
           Show {total} {total === 1 ? "result" : "results"}
         </Button>
       </Drawer>

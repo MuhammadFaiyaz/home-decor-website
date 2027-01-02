@@ -95,7 +95,7 @@ const FilterPanel = ({
                   to={`${c.slug ? `/category/${c.slug}` : "/shop"}${carryQuery}`}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    "block border-l-4 px-3 py-2.5 text-sm transition",
+                    "block border-l-4 px-3 py-2.5 text-sm transition rounded-md",
                     current
                       ? "border-brand bg-brand-soft font-semibold text-brand"
                       : "border-transparent text-ink hover:bg-muted",
