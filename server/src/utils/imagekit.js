@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import ImageKit from "@imagekit/nodejs";
+import ImageKit, { toFile } from "@imagekit/nodejs";
 import { env } from "../config/env.js";
 import AppError from "./AppError.js";
 
@@ -24,6 +24,18 @@ export const getUploadAuth = () => {
       Math.floor(Date.now() / 1000) + 10 * 60,
     );
   return { token, expire, signature, publicKey, urlEndpoint };
+};
+
+// Server-side upload, used where the browser must not get upload credentials
+export const uploadBuffer = async (buffer, fileName, folder) => {
+  const ik = getClient();
+  const res = await ik.files.upload({
+    file: await toFile(buffer, fileName),
+    fileName,
+    folder,
+    useUniqueFileName: true,
+  });
+  return { url: res.url, publicId: res.fileId };
 };
 
 export const deleteImages = async (fileIds = []) => {
