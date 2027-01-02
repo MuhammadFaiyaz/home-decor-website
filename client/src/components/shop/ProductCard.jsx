@@ -6,9 +6,9 @@ import { getPricing } from "../../utils/product.js";
 import AddToCartButton from "./AddToCartButton.jsx";
 import BestSellerTag from "./BestSellerTag.jsx";
 
-// Real image width: 2 columns on phones, 3 on tablets, 4 on laptops, page capped at 1280px
+// Real image width: 2 columns on phones, 3 on tablets, up to 5 on laptops
 const SIZES =
-  "(min-width: 1280px) 279px, (min-width: 1024px) calc(25vw - 41px), (min-width: 768px) calc(33vw - 28px), calc(50vw - 31px)";
+  "(min-width: 1280px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw";
 
 const ProductCard = ({ product, eager = false }) => {
   const { hasDiscount, saving, soldOut, lowStock } = getPricing(product);
@@ -74,13 +74,13 @@ const ProductCard = ({ product, eager = false }) => {
       <div className="mt-auto flex flex-col gap-2 px-0.5">
         <p className="flex flex-wrap items-baseline gap-x-1.5 font-price">
           <span className="sr-only">Price: </span>
-          <span className="text-sm font-bold text-[#175BE2] md:text-lg">
+          <span className="text-sm font-bold text-[#175BE2] md:text-base">
             {formatPrice(product.price)}
           </span>
           {hasDiscount && (
             <>
               <span className="sr-only">Original price: </span>
-              <span className="text-xs text-ink-faint line-through md:text-sm">
+              <span className="text-xs text-ink-faint line-through">
                 {formatPrice(product.compareAtPrice)}
               </span>
             </>
