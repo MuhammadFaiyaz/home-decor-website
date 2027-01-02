@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import {
   registerController,
   loginController,
@@ -8,12 +8,18 @@ import {
   verifyEmailController,
   resendVerificationController,
   forgotPasswordController,
-  resetPasswordController
+  resetPasswordController,
+  updateProfileController,
+  changePasswordController,
+  uploadAvatarController,
+  removeAvatarController,
 } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/auth.middleware.js';
 import {
+  avatarLimiter,
   emailLimiter,
   loginLimiter,
+  passwordLimiter,
   registerLimiter,
 } from '../middleware/rateLimiter.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
@@ -23,6 +29,8 @@ import {
   verifyEmailValidator,
   forgotPasswordValidator,
   resetPasswordValidator,
+  updateProfileValidator,
+  changePasswordValidator,
 } from '../validators/auth.validator.js';
 
 const authRouter = Router();
@@ -121,4 +129,36 @@ authRouter.post('/forgot-password', emailLimiter, validate(forgotPasswordValidat
  * @errors  400 invalid or expired token
  */
 authRouter.post('/reset-password', validate(resetPasswordValidator), resetPasswordController)
+
+/**
+ * @route   PATCH /api/v1/auth/me
+ * @desc    Update own name
+ * @access  Private
+ * @body    { name: string }
+ */
+authRouter.patch('/me', protect, validate(updateProfileValidator), updateProfileController)
+
+/**
+ * @route   POST /api/v1/auth/change-password
+ * @desc    Change own password; logs out all other devices
+ * @access  Private
+ * @body    { currentPassword: string, password: string }
+ * @errors  400 wrong current password | 429 too many requests
+ */
+authRouter.post('/change-password', passwordLimiter, protect, validate(changePasswordValidator), changePasswordController)
+
+/**
+ * @route   PUT | DELETE /api/v1/auth/me/avatar
+ * @desc    Upload (raw image/jpeg body, max 200kb) or remove own profile photo
+ * @access  Private
+ */
+authRouter.put(
+  '/me/avatar',
+  avatarLimiter,
+  protect, // before the body parser: guests cannot make us buffer files
+  express.raw({ type: 'image/jpeg', limit: '200kb' }),
+  uploadAvatarController
+)
+authRouter.delete('/me/avatar', protect, removeAvatarController)
+
 export default authRouter;
