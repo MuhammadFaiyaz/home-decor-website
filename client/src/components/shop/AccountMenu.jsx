@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
 import { cn } from "../../utils/cn.js";
+import Avatar from "../ui/Avatar.jsx";
 
 // Small line icons, local to this menu
 const Icon = ({ children }) => (
@@ -119,9 +120,6 @@ const AccountMenu = () => {
   };
 
   const firstName = isAuthenticated ? user.name.split(" ")[0] : "";
-  const initial = isAuthenticated
-    ? user.name.trim().charAt(0).toUpperCase()
-    : "";
 
   return (
     <div
@@ -143,15 +141,13 @@ const AccountMenu = () => {
           open && "bg-muted",
         )}
       >
-        <span className="grid size-9 place-items-center rounded-full bg-brand-soft text-brand">
-          {isAuthenticated ? (
-            <span className="font-serif text-base font-semibold">
-              {initial}
-            </span>
-          ) : (
-            ICONS.profile
-          )}
-        </span>
+        {isAuthenticated ? (
+          <Avatar user={user} className="size-9 text-base" />
+        ) : (
+          <span className="grid size-9 place-items-center rounded-full bg-brand-soft text-brand">
+            {ICONS.profile}
+          </span>
+        )}
         <span>
           <span className="block font-semibold text-ink">
             {isAuthenticated ? `Hi, ${firstName}` : "Sign in"}
@@ -196,9 +192,7 @@ const AccountMenu = () => {
           <div className="bg-linear-to-br from-brand-navy via-brand-deep to-brand px-4 py-4 text-white">
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-serif text-lg font-semibold text-ink">
-                  {initial}
-                </span>
+                <Avatar user={user} className="size-11 text-lg" />
                 <div className="min-w-0">
                   <p className="truncate font-serif text-lg leading-tight">
                     {user.name}
@@ -212,7 +206,7 @@ const AccountMenu = () => {
                   Welcome to PURON
                 </p>
                 <p className="mt-0.5 text-xs text-white/75">
-                  Sign in to see your orders and check out faster.
+                  Sign in to check out faster.
                 </p>
               </div>
             )}
